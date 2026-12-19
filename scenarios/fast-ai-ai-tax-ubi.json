@@ -1,0 +1,8 @@
+{
+  "extends": "fast-ai.json",
+  "name": "fast-ai-ai-tax-ubi",
+  "description": "Fast AI with a 30% tax on AI capital income and a universal basic income of 10% of output per adult, phased in over 2027-2032. Any budget gap is closed by the lump-sum transfer. Provisional.",
+  "params": {
+    "policy": { "aiTax": 0.30, "ubiShare": 0.10 }
+  }
+}

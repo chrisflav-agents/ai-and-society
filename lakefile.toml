@@ -1,0 +1,23 @@
+name = "ai-society"
+version = "0.1.0"
+defaultTargets = ["AiSociety", "AiSocietyProofs", "ai-society"]
+testDriver = "tests"
+
+# The model: plain Lean, no dependencies, Float arithmetic.
+[[lean_lib]]
+name = "AiSociety"
+
+# Structural facts about the model's equations (accounting identities, bounds),
+# proved over any ordered field with core Lean's `grind`; no mathlib.
+[[lean_lib]]
+name = "AiSocietyProofs"
+
+# CLI: `ai-society run scenarios/baseline.json --out results/baseline.json`
+[[lean_exe]]
+name = "ai-society"
+root = "Main"
+
+# `lake test`
+[[lean_exe]]
+name = "tests"
+root = "Tests.Main"
