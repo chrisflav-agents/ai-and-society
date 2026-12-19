@@ -111,7 +111,8 @@ def capitalIncome : α := x.rentK + x.rentC + x.rents - x.vacancyCost
 def taxRevenue : α :=
   x.laborTax * x.wageBill + x.capitalTax * (x.capitalIncome - x.depreciation) + x.aiTax * x.rentC
 
-/-- (A4) The budget-balancing lump-sum transfer (negative: lump-sum tax). -/
+/-- (A4) The budget-balancing transfer to households (negative: a levy); it is distributed in
+proportion to market income (D2). -/
 def lumpSum : α := x.taxRevenue - x.govConsumption - x.benefits - x.ubi - x.retraining
 
 /-- (A5) Household disposable income (gross of depreciation). -/

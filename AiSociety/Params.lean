@@ -85,7 +85,7 @@ structure Population where
   ownerRelativeWealth : Float
   deriving FromJson, ToJson, Repr, Inhabited
 
-/-- Search-and-matching labour market (L1–L8), common to all groups. -/
+/-- Search-and-matching labour market (L1–L9), common to all groups. -/
 structure LabourMarket where
   /-- `ξ`: elasticity of the matching function with respect to unemployment. -/
   matchingElasticity : Float

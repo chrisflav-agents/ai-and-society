@@ -154,7 +154,7 @@ structure Period where
 /-- Unemployment benefits and the value of non-work as shares of the previous wage. -/
 def replacement (p : Params) : Float := p.fiscal.unemploymentReplacement
 
-/-- The calibration (L8) and the initial state. -/
+/-- The calibration (L9) and the initial state. -/
 def initialState (p : Params) : Calibration × State := Id.run do
   let lm := p.labourMarket
   let n := p.groups.size
@@ -199,7 +199,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
   let prod := produce p x s.capital s.aiCapital employed automated
   let Y := prod.output
   let r := prod.mpk - p.capital.depreciation
-  -- labour market (L1–L4)
+  -- labour market (L1–L4): z = outside option (L4)
   let ζ := replacement p + lm.homeProduction
   let μ := lm.jobFindingRate
   let zs := s.groups.map (ζ * ·.prevWage)
@@ -226,7 +226,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
   let automatedNext := (Array.range n).map fun i =>
     Spec.adoptionStep dt p.adoption.speed profitable[i]! p.groups[i]!.newTaskRate
       feasibleNext[i]! automated[i]!
-  -- (L4') displacement: workers in newly automated tasks
+  -- (L7) displacement: workers in newly automated tasks enter the mismatch pool
   let displaced := (Array.range n).map fun i =>
     let a := automated[i]!
     let flow := Spec.adoptionFlow dt p.adoption.speed profitable[i]! feasibleNext[i]! a
@@ -298,7 +298,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
     { exo := x, prod, tightness := θs, jobFinding := fs, wages := ws, hires, separations := seps,
       displaced, retrained, entrants, reallocIn, reallocOut, feasibleNext, automatedNext, profitable,
       accounts := acc, incomes, gini := gini incomes, interestRate := r }
-  -- next state: labour (L5, L6)
+  -- next state: labour (L5–L7)
   let groups' := (Array.range n).map fun i =>
     { employed := Spec.employmentStep employed[i]! hires[i]! seps[i]! displaced[i]!,
       unemployed := Spec.unemploymentStep unemployed[i]! hires[i]! seps[i]! entrants[i]!

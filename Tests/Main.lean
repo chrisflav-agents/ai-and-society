@@ -271,6 +271,10 @@ def testEquations : TestM Unit := do
   check "extends: deep merge of objects and of arrays of objects"
     (merged.compress == expected.compress) merged.compress
   -- validation
+  let typo := Json.mkObj [("schemaVersion", 1), ("name", "t"), ("description", ""),
+    ("params", (toJson (← load "baseline")).setObjVal! "capitl" (Json.mkObj []))]
+  check "unknown keys are rejected"
+    (match decodeScenario typo with | .error e => (e.splitOn "params.capitl").length > 1 | .ok _ => false)
   let p ← load "baseline"
   let bad := withGroups p fun g => { g with taskShare := 0.9 }
   check "validation rejects task shares not summing to 1" (!bad.validate.isEmpty)

@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chrisflav/ai-and-society/scenarios/schema.json",
+  "title": "ai-and-society scenario (resolved)",
+  "description": "A fully resolved scenario. Files may instead contain \"extends\": \"<base file>\" and only the fields that differ; `ai-society resolve <file>` prints the resolved form.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "name",
+    "description",
+    "params"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "params": {
+      "type": "object",
+      "description": "Model parameters; see docs/model.md §9.",
+      "additionalProperties": false,
+      "required": [
+        "simulation",
+        "production",
+        "capital",
+        "aiCapital",
+        "capability",
+        "adoption",
+        "savings",
+        "population",
+        "labourMarket",
+        "groups",
+        "fiscal",
+        "policy"
+      ],
+      "properties": {
+        "simulation": {
+          "type": "object",
+          "description": "Time grid.",
+          "additionalProperties": false,
+          "required": [
+            "startYear",
+            "years",
+            "stepsPerYear"
+          ],
+          "properties": {
+            "startYear": {
+              "type": "integer",
+              "description": "Calendar year of the initial state."
+            },
+            "years": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Number of simulated years."
+            },
+            "stepsPerYear": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Time steps per year (4 = quarterly)."
+            }
+          }
+        },
+        "production": {
+          "type": "object",
+          "description": "Production (P1–P5).",
+          "additionalProperties": false,
+          "required": [
+            "capitalElasticity",
+            "taskElasticity",
+            "tfpGrowth",
+            "wealthToOutput"
+          ],
+          "properties": {
+            "capitalElasticity": {
+              "type": "number",
+              "description": "β: output elasticity of traditional capital (P1).",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "taskElasticity": {
+              "type": "number",
+              "description": "σ: elasticity of substitution between tasks (P2).",
+              "exclusiveMinimum": 0
+            },
+            "tfpGrowth": {
+              "type": "number",
+              "description": "g_Z: TFP growth per year (X1)."
+            },
+            "wealthToOutput": {
+              "type": "number",
+              "description": "Ω: initial wealth (K + p_C C) to annual output (years).",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "capital": {
+          "type": "object",
+          "description": "Traditional capital.",
+          "additionalProperties": false,
+          "required": [
+            "depreciation"
+          ],
+          "properties": {
+            "depreciation": {
+              "type": "number",
+              "description": "δ_K per year.",
+              "minimum": 0
+            }
+          }
+        },
+        "aiCapital": {
+          "type": "object",
+          "description": "AI/automation capital.",
+          "additionalProperties": false,
+          "required": [
+            "depreciation",
+            "priceDecline"
+          ],
+          "properties": {
+            "depreciation": {
+              "type": "number",
+              "description": "δ_C per year.",
+              "minimum": 0
+            },
+            "priceDecline": {
+              "type": "number",
+              "description": "g_p: rate of decline of the AI-capital price per year (X3)."
+            }
+          }
+        },
+        "capability": {
+          "type": "object",
+          "description": "AI capability path (T1).",
+          "additionalProperties": false,
+          "required": [
+            "midpointYear",
+            "steepness"
+          ],
+          "properties": {
+            "midpointYear": {
+              "type": "number",
+              "description": "t_mid: year at which capability reaches 1/2 (T1)."
+            },
+            "steepness": {
+              "type": "number",
+              "description": "k: logistic steepness per year (T1).",
+              "minimum": 0
+            }
+          }
+        },
+        "adoption": {
+          "type": "object",
+          "description": "Adoption (T3, T4).",
+          "additionalProperties": false,
+          "required": [
+            "speed",
+            "costSensitivity"
+          ],
+          "properties": {
+            "speed": {
+              "type": "number",
+              "description": "κ: adoption hazard per year for profitable feasible tasks (T3).",
+              "minimum": 0
+            },
+            "costSensitivity": {
+              "type": "number",
+              "description": "ς: width of the profitability switch in log cost ratio (T4).",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "savings": {
+          "type": "object",
+          "description": "Saving.",
+          "additionalProperties": false,
+          "required": [
+            "rate",
+            "returnSensitivity",
+            "maxRate"
+          ],
+          "properties": {
+            "rate": {
+              "type": "number",
+              "description": "s̄: gross saving rate out of disposable income at the initial return (A6').",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "returnSensitivity": {
+              "type": "number",
+              "description": "ε_s: change of the saving rate per unit of after-tax return (A6')."
+            },
+            "maxRate": {
+              "type": "number",
+              "description": "s_max: upper bound of the saving rate.",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "population": {
+          "type": "object",
+          "description": "Population.",
+          "additionalProperties": false,
+          "required": [
+            "growth",
+            "ownerShare",
+            "ownerRelativeWealth"
+          ],
+          "properties": {
+            "growth": {
+              "type": "number",
+              "description": "n: adult population growth per year (X6)."
+            },
+            "ownerShare": {
+              "type": "number",
+              "description": "o: share of adults who are pure capital owners.",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "ownerRelativeWealth": {
+              "type": "number",
+              "description": "ω_o: wealth per owner relative to average wealth per adult (D1).",
+              "minimum": 0
+            }
+          }
+        },
+        "labourMarket": {
+          "type": "object",
+          "description": "Search-and-matching labour market (L1–L9).",
+          "additionalProperties": false,
+          "required": [
+            "matchingElasticity",
+            "bargainingPower",
+            "jobFindingRate",
+            "discountRate",
+            "homeProduction",
+            "displacementIntensity",
+            "retrainingRate",
+            "reallocationRate"
+          ],
+          "properties": {
+            "matchingElasticity": {
+              "type": "number",
+              "description": "ξ: matching-function elasticity w.r.t. unemployment (L1).",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "bargainingPower": {
+              "type": "number",
+              "description": "η: worker bargaining power (L2, L3).",
+              "exclusiveMinimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "jobFindingRate": {
+              "type": "number",
+              "description": "f₀ = μ: initial job-finding hazard per year (L9).",
+              "exclusiveMinimum": 0
+            },
+            "discountRate": {
+              "type": "number",
+              "description": "r̄: discount rate in the job-creation condition (L2)."
+            },
+            "homeProduction": {
+              "type": "number",
+              "description": "ℓ: value of non-work besides benefits, share of previous wage (L4).",
+              "minimum": 0
+            },
+            "displacementIntensity": {
+              "type": "number",
+              "description": "χ: share of workers in newly automated tasks who lose their job (L7).",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "retrainingRate": {
+              "type": "number",
+              "description": "ρ_M: hazard per year at which displaced workers finish retraining (L7).",
+              "minimum": 0
+            },
+            "reallocationRate": {
+              "type": "number",
+              "description": "ρ: hazard per year (per unit relative wage gap) of moving to a better-paid group (L8).",
+              "minimum": 0
+            }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Skill groups. laborForceShare and taskShare must each sum to 1.",
+          "items": {
+            "type": "object",
+            "description": "One skill group.",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "laborForceShare",
+              "taskShare",
+              "productivity",
+              "productivityGrowth",
+              "aiAugmentation",
+              "separationRate",
+              "initialAutomation",
+              "maxAutomation",
+              "newTaskRate",
+              "relativeWealth"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "laborForceShare": {
+                "type": "number",
+                "description": "Share of the non-owner population in this group (initially and among entrants).",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "taskShare": {
+                "type": "number",
+                "description": "m_g: share of all tasks in this group's domain (P3).",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "productivity": {
+                "type": "number",
+                "description": "A_g: initial labour productivity (X2).",
+                "exclusiveMinimum": 0
+              },
+              "productivityGrowth": {
+                "type": "number",
+                "description": "g_A,g per year (X2)."
+              },
+              "aiAugmentation": {
+                "type": "number",
+                "description": "α_g: productivity gain from AI at full capability (X2)."
+              },
+              "separationRate": {
+                "type": "number",
+                "description": "s_g: job separation hazard per year (L2, L5').",
+                "exclusiveMinimum": 0
+              },
+              "initialAutomation": {
+                "type": "number",
+                "description": "a_g(0) = φ_g(0): initially automated share of the group's tasks.",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "maxAutomation": {
+                "type": "number",
+                "description": "φ̄_g: share of the group's tasks AI can perform at full capability (T2).",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "newTaskRate": {
+                "type": "number",
+                "description": "ν_g: new-task creation rate per year (T2, T3).",
+                "minimum": 0
+              },
+              "relativeWealth": {
+                "type": "number",
+                "description": "ω_g: wealth per member relative to average wealth per adult (D1).",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "fiscal": {
+          "type": "object",
+          "description": "Fiscal status quo (A3, A4).",
+          "additionalProperties": false,
+          "required": [
+            "laborTax",
+            "capitalTax",
+            "govConsumptionShare",
+            "unemploymentReplacement"
+          ],
+          "properties": {
+            "laborTax": {
+              "type": "number",
+              "description": "τ_L.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "capitalTax": {
+              "type": "number",
+              "description": "τ_K (on capital income net of depreciation).",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "govConsumptionShare": {
+              "type": "number",
+              "description": "γ_G: government consumption / output.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "unemploymentReplacement": {
+              "type": "number",
+              "description": "b: unemployment benefit / previous wage (L4).",
+              "minimum": 0
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "description": "Policy levers, phased in together (X4).",
+          "additionalProperties": false,
+          "required": [
+            "startYear",
+            "phaseInYears",
+            "aiTax",
+            "ubiShare",
+            "retrainingBoost",
+            "retrainingCost",
+            "hoursReduction"
+          ],
+          "properties": {
+            "startYear": {
+              "type": "number",
+              "description": "t_P: year the policy package starts (X4)."
+            },
+            "phaseInYears": {
+              "type": "number",
+              "description": "T_P: linear phase-in (0 = immediate) (X4).",
+              "minimum": 0
+            },
+            "aiTax": {
+              "type": "number",
+              "description": "τ_C: tax on AI-capital rental income (A3, K1, T4).",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            },
+            "ubiShare": {
+              "type": "number",
+              "description": "u_B: UBI per adult as share of output per adult (A4).",
+              "minimum": 0
+            },
+            "retrainingBoost": {
+              "type": "number",
+              "description": "β_R: multiplier on ρ_M and ρ (L7, L8).",
+              "minimum": 0
+            },
+            "retrainingCost": {
+              "type": "number",
+              "description": "c_R: public cost per extra retrained/reallocated worker, in mean annual wages.",
+              "minimum": 0
+            },
+            "hoursReduction": {
+              "type": "number",
+              "description": "Δh: proportional cut in hours per worker (X5).",
+              "minimum": 0,
+              "exclusiveMaximum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

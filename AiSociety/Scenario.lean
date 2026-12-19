@@ -48,9 +48,24 @@ partial def loadScenarioJson (path : System.FilePath) (depth : Nat := 0) : IO Js
     return mergeJson baseJson own
   | .error _ => return j
 
+/-- Paths of all object keys in `j` that do not occur in `ref` (e.g. misspelt parameters). -/
+partial def unknownKeys (j ref : Json) (path : String := "") : List String :=
+  match j, ref with
+  | .obj o, .obj r => o.foldl (init := []) fun acc k v =>
+      let p := if path.isEmpty then k else s!"{path}.{k}"
+      match r.get? k with
+      | some rv => acc ++ unknownKeys v rv p
+      | none => acc ++ [p]
+  | .arr a, .arr r =>
+      (List.range (min a.size r.size)).flatMap fun i => unknownKeys a[i]! r[i]! s!"{path}[{i}]"
+  | _, _ => []
+
 /-- Decode and validate a (merged) scenario. -/
 def decodeScenario (j : Json) : Except String Scenario := do
   let sc ← fromJson? (α := Scenario) j
+  match unknownKeys j (toJson sc) with
+  | [] => pure ()
+  | ks => throw ("unknown keys: " ++ ", ".intercalate ks)
   if sc.schemaVersion != schemaVersion then
     throw s!"unsupported schemaVersion {sc.schemaVersion} (expected {schemaVersion})"
   match sc.params.validate with

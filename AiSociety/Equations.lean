@@ -98,7 +98,7 @@ def taskMarginal (σ X : Float) (f : Factor) : Float :=
 /-- (P1) Output `Y = Z K^β X^{1−β}`. -/
 def output (β Z K X : Float) : Float := Z * K ^ β * X ^ (1 - β)
 
-/-! ## Labour market (L1–L4, L8) -/
+/-! ## Labour market (L1–L3, L5', L9) -/
 
 /-- (L1) Job-finding hazard `f(θ) = μ θ^{1−ξ}`. -/
 def jobFinding (μ ξ θ : Float) : Float := μ * θ ^ (1 - ξ)
@@ -134,7 +134,7 @@ def matchingFlows (s f E U dt : Float) : Float × Float :=
   let intE := L * dt - intU
   (f * intU, s * intE)
 
-/-- (L8) Vacancy cost (per vacancy and year, as a share of productivity) that makes the
+/-- (L9) Vacancy cost (per vacancy and year, as a share of productivity) that makes the
 initial tightness `θ = 1` for a group with separation hazard `s`, given the initial
 job-finding hazard `f₀ = μ`. -/
 def calibratedVacancyCost (lm : LabourMarket) (replacement r s : Float) : Float :=
