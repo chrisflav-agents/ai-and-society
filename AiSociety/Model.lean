@@ -280,16 +280,20 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
       (employed[i]! + unemployed[i]! + s.groups[i]!.mismatched)) 0
   let netCapital := (1 - p.fiscal.capitalTax) * (acc.capitalIncome - acc.depreciation) -
     x.aiTax * acc.rentC
-  let perCapitaTransfers := (acc.ubi + acc.lumpSum) / x.population
-  let capPer (rel : Float) := if wealthWeights > 0 then rel * netCapital / wealthWeights else 0
-  let mut incomes : Array (Float × Float) :=
-    #[(owners, capPer p.population.ownerRelativeWealth + perCapitaTransfers)]
+  let ubiPer := acc.ubi / x.population
+  let share (rel : Float) := if wealthWeights > 0 then rel / wealthWeights else 0
+  -- (D2) the budget-balancing transfer is a proportional rebate (or surcharge) on market income
+  let marketBase := acc.wageBill + acc.capitalIncome - acc.depreciation
+  let rebate := if marketBase > 0 then acc.lumpSum / marketBase else 0
+  let income (wageIncome rel : Float) : Float :=
+    (1 - p.fiscal.laborTax) * wageIncome + share rel * netCapital + ubiPer +
+      rebate * (wageIncome + share rel * (acc.capitalIncome - acc.depreciation))
+  let mut incomes : Array (Float × Float) := #[(owners, income 0 p.population.ownerRelativeWealth)]
   for i in [0:n] do
     let g := p.groups[i]!
-    let common := capPer g.relativeWealth + perCapitaTransfers
-    incomes := incomes.push (employed[i]!, (1 - p.fiscal.laborTax) * ws[i]! + common)
+    incomes := incomes.push (employed[i]!, income ws[i]! g.relativeWealth)
     incomes := incomes.push (unemployed[i]! + s.groups[i]!.mismatched,
-      replacement p * s.groups[i]!.prevWage + common)
+      replacement p * s.groups[i]!.prevWage + income 0 g.relativeWealth)
   let period : Period :=
     { exo := x, prod, tightness := θs, jobFinding := fs, wages := ws, hires, separations := seps,
       displaced, retrained, entrants, reallocIn, reallocOut, feasibleNext, automatedNext, profitable,

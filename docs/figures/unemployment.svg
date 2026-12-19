@@ -16,14 +16,14 @@
 <text x="362.2" y="334" font-size="11" fill="#52514e" text-anchor="middle">2060</text>
 <text x="447.4" y="334" font-size="11" fill="#52514e" text-anchor="middle">2070</text>
 <line x1="64" x2="490" y1="316" y2="316" stroke="#52514e" stroke-width="1"/>
-<path d="M64.0,210.0 L72.5,208.3 L81.0,207.8 L89.6,207.1 L98.1,206.2 L106.6,205.3 L115.1,204.2 L123.6,202.9 L132.2,201.5 L140.7,200.0 L149.2,198.3 L157.7,196.4 L166.2,194.5 L174.8,192.4 L183.3,190.2 L191.8,188.1 L200.3,185.9 L208.8,183.9 L217.4,182.1 L225.9,180.4 L234.4,179.1 L242.9,178.1 L251.4,177.4 L260.0,177.0 L268.5,177.0 L277.0,177.3 L285.5,177.9 L294.0,178.7 L302.6,179.8 L311.1,181.0 L319.6,182.3 L328.1,183.6 L336.6,185.0 L345.2,186.5 L353.7,187.9 L362.2,189.2 L370.7,190.5 L379.2,191.7 L387.8,192.9 L396.3,193.9 L404.8,194.9 L413.3,195.8 L421.8,196.6 L430.4,197.4 L438.9,198.0 L447.4,198.6 L455.9,199.1 L464.4,199.6 L473.0,200.0 L481.5,200.4 L490.0,200.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,210.0 L72.5,208.3 L81.0,207.8 L89.6,207.1 L98.1,206.2 L106.6,205.2 L115.1,204.1 L123.6,202.9 L132.2,201.5 L140.7,200.0 L149.2,198.3 L157.7,196.4 L166.2,194.5 L174.8,192.4 L183.3,190.2 L191.8,188.1 L200.3,185.9 L208.8,183.9 L217.4,182.1 L225.9,180.4 L234.4,179.1 L242.9,178.0 L251.4,177.4 L260.0,177.0 L268.5,177.0 L277.0,177.3 L285.5,177.9 L294.0,178.7 L302.6,179.8 L311.1,180.9 L319.6,182.2 L328.1,183.6 L336.6,185.0 L345.2,186.4 L353.7,187.8 L362.2,189.2 L370.7,190.5 L379.2,191.7 L387.8,192.9 L396.3,193.9 L404.8,194.9 L413.3,195.8 L421.8,196.6 L430.4,197.4 L438.9,198.0 L447.4,198.6 L455.9,199.1 L464.4,199.6 L473.0,200.0 L481.5,200.4 L490.0,200.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="210.0" r="5" fill="transparent"><title>baseline 2025: 7%</title></circle>
 <circle cx="72.5" cy="208.3" r="5" fill="transparent"><title>baseline 2026: 7%</title></circle>
 <circle cx="81.0" cy="207.8" r="5" fill="transparent"><title>baseline 2027: 7%</title></circle>
 <circle cx="89.6" cy="207.1" r="5" fill="transparent"><title>baseline 2028: 7%</title></circle>
 <circle cx="98.1" cy="206.2" r="5" fill="transparent"><title>baseline 2029: 7%</title></circle>
-<circle cx="106.6" cy="205.3" r="5" fill="transparent"><title>baseline 2030: 7%</title></circle>
-<circle cx="115.1" cy="204.2" r="5" fill="transparent"><title>baseline 2031: 7%</title></circle>
+<circle cx="106.6" cy="205.2" r="5" fill="transparent"><title>baseline 2030: 7%</title></circle>
+<circle cx="115.1" cy="204.1" r="5" fill="transparent"><title>baseline 2031: 7%</title></circle>
 <circle cx="123.6" cy="202.9" r="5" fill="transparent"><title>baseline 2032: 7%</title></circle>
 <circle cx="132.2" cy="201.5" r="5" fill="transparent"><title>baseline 2033: 7%</title></circle>
 <circle cx="140.7" cy="200.0" r="5" fill="transparent"><title>baseline 2034: 7%</title></circle>
@@ -38,7 +38,7 @@
 <circle cx="217.4" cy="182.1" r="5" fill="transparent"><title>baseline 2043: 8%</title></circle>
 <circle cx="225.9" cy="180.4" r="5" fill="transparent"><title>baseline 2044: 8%</title></circle>
 <circle cx="234.4" cy="179.1" r="5" fill="transparent"><title>baseline 2045: 8%</title></circle>
-<circle cx="242.9" cy="178.1" r="5" fill="transparent"><title>baseline 2046: 9%</title></circle>
+<circle cx="242.9" cy="178.0" r="5" fill="transparent"><title>baseline 2046: 9%</title></circle>
 <circle cx="251.4" cy="177.4" r="5" fill="transparent"><title>baseline 2047: 9%</title></circle>
 <circle cx="260.0" cy="177.0" r="5" fill="transparent"><title>baseline 2048: 9%</title></circle>
 <circle cx="268.5" cy="177.0" r="5" fill="transparent"><title>baseline 2049: 9%</title></circle>
@@ -46,12 +46,12 @@
 <circle cx="285.5" cy="177.9" r="5" fill="transparent"><title>baseline 2051: 9%</title></circle>
 <circle cx="294.0" cy="178.7" r="5" fill="transparent"><title>baseline 2052: 9%</title></circle>
 <circle cx="302.6" cy="179.8" r="5" fill="transparent"><title>baseline 2053: 8%</title></circle>
-<circle cx="311.1" cy="181.0" r="5" fill="transparent"><title>baseline 2054: 8%</title></circle>
-<circle cx="319.6" cy="182.3" r="5" fill="transparent"><title>baseline 2055: 8%</title></circle>
+<circle cx="311.1" cy="180.9" r="5" fill="transparent"><title>baseline 2054: 8%</title></circle>
+<circle cx="319.6" cy="182.2" r="5" fill="transparent"><title>baseline 2055: 8%</title></circle>
 <circle cx="328.1" cy="183.6" r="5" fill="transparent"><title>baseline 2056: 8%</title></circle>
 <circle cx="336.6" cy="185.0" r="5" fill="transparent"><title>baseline 2057: 8%</title></circle>
-<circle cx="345.2" cy="186.5" r="5" fill="transparent"><title>baseline 2058: 8%</title></circle>
-<circle cx="353.7" cy="187.9" r="5" fill="transparent"><title>baseline 2059: 8%</title></circle>
+<circle cx="345.2" cy="186.4" r="5" fill="transparent"><title>baseline 2058: 8%</title></circle>
+<circle cx="353.7" cy="187.8" r="5" fill="transparent"><title>baseline 2059: 8%</title></circle>
 <circle cx="362.2" cy="189.2" r="5" fill="transparent"><title>baseline 2060: 8%</title></circle>
 <circle cx="370.7" cy="190.5" r="5" fill="transparent"><title>baseline 2061: 8%</title></circle>
 <circle cx="379.2" cy="191.7" r="5" fill="transparent"><title>baseline 2062: 8%</title></circle>
@@ -68,7 +68,7 @@
 <circle cx="473.0" cy="200.0" r="5" fill="transparent"><title>baseline 2073: 7%</title></circle>
 <circle cx="481.5" cy="200.4" r="5" fill="transparent"><title>baseline 2074: 7%</title></circle>
 <circle cx="490.0" cy="200.7" r="5" fill="transparent"><title>baseline 2075: 7%</title></circle>
-<path d="M64.0,210.0 L72.5,205.9 L81.0,199.6 L89.6,190.0 L98.1,177.0 L106.6,160.7 L115.1,141.5 L123.6,120.8 L132.2,100.5 L140.7,82.9 L149.2,69.8 L157.7,62.4 L166.2,60.8 L174.8,64.4 L183.3,72.2 L191.8,83.0 L200.3,95.5 L208.8,108.6 L217.4,121.4 L225.9,133.2 L234.4,143.8 L242.9,152.9 L251.4,160.6 L260.0,166.9 L268.5,171.9 L277.0,176.0 L285.5,179.1 L294.0,181.5 L302.6,183.4 L311.1,184.8 L319.6,185.8 L328.1,186.6 L336.6,187.2 L345.2,187.6 L353.7,187.9 L362.2,188.1 L370.7,188.3 L379.2,188.4 L387.8,188.5 L396.3,188.5 L404.8,188.5 L413.3,188.6 L421.8,188.6 L430.4,188.6 L438.9,188.6 L447.4,188.6 L455.9,188.5 L464.4,188.5 L473.0,188.5 L481.5,188.5 L490.0,188.5" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,210.0 L72.5,205.9 L81.0,199.6 L89.6,190.0 L98.1,177.0 L106.6,160.7 L115.1,141.5 L123.6,120.8 L132.2,100.5 L140.7,82.9 L149.2,69.8 L157.7,62.4 L166.2,60.8 L174.8,64.4 L183.3,72.2 L191.8,83.0 L200.3,95.5 L208.8,108.5 L217.4,121.3 L225.9,133.1 L234.4,143.7 L242.9,152.8 L251.4,160.5 L260.0,166.8 L268.5,171.9 L277.0,175.9 L285.5,179.1 L294.0,181.5 L302.6,183.4 L311.1,184.8 L319.6,185.8 L328.1,186.6 L336.6,187.2 L345.2,187.6 L353.7,187.9 L362.2,188.2 L370.7,188.3 L379.2,188.4 L387.8,188.5 L396.3,188.5 L404.8,188.6 L413.3,188.6 L421.8,188.6 L430.4,188.6 L438.9,188.6 L447.4,188.6 L455.9,188.6 L464.4,188.6 L473.0,188.6 L481.5,188.5 L490.0,188.5" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="210.0" r="5" fill="transparent"><title>fast-ai 2025: 7%</title></circle>
 <circle cx="72.5" cy="205.9" r="5" fill="transparent"><title>fast-ai 2026: 7%</title></circle>
 <circle cx="81.0" cy="199.6" r="5" fill="transparent"><title>fast-ai 2027: 7%</title></circle>
@@ -86,15 +86,15 @@
 <circle cx="183.3" cy="72.2" r="5" fill="transparent"><title>fast-ai 2039: 15%</title></circle>
 <circle cx="191.8" cy="83.0" r="5" fill="transparent"><title>fast-ai 2040: 14%</title></circle>
 <circle cx="200.3" cy="95.5" r="5" fill="transparent"><title>fast-ai 2041: 14%</title></circle>
-<circle cx="208.8" cy="108.6" r="5" fill="transparent"><title>fast-ai 2042: 13%</title></circle>
-<circle cx="217.4" cy="121.4" r="5" fill="transparent"><title>fast-ai 2043: 12%</title></circle>
-<circle cx="225.9" cy="133.2" r="5" fill="transparent"><title>fast-ai 2044: 11%</title></circle>
-<circle cx="234.4" cy="143.8" r="5" fill="transparent"><title>fast-ai 2045: 11%</title></circle>
-<circle cx="242.9" cy="152.9" r="5" fill="transparent"><title>fast-ai 2046: 10%</title></circle>
-<circle cx="251.4" cy="160.6" r="5" fill="transparent"><title>fast-ai 2047: 10%</title></circle>
-<circle cx="260.0" cy="166.9" r="5" fill="transparent"><title>fast-ai 2048: 9%</title></circle>
+<circle cx="208.8" cy="108.5" r="5" fill="transparent"><title>fast-ai 2042: 13%</title></circle>
+<circle cx="217.4" cy="121.3" r="5" fill="transparent"><title>fast-ai 2043: 12%</title></circle>
+<circle cx="225.9" cy="133.1" r="5" fill="transparent"><title>fast-ai 2044: 11%</title></circle>
+<circle cx="234.4" cy="143.7" r="5" fill="transparent"><title>fast-ai 2045: 11%</title></circle>
+<circle cx="242.9" cy="152.8" r="5" fill="transparent"><title>fast-ai 2046: 10%</title></circle>
+<circle cx="251.4" cy="160.5" r="5" fill="transparent"><title>fast-ai 2047: 10%</title></circle>
+<circle cx="260.0" cy="166.8" r="5" fill="transparent"><title>fast-ai 2048: 9%</title></circle>
 <circle cx="268.5" cy="171.9" r="5" fill="transparent"><title>fast-ai 2049: 9%</title></circle>
-<circle cx="277.0" cy="176.0" r="5" fill="transparent"><title>fast-ai 2050: 9%</title></circle>
+<circle cx="277.0" cy="175.9" r="5" fill="transparent"><title>fast-ai 2050: 9%</title></circle>
 <circle cx="285.5" cy="179.1" r="5" fill="transparent"><title>fast-ai 2051: 8%</title></circle>
 <circle cx="294.0" cy="181.5" r="5" fill="transparent"><title>fast-ai 2052: 8%</title></circle>
 <circle cx="302.6" cy="183.4" r="5" fill="transparent"><title>fast-ai 2053: 8%</title></circle>
@@ -104,23 +104,23 @@
 <circle cx="336.6" cy="187.2" r="5" fill="transparent"><title>fast-ai 2057: 8%</title></circle>
 <circle cx="345.2" cy="187.6" r="5" fill="transparent"><title>fast-ai 2058: 8%</title></circle>
 <circle cx="353.7" cy="187.9" r="5" fill="transparent"><title>fast-ai 2059: 8%</title></circle>
-<circle cx="362.2" cy="188.1" r="5" fill="transparent"><title>fast-ai 2060: 8%</title></circle>
+<circle cx="362.2" cy="188.2" r="5" fill="transparent"><title>fast-ai 2060: 8%</title></circle>
 <circle cx="370.7" cy="188.3" r="5" fill="transparent"><title>fast-ai 2061: 8%</title></circle>
 <circle cx="379.2" cy="188.4" r="5" fill="transparent"><title>fast-ai 2062: 8%</title></circle>
 <circle cx="387.8" cy="188.5" r="5" fill="transparent"><title>fast-ai 2063: 8%</title></circle>
 <circle cx="396.3" cy="188.5" r="5" fill="transparent"><title>fast-ai 2064: 8%</title></circle>
-<circle cx="404.8" cy="188.5" r="5" fill="transparent"><title>fast-ai 2065: 8%</title></circle>
+<circle cx="404.8" cy="188.6" r="5" fill="transparent"><title>fast-ai 2065: 8%</title></circle>
 <circle cx="413.3" cy="188.6" r="5" fill="transparent"><title>fast-ai 2066: 8%</title></circle>
 <circle cx="421.8" cy="188.6" r="5" fill="transparent"><title>fast-ai 2067: 8%</title></circle>
 <circle cx="430.4" cy="188.6" r="5" fill="transparent"><title>fast-ai 2068: 8%</title></circle>
 <circle cx="438.9" cy="188.6" r="5" fill="transparent"><title>fast-ai 2069: 8%</title></circle>
 <circle cx="447.4" cy="188.6" r="5" fill="transparent"><title>fast-ai 2070: 8%</title></circle>
-<circle cx="455.9" cy="188.5" r="5" fill="transparent"><title>fast-ai 2071: 8%</title></circle>
-<circle cx="464.4" cy="188.5" r="5" fill="transparent"><title>fast-ai 2072: 8%</title></circle>
-<circle cx="473.0" cy="188.5" r="5" fill="transparent"><title>fast-ai 2073: 8%</title></circle>
+<circle cx="455.9" cy="188.6" r="5" fill="transparent"><title>fast-ai 2071: 8%</title></circle>
+<circle cx="464.4" cy="188.6" r="5" fill="transparent"><title>fast-ai 2072: 8%</title></circle>
+<circle cx="473.0" cy="188.6" r="5" fill="transparent"><title>fast-ai 2073: 8%</title></circle>
 <circle cx="481.5" cy="188.5" r="5" fill="transparent"><title>fast-ai 2074: 8%</title></circle>
 <circle cx="490.0" cy="188.5" r="5" fill="transparent"><title>fast-ai 2075: 8%</title></circle>
-<path d="M64.0,210.0 L72.5,208.4 L81.0,208.3 L89.6,208.1 L98.1,207.8 L106.6,207.5 L115.1,207.1 L123.6,206.6 L132.2,206.1 L140.7,205.5 L149.2,204.9 L157.7,204.1 L166.2,203.3 L174.8,202.4 L183.3,201.5 L191.8,200.6 L200.3,199.6 L208.8,198.6 L217.4,197.6 L225.9,196.7 L234.4,195.8 L242.9,195.0 L251.4,194.3 L260.0,193.7 L268.5,193.2 L277.0,192.8 L285.5,192.5 L294.0,192.3 L302.6,192.2 L311.1,192.2 L319.6,192.2 L328.1,192.3 L336.6,192.4 L345.2,192.6 L353.7,192.8 L362.2,193.0 L370.7,193.3 L379.2,193.5 L387.8,193.8 L396.3,194.1 L404.8,194.4 L413.3,194.7 L421.8,195.0 L430.4,195.3 L438.9,195.6 L447.4,195.9 L455.9,196.1 L464.4,196.4 L473.0,196.7 L481.5,196.9 L490.0,197.2" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,210.0 L72.5,208.4 L81.0,208.3 L89.6,208.1 L98.1,207.8 L106.6,207.5 L115.1,207.1 L123.6,206.6 L132.2,206.1 L140.7,205.5 L149.2,204.8 L157.7,204.1 L166.2,203.3 L174.8,202.4 L183.3,201.5 L191.8,200.5 L200.3,199.5 L208.8,198.5 L217.4,197.6 L225.9,196.7 L234.4,195.8 L242.9,195.0 L251.4,194.3 L260.0,193.7 L268.5,193.2 L277.0,192.8 L285.5,192.5 L294.0,192.3 L302.6,192.2 L311.1,192.2 L319.6,192.2 L328.1,192.3 L336.6,192.4 L345.2,192.6 L353.7,192.8 L362.2,193.0 L370.7,193.2 L379.2,193.5 L387.8,193.8 L396.3,194.1 L404.8,194.4 L413.3,194.7 L421.8,195.0 L430.4,195.3 L438.9,195.6 L447.4,195.8 L455.9,196.1 L464.4,196.4 L473.0,196.7 L481.5,196.9 L490.0,197.2" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="210.0" r="5" fill="transparent"><title>slow-adoption 2025: 7%</title></circle>
 <circle cx="72.5" cy="208.4" r="5" fill="transparent"><title>slow-adoption 2026: 7%</title></circle>
 <circle cx="81.0" cy="208.3" r="5" fill="transparent"><title>slow-adoption 2027: 7%</title></circle>
@@ -131,14 +131,14 @@
 <circle cx="123.6" cy="206.6" r="5" fill="transparent"><title>slow-adoption 2032: 7%</title></circle>
 <circle cx="132.2" cy="206.1" r="5" fill="transparent"><title>slow-adoption 2033: 7%</title></circle>
 <circle cx="140.7" cy="205.5" r="5" fill="transparent"><title>slow-adoption 2034: 7%</title></circle>
-<circle cx="149.2" cy="204.9" r="5" fill="transparent"><title>slow-adoption 2035: 7%</title></circle>
+<circle cx="149.2" cy="204.8" r="5" fill="transparent"><title>slow-adoption 2035: 7%</title></circle>
 <circle cx="157.7" cy="204.1" r="5" fill="transparent"><title>slow-adoption 2036: 7%</title></circle>
 <circle cx="166.2" cy="203.3" r="5" fill="transparent"><title>slow-adoption 2037: 7%</title></circle>
 <circle cx="174.8" cy="202.4" r="5" fill="transparent"><title>slow-adoption 2038: 7%</title></circle>
 <circle cx="183.3" cy="201.5" r="5" fill="transparent"><title>slow-adoption 2039: 7%</title></circle>
-<circle cx="191.8" cy="200.6" r="5" fill="transparent"><title>slow-adoption 2040: 7%</title></circle>
-<circle cx="200.3" cy="199.6" r="5" fill="transparent"><title>slow-adoption 2041: 7%</title></circle>
-<circle cx="208.8" cy="198.6" r="5" fill="transparent"><title>slow-adoption 2042: 7%</title></circle>
+<circle cx="191.8" cy="200.5" r="5" fill="transparent"><title>slow-adoption 2040: 7%</title></circle>
+<circle cx="200.3" cy="199.5" r="5" fill="transparent"><title>slow-adoption 2041: 7%</title></circle>
+<circle cx="208.8" cy="198.5" r="5" fill="transparent"><title>slow-adoption 2042: 7%</title></circle>
 <circle cx="217.4" cy="197.6" r="5" fill="transparent"><title>slow-adoption 2043: 7%</title></circle>
 <circle cx="225.9" cy="196.7" r="5" fill="transparent"><title>slow-adoption 2044: 7%</title></circle>
 <circle cx="234.4" cy="195.8" r="5" fill="transparent"><title>slow-adoption 2045: 7%</title></circle>
@@ -157,7 +157,7 @@
 <circle cx="345.2" cy="192.6" r="5" fill="transparent"><title>slow-adoption 2058: 8%</title></circle>
 <circle cx="353.7" cy="192.8" r="5" fill="transparent"><title>slow-adoption 2059: 8%</title></circle>
 <circle cx="362.2" cy="193.0" r="5" fill="transparent"><title>slow-adoption 2060: 8%</title></circle>
-<circle cx="370.7" cy="193.3" r="5" fill="transparent"><title>slow-adoption 2061: 8%</title></circle>
+<circle cx="370.7" cy="193.2" r="5" fill="transparent"><title>slow-adoption 2061: 8%</title></circle>
 <circle cx="379.2" cy="193.5" r="5" fill="transparent"><title>slow-adoption 2062: 8%</title></circle>
 <circle cx="387.8" cy="193.8" r="5" fill="transparent"><title>slow-adoption 2063: 8%</title></circle>
 <circle cx="396.3" cy="194.1" r="5" fill="transparent"><title>slow-adoption 2064: 8%</title></circle>
@@ -166,13 +166,13 @@
 <circle cx="421.8" cy="195.0" r="5" fill="transparent"><title>slow-adoption 2067: 7%</title></circle>
 <circle cx="430.4" cy="195.3" r="5" fill="transparent"><title>slow-adoption 2068: 7%</title></circle>
 <circle cx="438.9" cy="195.6" r="5" fill="transparent"><title>slow-adoption 2069: 7%</title></circle>
-<circle cx="447.4" cy="195.9" r="5" fill="transparent"><title>slow-adoption 2070: 7%</title></circle>
+<circle cx="447.4" cy="195.8" r="5" fill="transparent"><title>slow-adoption 2070: 7%</title></circle>
 <circle cx="455.9" cy="196.1" r="5" fill="transparent"><title>slow-adoption 2071: 7%</title></circle>
 <circle cx="464.4" cy="196.4" r="5" fill="transparent"><title>slow-adoption 2072: 7%</title></circle>
 <circle cx="473.0" cy="196.7" r="5" fill="transparent"><title>slow-adoption 2073: 7%</title></circle>
 <circle cx="481.5" cy="196.9" r="5" fill="transparent"><title>slow-adoption 2074: 7%</title></circle>
 <circle cx="490.0" cy="197.2" r="5" fill="transparent"><title>slow-adoption 2075: 7%</title></circle>
-<path d="M64.0,210.0 L72.5,208.3 L81.0,207.8 L89.6,207.1 L98.1,206.3 L106.6,205.3 L115.1,204.2 L123.6,203.0 L132.2,201.6 L140.7,200.1 L149.2,198.4 L157.7,196.6 L166.2,194.6 L174.8,192.5 L183.3,190.4 L191.8,188.2 L200.3,186.0 L208.8,183.9 L217.4,181.9 L225.9,180.2 L234.4,178.7 L242.9,177.4 L251.4,176.5 L260.0,175.9 L268.5,175.6 L277.0,175.6 L285.5,175.9 L294.0,176.4 L302.6,177.0 L311.1,177.8 L319.6,178.8 L328.1,179.7 L336.6,180.8 L345.2,181.8 L353.7,182.9 L362.2,183.9 L370.7,184.8 L379.2,185.7 L387.8,186.6 L396.3,187.4 L404.8,188.1 L413.3,188.7 L421.8,189.3 L430.4,189.9 L438.9,190.4 L447.4,190.8 L455.9,191.2 L464.4,191.5 L473.0,191.8 L481.5,192.1 L490.0,192.3" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,210.0 L72.5,208.3 L81.0,207.8 L89.6,207.1 L98.1,206.3 L106.6,205.3 L115.1,204.2 L123.6,203.0 L132.2,201.6 L140.7,200.1 L149.2,198.4 L157.7,196.6 L166.2,194.6 L174.8,192.5 L183.3,190.4 L191.8,188.2 L200.3,186.0 L208.8,183.9 L217.4,181.9 L225.9,180.2 L234.4,178.6 L242.9,177.4 L251.4,176.5 L260.0,175.9 L268.5,175.6 L277.0,175.6 L285.5,175.9 L294.0,176.4 L302.6,177.0 L311.1,177.8 L319.6,178.7 L328.1,179.7 L336.6,180.8 L345.2,181.8 L353.7,182.8 L362.2,183.9 L370.7,184.8 L379.2,185.7 L387.8,186.6 L396.3,187.4 L404.8,188.1 L413.3,188.7 L421.8,189.3 L430.4,189.9 L438.9,190.4 L447.4,190.8 L455.9,191.2 L464.4,191.5 L473.0,191.8 L481.5,192.1 L490.0,192.3" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="210.0" r="5" fill="transparent"><title>new-tasks 2025: 7%</title></circle>
 <circle cx="72.5" cy="208.3" r="5" fill="transparent"><title>new-tasks 2026: 7%</title></circle>
 <circle cx="81.0" cy="207.8" r="5" fill="transparent"><title>new-tasks 2027: 7%</title></circle>
@@ -193,7 +193,7 @@
 <circle cx="208.8" cy="183.9" r="5" fill="transparent"><title>new-tasks 2042: 8%</title></circle>
 <circle cx="217.4" cy="181.9" r="5" fill="transparent"><title>new-tasks 2043: 8%</title></circle>
 <circle cx="225.9" cy="180.2" r="5" fill="transparent"><title>new-tasks 2044: 8%</title></circle>
-<circle cx="234.4" cy="178.7" r="5" fill="transparent"><title>new-tasks 2045: 9%</title></circle>
+<circle cx="234.4" cy="178.6" r="5" fill="transparent"><title>new-tasks 2045: 9%</title></circle>
 <circle cx="242.9" cy="177.4" r="5" fill="transparent"><title>new-tasks 2046: 9%</title></circle>
 <circle cx="251.4" cy="176.5" r="5" fill="transparent"><title>new-tasks 2047: 9%</title></circle>
 <circle cx="260.0" cy="175.9" r="5" fill="transparent"><title>new-tasks 2048: 9%</title></circle>
@@ -203,11 +203,11 @@
 <circle cx="294.0" cy="176.4" r="5" fill="transparent"><title>new-tasks 2052: 9%</title></circle>
 <circle cx="302.6" cy="177.0" r="5" fill="transparent"><title>new-tasks 2053: 9%</title></circle>
 <circle cx="311.1" cy="177.8" r="5" fill="transparent"><title>new-tasks 2054: 9%</title></circle>
-<circle cx="319.6" cy="178.8" r="5" fill="transparent"><title>new-tasks 2055: 9%</title></circle>
+<circle cx="319.6" cy="178.7" r="5" fill="transparent"><title>new-tasks 2055: 9%</title></circle>
 <circle cx="328.1" cy="179.7" r="5" fill="transparent"><title>new-tasks 2056: 8%</title></circle>
 <circle cx="336.6" cy="180.8" r="5" fill="transparent"><title>new-tasks 2057: 8%</title></circle>
 <circle cx="345.2" cy="181.8" r="5" fill="transparent"><title>new-tasks 2058: 8%</title></circle>
-<circle cx="353.7" cy="182.9" r="5" fill="transparent"><title>new-tasks 2059: 8%</title></circle>
+<circle cx="353.7" cy="182.8" r="5" fill="transparent"><title>new-tasks 2059: 8%</title></circle>
 <circle cx="362.2" cy="183.9" r="5" fill="transparent"><title>new-tasks 2060: 8%</title></circle>
 <circle cx="370.7" cy="184.8" r="5" fill="transparent"><title>new-tasks 2061: 8%</title></circle>
 <circle cx="379.2" cy="185.7" r="5" fill="transparent"><title>new-tasks 2062: 8%</title></circle>

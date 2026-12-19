@@ -76,6 +76,7 @@ def testAccounting (name : String) (p : Params) : TestM Unit := do
   let mut worstBudget := 0.0
   let mut worstLabor := 0.0
   let mut worstRealloc := 0.0
+  let mut worstHouseholds := 0.0
   for k in [0:run.periods.size] do
     let per := run.periods[k]!
     let acc := per.accounts
@@ -91,11 +92,16 @@ def testAccounting (name : String) (p : Params) : TestM Unit := do
     let inflow := per.reallocIn.foldl (· + ·) 0
     let outflow := per.reallocOut.foldl (· + ·) 0
     worstRealloc := max worstRealloc (inflow - outflow).abs
+    let householdTotal := per.incomes.foldl (fun a (pop, y) => a + pop * y) 0
+    worstHouseholds := max worstHouseholds
+      ((householdTotal - (acc.disposable - acc.depreciation)) / acc.output).abs
   check "income shares sum to 1" (worstShares < 1e-12) s!"max error {worstShares}"
   check "resource constraint" (worstResource < 1e-12) s!"max relative error {worstResource}"
   check "government budget balances" (worstBudget < 1e-12) s!"max relative error {worstBudget}"
   check "labour force = (1 − owner share) · population" (worstLabor < 1e-12)
     s!"max relative error {worstLabor}"
+  check "household incomes add up to net disposable income" (worstHouseholds < 1e-12)
+    s!"max relative error {worstHouseholds}"
   check "reallocation is zero-sum" (worstRealloc < 1e-15) s!"max error {worstRealloc}"
   -- bounds
   let boundsOk := run.states.all fun s => s.groups.all fun g =>

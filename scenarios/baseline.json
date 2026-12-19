@@ -53,7 +53,7 @@
       {
         "name": "routine",
         "laborForceShare": 0.55,
-        "taskShare": 0.5,
+        "taskShare": 0.48,
         "productivity": 1.0,
         "productivityGrowth": 0.01,
         "aiAugmentation": 0.1,
@@ -66,8 +66,8 @@
       {
         "name": "nonroutine",
         "laborForceShare": 0.45,
-        "taskShare": 0.5,
-        "productivity": 1.6,
+        "taskShare": 0.52,
+        "productivity": 1.0,
         "productivityGrowth": 0.01,
         "aiAugmentation": 0.15,
         "separationRate": 0.2,
