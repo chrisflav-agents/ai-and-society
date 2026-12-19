@@ -206,6 +206,8 @@ def Params.validate (p : Params) : List String := Id.run do
   errs := check (0 ≤ p.savings.rate && p.savings.rate < 1) "savings.rate must lie in [0, 1)" errs
   errs := check (0 ≤ p.population.ownerShare && p.population.ownerShare < 1)
     "population.ownerShare must lie in [0, 1)" errs
+  errs := check (0 ≤ p.policy.aiTax && p.policy.aiTax < 1) "policy.aiTax must lie in [0, 1)" errs
+  errs := check (p.adoption.costSensitivity > 0) "adoption.costSensitivity must be positive" errs
   errs := check (0 ≤ p.policy.hoursReduction && p.policy.hoursReduction < 1)
     "policy.hoursReduction must lie in [0, 1)" errs
   let lf := p.groups.foldl (· + ·.laborForceShare) 0

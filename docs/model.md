@@ -69,8 +69,8 @@ relative to initial GDP per adult. See `YearRecord` in `AiSociety/Model.lean`.
 the policy package (it phases in linearly from year `t_P` over `T_P` years), `h` hours per
 worker relative to the initial year and `N` the adult population. X2 contains **augmentation**:
 when AI capability `c` rises from its initial level to 1, workers become `α_g` more productive
-in the tasks they still perform (Brynjolfsson, Li & Raymond 2025 measure 14% for customer-support
-agents; Noy & Zhang 2023 find large time savings in writing tasks).
+in the tasks they still perform (Brynjolfsson, Li & Raymond 2025 measure about 15% more resolved issues per hour for
+customer-support agents; Noy & Zhang 2023 find 40% less time on writing tasks).
 
 ## 3. Tasks: capability, feasibility, adoption
 
@@ -100,7 +100,7 @@ between automation `I` and new tasks `N`; here `φ = I − N + 1` measured in sh
 
 Feasible but unautomated tasks are automated at hazard `κ π_g`; new tasks dilute the
 automated share like the feasible share. Comin & Hobijn (2010) document average adoption lags
-of decades across technologies; `1/κ` is the mean lag in years once automation is profitable.
+of about 45 years after invention across technologies, shorter for newer ones; `1/κ` is the mean lag in years once automation is profitable.
 (`Spec.adoptionStep`)
 
 **T4 — Profitability.** Automating a task pays if AI's cost per effective unit is below
@@ -324,14 +324,14 @@ calibration. Survey section numbers refer to [`survey.md`](survey.md).
 | `σ` | `production.taskElasticity` | – | 0.7 | Aggregate capital–labour elasticity estimates range from about 0.4–0.6 (Chirinko 2008) and ≈ 0.7 (Oberfield & Raval 2021) to ≈ 1.25 (Karabarbounis & Neiman 2014). The key uncertainty of the model (§10). |
 | `g_Z` | `production.tfpGrowth` | 1/yr | 0.003 | Together with `g_A` gives ≈ 1.4% per-capita growth without AI, close to post-2000 advanced-economy trend growth. |
 | `Ω` | `production.wealthToOutput` | yr | 3.0 | Capital–output ratios of about 3 in PWT (`rnna/rgdpna`); Piketty & Zucman (2014) report private wealth–income ratios of 4–6 including land and housing. |
-| `δ_K` | `capital.depreciation` | 1/yr | 0.05 | PWT average depreciation rate (`delta`) ≈ 4–5%. |
-| `δ_C` | `aiCapital.depreciation` | 1/yr | 0.15 | Between robots/machinery (≈ 10%) and software/computers (≥ 30%) in BEA service lives. |
+| `δ_K` | `capital.depreciation` | 1/yr | 0.05 | PWT 10.01 `delta` ≈ 3.6–4.5% in the 2010s for large advanced economies; rounded up for the equipment-heavy mix. |
+| `δ_C` | `aiCapital.depreciation` | 1/yr | 0.15 | Between machinery and robots (≈ 10%) and computers, which lose about half of their remaining value per year (Doms, Dunn, Oliner & Sichel 2004). |
 | `g_p` | `aiCapital.priceDecline` | 1/yr | 0.02 | Effective price of the whole automation-capital bundle. GPU price-performance alone doubles every ≈ 2.5 years (Hobbhahn & Besiroglu 2022), but compute is a small part of the bundle. |
 | `t_mid` | `capability.midpointYear` | yr | 2040 | Scenario choice. |
 | `k` | `capability.steepness` | 1/yr | 0.2 | Scenario choice: capability goes from 12% to 88% of its ceiling in ≈ 20 years. |
-| `κ` | `adoption.speed` | 1/yr | 0.15 | Mean lag ≈ 7 years once profitable; Comin & Hobijn (2010) find much longer average lags historically (decades), shrinking over time. |
+| `κ` | `adoption.speed` | 1/yr | 0.15 | Mean lag ≈ 7 years once profitable; Comin & Hobijn (2010) find average lags of about 45 years after invention historically, shorter for newer technologies. |
 | `ς` | `adoption.costSensitivity` | – | 0.3 | Width of the profitability switch in log cost ratio; no direct estimate. |
-| `α_g` | `groups[].aiAugmentation` | – | 0.10 / 0.15 | Productivity gain at full capability; Brynjolfsson, Li & Raymond (2025): +14% (customer support); Noy & Zhang (2023): ≈ 40% less time on writing tasks. |
+| `α_g` | `groups[].aiAugmentation` | – | 0.10 / 0.15 | Productivity gain at full capability; Brynjolfsson, Li & Raymond (2025): ≈ +15% (customer support, +30% for less-experienced agents); Noy & Zhang (2023): 40% less time on writing tasks. |
 
 ### Skill groups
 
@@ -342,13 +342,13 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | Symbol | JSON key | Unit | Routine | Non-routine | Source / reasoning |
 |---|---|---|---|---|---|
 | `L_g/L` | `laborForceShare` | – | 0.55 | 0.45 | Roughly the share of the US labour force without / with a bachelor's degree. |
-| `m_g` | `taskShare` | – | 0.48 | 0.52 | Set so that the initial wage premium is ≈ 1.7, near the US college premium (Autor, Goldin & Katz 2020 report a log premium of ≈ 0.6–0.7 → ratio 1.8–2.0). |
+| `m_g` | `taskShare` | – | 0.48 | 0.52 | Set so that the initial wage premium is ≈ 1.7, of the order of the US college wage premium (Acemoglu & Autor 2011). |
 | `A_g` | `productivity` | – | 1.0 | 1.0 | Normalisation (with `σ < 1`, `A_g` and `m_g` are not separately identified from wages alone). |
 | `g_A,g` | `productivityGrowth` | 1/yr | 0.01 | 0.01 | Trend labour-augmenting growth. |
 | `s_g` | `separationRate` | 1/yr | 0.35 | 0.20 | US monthly separation probability ≈ 3.4% overall (Shimer 2005), higher for less-educated workers. |
 | `a_g(0)` | `initialAutomation` | – | 0.15 | 0.05 | Share of tasks already done by software/robots; chosen so that AI-capital income is ≈ 4% of output initially (order of ICT capital income shares). |
 | `φ̄_g` | `maxAutomation` | – | 0.45 | 0.40 | Eloundou et al. (2024): 47–56% of all tasks in the US could be done much faster with LLMs plus complementary software — exposure, which overstates full automation. |
-| `ν_g` | `newTaskRate` | 1/yr | 0.004 | 0.006 | Acemoglu & Restrepo (2019): reinstatement (new tasks) offset displacement before 1987 but slowed afterwards; values of this order. Autor et al. (2024): most current employment is in job types that did not exist in 1940. |
+| `ν_g` | `newTaskRate` | 1/yr | 0.004 | 0.006 | Acemoglu & Restrepo (2019): reinstatement raised labour's task content by ≈ 0.47%/yr in 1947–87 and ≈ 0.35%/yr in 1987–2017, against displacement of ≈ 0.48 and 0.70%/yr. Autor et al. (2024): most current employment is in job types that did not exist in 1940. |
 | `ω_g` | `relativeWealth` | – | 0.4 | 1.0 | Wealth per person relative to the average; with owners at 33 the bottom 99% hold ≈ 2/3 of wealth. |
 
 ### Labour market
@@ -357,11 +357,11 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 |---|---|---|---|---|
 | `ξ` | `labourMarket.matchingElasticity` | – | 0.5 | Petrongolo & Pissarides (2001): 0.5–0.7. |
 | `η` | `labourMarket.bargainingPower` | – | 0.5 | `η = ξ` (Hosios condition). |
-| `f₀ = μ` | `labourMarket.jobFindingRate` | 1/yr | 4.0 | Monthly job-finding probabilities of ≈ 0.45 in the US (Shimer 2005) and lower in most of Europe (Elsby, Hobijn & Şahin 2013); 4/yr is in between. Initial unemployment 8% (routine) and 4.8% (non-routine). |
+| `f₀ = μ` | `labourMarket.jobFindingRate` | 1/yr | 4.0 | Monthly job-finding probabilities of ≈ 0.45 in the US (Shimer 2005) but well below 0.1 in Germany, France or Italy (Hobijn & Şahin 2009); 4/yr (≈ 0.28 monthly) is in between. Initial unemployment 8% (routine) and 4.8% (non-routine). |
 | `r̄` | `labourMarket.discountRate` | 1/yr | 0.04 | |
-| `ℓ` | `labourMarket.homeProduction` | – | 0.15 | With `b = 0.4`, `z ≈ 0.55` of the wage: between Shimer (2005, 0.4) and Hall & Milgrom (2008, 0.71). |
+| `ℓ` | `labourMarket.homeProduction` | – | 0.15 | With `b = 0.4`, `z ≈ 0.55` of the wage: between Shimer (2005, 0.4 of productivity) and Hagedorn & Manovskii (2008, 0.955). |
 | `χ` | `labourMarket.displacementIntensity` | – | 0.5 | Half of the workers in newly automated tasks lose their job; the rest are redeployed. No direct estimate. |
-| `ρ_M` | `labourMarket.retrainingRate` | 1/yr | 0.5 | Mean two years to retrain and search again; long durations of displaced workers (Davis & von Wachter 2011). |
+| `ρ_M` | `labourMarket.retrainingRate` | 1/yr | 0.5 | Mean two years to retrain and search again. Displaced workers lose 1.4 (good times) to 2.8 (recessions) years of earnings in present value (Davis & von Wachter 2011), far more than a standard matching model generates. |
 | `ρ` | `labourMarket.reallocationRate` | 1/yr | 0.2 | Per unit of relative wage gap. |
 
 ### Households, government, policy
@@ -512,11 +512,14 @@ A 50-year run (200 quarterly steps) takes a few milliseconds. Options for the we
 
 Full references with DOIs are in [`survey.md`](survey.md). Cited here: Acemoglu & Autor (2011);
 Acemoglu & Restrepo (2018, 2019, 2022); Aghion, Jones & Jones (2019); Autor, Chin, Salomons &
-Seegmiller (2024); Autor, Dorn, Katz, Patterson & Van Reenen (2020); Autor, Goldin & Katz (2020);
-Autor, Levy & Murnane (2003); Brynjolfsson, Li & Raymond (2025); Card, Kluve & Weber (2018);
+Seegmiller (2024); Autor, Dorn, Katz, Patterson & Van Reenen (2020); Autor, Levy & Murnane (2003); Brynjolfsson, Li & Raymond (2025); Card, Kluve & Weber (2018);
 Chemin & Wasmer (2009); Chirinko (2008); Comin & Hobijn (2010); Crépon & Kramarz (2002); Davis &
-von Wachter (2011); Eloundou, Manning, Mishkin & Rock (2024); Elsby, Hobijn & Şahin (2013);
-Hagedorn & Manovskii (2008); Hall & Milgrom (2008); Hobbhahn & Besiroglu (2022); Hosios (1990);
+von Wachter (2011); Doms, Dunn, Oliner & Sichel (2004); Eloundou, Manning, Mishkin & Rock (2024);
+Hagedorn & Manovskii (2008); Hobbhahn & Besiroglu (2022); Hobijn & Şahin (2009); Hosios (1990);
 Hunt (1999); Jacobson, LaLonde & Sullivan (1993); Karabarbounis & Neiman (2014); Noy & Zhang
 (2023); Nordhaus (2021); Oberfield & Raval (2021); Petrongolo & Pissarides (2001); Piketty &
-Zucman (2014); Pissarides (2000); Saez & Zucman (2016); Shimer (2005).
+Zucman (2014); Pissarides (2000); Saez & Zucman (2016)*; Shimer (2005).
+
+\* Not in the survey: Saez, E., & Zucman, G. (2016). Wealth inequality in the United States
+since 1913: Evidence from capitalized income tax data. *Quarterly Journal of Economics*,
+131(2), 519–578. https://doi.org/10.1093/qje/qjw004
