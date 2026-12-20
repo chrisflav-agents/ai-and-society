@@ -354,7 +354,7 @@ calibration. Survey section numbers refer to [`survey.md`](survey.md).
 | Symbol | JSON key | Unit | Default | Source / reasoning |
 |---|---|---|---|---|
 | `β` | `production.capitalElasticity` | – | 0.30 | Capital share of roughly 1/3 in national accounts (PWT `labsh` ≈ 0.6); `β` is the part of it not tied to automatable tasks. |
-| `σ` | `production.taskElasticity` | – | 0.7 | Aggregate capital–labour elasticity estimates range from about 0.4–0.6 (Chirinko 2008) and ≈ 0.7 (Oberfield & Raval 2021) to ≈ 1.25 (Karabarbounis & Neiman 2014). The key uncertainty of the model (§10). |
+| `σ` | `production.taskElasticity` | – | 0.7 | Aggregate capital–labour elasticity estimates range from about 0.4–0.6 (Chirinko 2008) and 0.5–0.7 (Oberfield & Raval 2021) to ≈ 1.25 (Karabarbounis & Neiman 2014). The survey's baseline (§10 there) is Karabarbounis & Neiman's 1.25; the model departs from it because here `σ` is the elasticity between *tasks* — between AI-performed and labour-performed tasks and between the two groups' tasks — not between capital and labour within a task, and a value at or above 1 lets abundant AI capital replace labour without bound and makes output in the fast-AI scenario explode (see §10, sensitivity); 0.7 is at the upper end of the estimates below 1. The key uncertainty of the model (§10). |
 | `g_Z` | `production.tfpGrowth` | 1/yr | 0.003 | Together with `g_A` gives ≈ 1.4% per-capita growth without AI, close to post-2000 advanced-economy trend growth. |
 | `Ω` | `production.wealthToOutput` | yr | 3.0 | Capital–output ratios of about 3 in PWT (`rnna/rgdpna`); Piketty & Zucman (2014) report private wealth–income ratios of 4–6 including land and housing. |
 | `δ_K` | `capital.depreciation` | 1/yr | 0.05 | PWT 10.01 `delta` ≈ 3.6–4.5% in the 2010s for large advanced economies; rounded up for the equipment-heavy mix. |
@@ -378,7 +378,7 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | `m_g` | `taskShare` | – | 0.48 | 0.52 | Set so that the initial wage premium is ≈ 1.7, of the order of the US college wage premium (Acemoglu & Autor 2011). |
 | `A_g` | `productivity` | – | 1.0 | 1.0 | Normalisation (with `σ < 1`, `A_g` and `m_g` are not separately identified from wages alone). |
 | `g_A,g` | `productivityGrowth` | 1/yr | 0.01 | 0.01 | Trend labour-augmenting growth. |
-| `s_g` | `separationRate` | 1/yr | 0.35 | 0.20 | US monthly separation probability ≈ 3.4% overall (Shimer 2005), higher for less-educated workers. |
+| `s_g` | `separationRate` | 1/yr | 0.35 | 0.20 | Below the US monthly separation probability of ≈ 3.4% (≈ 0.41/yr; Shimer 2005) and above continental-European rates of 0.7–2%/month (Hobijn & Şahin 2009), like `f₀`; ranked as in the data, where less-educated workers separate more often. Group-specific rates are a calibration target. |
 | `a_g(0)` | `initialAutomation` | – | 0.15 | 0.05 | Share of tasks already done by software/robots; chosen so that AI-capital income is ≈ 4% of output initially (order of ICT capital income shares). |
 | `φ̄_g` | `maxAutomation` | – | 0.45 | 0.40 | Eloundou et al. (2024): 47–56% of all tasks in the US could be done much faster with LLMs plus complementary software — exposure, which overstates full automation. |
 | `ν_g` | `newTaskRate` | 1/yr | 0.004 | 0.006 | Acemoglu & Restrepo (2019): reinstatement raised labour's task content by ≈ 0.47%/yr in 1947–87 and ≈ 0.35%/yr in 1987–2017, against displacement of ≈ 0.48 and 0.70%/yr. Autor et al. (2024): most current employment is in job types that did not exist in 1940. |
@@ -389,7 +389,7 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | Symbol | JSON key | Unit | Default | Source / reasoning |
 |---|---|---|---|---|
 | `ξ` | `labourMarket.matchingElasticity` | – | 0.5 | Petrongolo & Pissarides (2001): 0.5–0.7. |
-| `η` | `labourMarket.bargainingPower` | – | 0.5 | `η = ξ` (Hosios condition). |
+| `η` | `labourMarket.bargainingPower` | – | 0.5 | `η = ξ` (Hosios 1990 condition). |
 | `f₀ = μ` | `labourMarket.jobFindingRate` | 1/yr | 4.0 | Monthly job-finding probabilities of ≈ 0.45 in the US (Shimer 2005) but well below 0.1 in Germany, France or Italy (Hobijn & Şahin 2009); 4/yr (≈ 0.28 monthly) is in between. Initial unemployment 8% (routine) and 4.8% (non-routine). |
 | `r̄` | `labourMarket.discountRate` | 1/yr | 0.04 | |
 | `ℓ` | `labourMarket.homeProduction` | – | 0.15 | With `b = 0.4`, `z ≈ 0.55` of the wage: between Shimer (2005, 0.4 of productivity) and Hagedorn & Manovskii (2008, 0.955). |
@@ -406,7 +406,7 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | `s_max` | `savings.maxRate` | – | 0.4 | |
 | `n` | `population.growth` | 1/yr | 0.003 | |
 | `o` | `population.ownerShare` | – | 0.01 | Top 1%. |
-| `ω_o` | `population.ownerRelativeWealth` | – | 33 | Top-1% wealth share ≈ 1/3 (Saez & Zucman 2016 report ≈ 40% for the US in 2012). |
+| `ω_o` | `population.ownerRelativeWealth` | – | 33 | Top-1% wealth share ≈ 1/3 (Saez & Zucman 2016 report ≈ 42% for the US in 2012). |
 | `τ_L` | `fiscal.laborTax` | – | 0.30 | Average effective labour tax rates in OECD countries. |
 | `τ_K` | `fiscal.capitalTax` | – | 0.25 | |
 | `γ_G` | `fiscal.govConsumptionShare` | – | 0.20 | |
@@ -449,9 +449,9 @@ Figures are produced by `scripts/run-all.sh` and `scripts/plot.py`.
 **Technology scenarios.** In the baseline the automated share of routine tasks rises from 15%
 to about 43% by 2075, the labour share falls from 64% to 54% and unemployment rises by
 about two points around 2050 before receding as displaced workers retrain; output per adult
-grows about 3% a year. Fast AI compresses this into the 2030s: unemployment peaks near 16% in
-2037 — more than half of it structural (displaced workers who have not yet retrained) — the
-labour share falls to about 34% in the mid-2040s, and then *recovers*: with `σ < 1`, once AI
+grows about 3% a year (4.6-fold by 2075). Fast AI compresses this into the 2030s: unemployment
+peaks near 16% in 2037 — more than half of it structural (displaced workers who have not yet
+retrained) — the labour share falls to about 34% in the mid-2040s, and then *recovers*: with `σ < 1`, once AI
 capital is abundant the remaining labour tasks become the scarce factor, and new tasks keep
 diluting automation. Real wages fall behind output during the transition but are not lower in
 absolute terms at any point, because augmentation and capital deepening raise the marginal
@@ -460,6 +460,20 @@ unemployment barely moves, and income gains are smaller. Strong new-task creatio
 labour share higher, but in this model it slightly lowers output: new tasks are only modelled
 as labour-intensive, not as more productive (see limitations).
 
+**Growth and the interest rate.** The fast-AI numbers above come with growth far outside
+historical experience: output per adult is about **38 times** its 2025 level by 2075 (about
+7.6% a year). The net return on capital `r = MPK − δ_K` rises from 5.6% in 2025 to a peak of
+about **39%** in 2044 and is still 19% in 2075 (baseline: 5.7% → 15% around 2062). Both are
+mechanical consequences of the model's structure: cheap AI capital makes the automated tasks
+nearly free, the remaining labour tasks and traditional capital become scarce (`σ < 1`), and
+saving cannot rise above `s_max = 0.4` to arbitrage the return away (K1, A6′). The peak
+interest rate is about 30% with `σ = 0.5`, 50% with `σ = 0.9`, and 181% at the end of the
+`full-automation` run, where output per adult grows by seven orders of magnitude. These paths
+are not forecasts; they show that the scenario's assumptions on AI prices and capability imply
+returns that a model with forward-looking saving, adjustment costs or a finite supply of
+complementary inputs (energy, land, data) would cap. Read the labour-share and unemployment
+results with this in mind.
+
 ![Policy: unemployment](figures/policy-unemployment.svg)
 
 ![Policy: Gini](figures/policy-gini.svg)
@@ -467,9 +481,11 @@ as labour-intensive, not as more productive (see limitations).
 **Policy variants (fast AI).** Retraining (three times faster) cuts the unemployment peak
 from about 16% to about 11.5% at a small fiscal cost, without changing the long-run outcome.
 An AI tax of 30% that funds a UBI of 10% of output per adult lowers the Gini of disposable
-income across household types by about 0.06 at the peak (0.35 → 0.28) and by about 0.05 in
-2075, at a cost of up to about 5% of output in the 2040s and 2% by 2075 (the tax slows AI
-investment and adoption). Shorter hours lower output
+income across household types by about 0.06 at the peak (0.34 → 0.28) and by about 0.05 in
+2075, at a cost of up to about 3.5% of output around 2050 and 1% by 2075. The cost comes from
+lower AI *investment* (the AI capital stock is about 15% smaller), not from slower automation:
+adoption is bound by the frontier (T4), `π_g` stays above 0.98 with the tax, and the automated
+shares are the same with and without it (0.73 / 0.68 in 2075). Shorter hours lower output
 roughly in proportion and raise hourly wages, but do not reduce unemployment: in a
 search-and-matching model job creation depends on the surplus per job, not on the amount of
 work to share — in line with the evidence from French and German hours reductions (Crépon &
@@ -483,8 +499,9 @@ balanced growth path with growth `g_A + g_Z/(1 − β)` and constant shares and 
 labour share goes to zero (test `limiting case: full automation`). Both hold for every
 parameter value in the respective class, but are tested for the defaults only.
 
-**Sensitivity.** The elasticity `σ` dominates the growth results. With `σ = 0.9` output per
-adult in the fast-AI scenario grows about 200-fold in 50 years (close to an "AI growth
+**Sensitivity.** The elasticity `σ` dominates the growth results. With the default
+`σ = 0.7` output per adult in the fast-AI scenario grows about 38-fold in 50 years; with
+`σ = 0.9` it grows about 200-fold (close to an "AI growth
 explosion" in the sense of Aghion, Jones & Jones 2019 and Nordhaus 2021), and the labour share
 recovers only to about 32%; with `σ = 0.5` it grows about sixteen-fold and the labour share
 returns to about 61%, close to its initial level. These numbers show what drives the model, not what
@@ -548,11 +565,15 @@ Acemoglu & Restrepo (2018, 2019, 2022); Aghion, Jones & Jones (2019); Autor, Chi
 Seegmiller (2024); Autor, Dorn, Katz, Patterson & Van Reenen (2020); Autor, Levy & Murnane (2003); Brynjolfsson, Li & Raymond (2025); Card, Kluve & Weber (2018);
 Chemin & Wasmer (2009); Chirinko (2008); Comin & Hobijn (2010); Crépon & Kramarz (2002); Davis &
 von Wachter (2011); Doms, Dunn, Oliner & Sichel (2004); Eloundou, Manning, Mishkin & Rock (2024);
-Hagedorn & Manovskii (2008); Hobbhahn & Besiroglu (2022); Hobijn & Şahin (2009); Hosios (1990);
+Hagedorn & Manovskii (2008); Hobbhahn & Besiroglu (2022); Hobijn & Şahin (2009); Hosios (1990)*;
 Hunt (1999); Jacobson, LaLonde & Sullivan (1993); Karabarbounis & Neiman (2014); Noy & Zhang
 (2023); Nordhaus (2021); Oberfield & Raval (2021); Petrongolo & Pissarides (2001); Piketty &
 Zucman (2014); Pissarides (2000); Saez & Zucman (2016)*; Shimer (2005).
 
-\* Not in the survey: Saez, E., & Zucman, G. (2016). Wealth inequality in the United States
-since 1913: Evidence from capitalized income tax data. *Quarterly Journal of Economics*,
-131(2), 519–578. https://doi.org/10.1093/qje/qjw004
+\* Not in the survey:
+
+* Hosios, A. J. (1990). On the efficiency of matching and related models of search and
+  unemployment. *Review of Economic Studies*, 57(2), 279–298. https://doi.org/10.2307/2297382
+* Saez, E., & Zucman, G. (2016). Wealth inequality in the United States since 1913: Evidence
+  from capitalized income tax data. *Quarterly Journal of Economics*, 131(2), 519–578.
+  https://doi.org/10.1093/qje/qjw004

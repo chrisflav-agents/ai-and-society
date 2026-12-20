@@ -27,7 +27,7 @@ For each block, the literature has to tell us three things: the size of the elas
 
 In the static model with capital fixed, automation lowers employment and the labour share and can lower wages. New tasks do the opposite. In the dynamic version, research is directed and capital accumulates. If the long-run rental rate of capital is low enough relative to the wage, all tasks end up automated. Otherwise there is a stable balanced growth path on which automation and new-task creation proceed together. Inequality rises during transitions driven by either force.
 
-**Displacement vs. reinstatement.** Acemoglu & Restrepo (2019, JEP) split the growth of the wage bill per capita into three effects: productivity, composition/substitution, and task content (displacement minus reinstatement). The figures below are from the NBER working-paper version (w25684) *[WP]*.
+**Displacement vs. reinstatement.** Acemoglu & Restrepo (2019, JEP) split the growth of the wage bill per capita into three effects: productivity, composition/substitution, and task content (displacement minus reinstatement). The figures below are reported in the JEP article (and in the NBER working paper w25684).
 
 | Period | Wage bill per capita | Productivity effect | Displacement | Reinstatement |
 |---|---|---|---|---|
@@ -123,7 +123,7 @@ These sources disagree on exact timing and magnitude. Allen notes that Clark's i
   - The most skilled agents saw little gain.
 
 **Labour-market effects so far.**
-- Humlum & Vestergaard link Danish adoption surveys to administrative records. The original title was "Large Language Models, Small Labor Market Effects" (2025); NBER w33777 was later retitled "Still Waters, Rapid Currents". They estimate precise null effects on earnings and recorded hours, **ruling out effects larger than 2%** two years after ChatGPT's launch. Chatbot users report average time savings of about **3%** *[secondary]*. Tasks are being reorganised.
+- Humlum & Vestergaard link Danish adoption surveys to administrative records. The original title was "Large Language Models, Small Labor Market Effects" (2025); NBER w33777 was later retitled "Still Waters, Rapid Currents". They estimate precise null effects on earnings and recorded hours. The original 2025 paper rules out effects larger than **1%**; the later NBER version rules out effects larger than **2%** two years after ChatGPT's launch. Chatbot users report average time savings of about **3%** *[secondary]*. Tasks are being reorganised.
 - Brynjolfsson, Chandar & Chen ("Canaries in the Coal Mine?", Stanford Digital Economy Lab) use ADP payroll data.
   - The August 2025 version reported a **13%** relative employment decline for 22–25-year-olds in the most AI-exposed occupations *[secondary]*.
   - The August 2026 version finds no economy-wide displacement. Employment of 22–25-year-olds in exposed occupations is **19%** below the path of less-exposed peers.
@@ -297,7 +297,7 @@ In 2019, the cross-country median δ was 0.045. This gives a capital share of ro
 
 | Parameter | Baseline / range | Source(s) | Notes |
 |---|---|---|---|
-| Elasticity of substitution, labour vs. AI/automation capital in tasks | 1.25 (0.5–2) | Karabarbounis & Neiman 2014; Oberfield & Raval 2021; Chirinko 2008 | Sign of labour-share response flips at 1 |
+| Elasticity of substitution, labour vs. AI/automation capital in tasks | 1.25 (0.5–2) | Karabarbounis & Neiman 2014; Oberfield & Raval 2021; Chirinko 2008 | Sign of labour-share response flips at 1. The model uses 0.7 between tasks; see `model.md` §9 |
 | Elasticity between skill groups | 1.4 (1.4–2.9) | Katz & Murphy 1992; Acemoglu & Autor 2011 | |
 | Capital share (1 − labour share) | 0.37–0.44 (rich economies, 2010s) | PWT 10.01 `labsh` (own computation) | Labour share fell 3–6 pp since the 1970s (US, DEU, FRA, JPN) |
 | Depreciation, traditional capital | 0.036–0.045/yr | PWT 10.01 `delta` | Median across all countries in 2019: 0.045 |
@@ -313,7 +313,7 @@ In 2019, the cross-country median δ was 0.045. This gives a capital share of ro
 | AI task exposure | 80% of workers ≥10% of tasks; 19% ≥50%; 15% of tasks (LLM alone), 47–56% (with software) | Eloundou et al. 2023/2024 | Feasibility, not adoption |
 | AI tasks profitably automatable within 10 yr | 4.6% (20% exposed × 23%) | Acemoglu 2025 | Low anchor |
 | Within-task productivity gain | 14–15% average; 30–36% for low-skill; −40% time in writing | Brynjolfsson, Li & Raymond 2025; Noy & Zhang 2023 | |
-| Displacement / reinstatement (US) | −0.48 / +0.47 %/yr (1947–87); −0.70 / +0.35 %/yr (1987–2017) | Acemoglu & Restrepo 2019 *[WP]* | |
+| Displacement / reinstatement (US) | −0.48 / +0.47 %/yr (1947–87); −0.70 / +0.35 %/yr (1987–2017) | Acemoglu & Restrepo 2019 | |
 | Robot exposure effect | −0.2 pp E/P and −0.42% wages per robot per 1,000 workers | Acemoglu & Restrepo 2020 | |
 | Automation share of wage-structure change | 50–70% (1980–2016) | Acemoglu & Restrepo 2022 | |
 | Displaced-worker earnings loss | 25%/yr persistent; PV 1.4–2.8 years of earnings | Jacobson, LaLonde & Sullivan 1993; Davis & von Wachter 2011 | |
@@ -399,7 +399,7 @@ In 2019, the cross-country median δ was 0.045. This gives a capital share of ro
 - Guerreiro, J., Rebelo, S., & Teles, P. (2022). Should robots be taxed? *Review of Economic Studies* 89(1), 279–311. https://doi.org/10.1093/restud/rdab019
 - Hagedorn, M., & Manovskii, I. (2008). The cyclical behavior of equilibrium unemployment and vacancies revisited. *American Economic Review* 98(4), 1692–1706. https://doi.org/10.1257/aer.98.4.1692 (ECB WP 853: https://www.ecb.europa.eu/pub/pdf/scpwps/ecbwp853.pdf)
 - Hobbhahn, M., & Besiroglu, T. (2022). Trends in GPU price-performance. Epoch AI, 27 June 2022. https://epoch.ai/blog/trends-in-gpu-price-performance
-- Hobijn, B., & Şahin, A. (2009). Job-finding and separation rates in the OECD. *Economics Letters* 104(3), 107–111. (FRBNY Staff Report 298, 2007: https://www.newyorkfed.org/research/staff_reports/sr298.html)
+- Hobijn, B., & Şahin, A. (2009). Job-finding and separation rates in the OECD. *Economics Letters* 104(3), 107–111. https://doi.org/10.1016/j.econlet.2009.04.013 (FRBNY Staff Report 298, 2007: https://www.newyorkfed.org/research/staff_reports/sr298.html)
 - Humlum, A., & Vestergaard, E. (2025). Large language models, small labor market effects. NBER WP 33777 (later retitled "Still Waters, Rapid Currents: Early Labor Market Transformation under Generative AI"). https://doi.org/10.3386/w33777 ; SSRN https://doi.org/10.2139/ssrn.5219933
 - Hunt, J. (1999). Has work-sharing worked in Germany? *Quarterly Journal of Economics* 114(1), 117–148. https://doi.org/10.1162/003355399555963
 - Jacobson, L. S., LaLonde, R. J., & Sullivan, D. G. (1993). Earnings losses of displaced workers. *American Economic Review* 83(4), 685–709. (No DOI; Upjohn WP 92-11: https://doi.org/10.17848/wp92-11)
