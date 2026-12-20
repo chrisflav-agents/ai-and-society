@@ -20,8 +20,13 @@ row — are [`calibration/us-2025.md`](calibration/us-2025.md) (the baseline),
 [`calibration/us-1980-backtest-sbtc.md`](calibration/us-1980-backtest-sbtc.md) (the
 back-test). The numbers quoted below are taken from them. `lake test` checks that re-running
 the baseline calibration reproduces `scenarios/baseline.json` and that the committed
-back-test scenarios reproduce their targeted moments. CI re-runs all calibrations and fails
-if a scenario or a report changes.
+back-test scenarios reproduce their targeted moments. The calibration workflow of CI
+(`.github/workflows/calibration.yml`, about half an hour) re-runs all calibrations on main, weekly
+and on pull requests that change the data, the calibration files or the calibration code, and
+fails if a scenario, a report or a compared series changes by more than 0.1% (relative; plus one
+unit in the last printed digit). It compares numbers, not bytes
+(`scripts/compare_outputs.py`), because the last bits of `exp`, `log` and `pow` can differ between
+machines and move the optimiser slightly; 0.1% is far below the standard errors of the estimates.
 
 ## 1. Data
 
