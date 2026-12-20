@@ -15,7 +15,7 @@ Needs `lake build AiSociety` first (for the C code of the project's modules) and
    WebAssembly threads on cross-origin-isolated pages, which GitHub Pages cannot serve.
 3. Link with `main.c`, which exports `ai_society_handle(request) -> response`.
 
-Intermediate files go to `<out>/../wasm-build/` and are reused when their inputs are unchanged.
+Intermediate files go to `.lake/build/wasm/` and are reused when their inputs are unchanged.
 See web/wasm/README.md.
 """
 
@@ -141,7 +141,7 @@ def main():
     lean = pathlib.Path(shutil.which("lean") or sys.exit("lean not found"))
     prefix = pathlib.Path(run([lean, "--print-prefix"], cwd=ROOT).strip())
     out = a.out.resolve()
-    build = out.parent / "wasm-build"
+    build = ROOT / ".lake/build/wasm"
     lean_src = a.lean_src.resolve() / "src"
     libuv = a.libuv.resolve()
     if (lean_src / "include/lean/lean.h").read_bytes() != (prefix / "include/lean/lean.h").read_bytes():
