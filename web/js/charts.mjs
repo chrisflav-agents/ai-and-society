@@ -93,12 +93,99 @@ const scale = (d0, d1, r0, r1) => (v) => r0 + ((v - d0) / (d1 - d0 || 1)) * (r1 
 
 const LINE_STYLES = { solid: "", dashed: "6 4", dotted: "1.5 4" };
 
+// ---------------------------------------------------------------------------------------------
+// Info button: an (i) next to the title that opens a short explanation with a link to the
+// methods. It opens on hover, on keyboard focus and on click or tap; a click pins it open, a
+// second click closes it. Escape, moving the focus elsewhere and clicking outside close it.
+
+let infoCount = 0;
+let openInfo = null;
+let quietFocus = false;
+
+if (typeof document !== "undefined") {
+  document.addEventListener("pointerdown", (e) => {
+    if (openInfo && !openInfo.wrap.contains(e.target)) openInfo.close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && openInfo) {
+      const { wrap, close } = openInfo;
+      close();
+      if (wrap.contains(document.activeElement)) {
+        quietFocus = true;
+        wrap.querySelector("button").focus();
+        quietFocus = false;
+      }
+    }
+  });
+}
+
+function infoButton(parent, title, info) {
+  const id = `chart-info-${++infoCount}`;
+  const wrap = html("div", { class: "info" }, parent);
+  const button = html("button", {
+    type: "button", class: "info-button", "aria-expanded": "false", "aria-controls": id,
+    "aria-describedby": id, "aria-label": `About this chart: ${title}`,
+  }, wrap, "i");
+  const pop = html("div", { class: "info-popover", id }, wrap);
+  pop.hidden = true;
+  html("p", {}, pop, info.text);
+  html("a", { href: info.href }, pop, "More in the methods");
+  let pinned = false, hoverTimer;
+  const state = {
+    wrap,
+    open(pin = false) {
+      clearTimeout(hoverTimer);
+      pinned ||= pin;
+      if (openInfo && openInfo !== state) openInfo.close();
+      openInfo = state;
+      pop.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    },
+    close() {
+      clearTimeout(hoverTimer);
+      pinned = false;
+      if (openInfo === state) openInfo = null;
+      pop.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    },
+    get pinned() { return pinned; },
+  };
+  button.addEventListener("click", () => {
+    if (!pop.hidden && pinned) state.close(); else state.open(true);
+  });
+  button.addEventListener("focus", () => { if (!quietFocus) state.open(); });
+  wrap.addEventListener("focusout", (e) => {
+    if (!wrap.contains(e.relatedTarget)) state.close();
+  });
+  wrap.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") state.open(); });
+  wrap.addEventListener("pointerleave", (e) => {
+    if (e.pointerType !== "mouse" || pinned || wrap.contains(document.activeElement)) return;
+    hoverTimer = setTimeout(() => state.close(), 250);
+  });
+  return state;
+}
+
 /** Frame shared by every chart: caption, legend, plot area, tooltip and table. */
 function frame(container, spec, legendItems) {
+  // Charts are redrawn whenever the model reruns: keep an open explanation open and focused.
+  const prev = container.querySelector(".info");
+  const focused = prev?.contains(document.activeElement) ? document.activeElement.localName : null;
+  const open = prev && openInfo?.wrap === prev ? { pinned: openInfo.pinned } : null;
+  if (open) openInfo.close();
   container.replaceChildren();
   const fig = html("figure", { class: "chart" }, container);
   const cap = html("figcaption", {}, fig);
-  html("span", { class: "chart-title" }, cap, spec.title);
+  const head = html("div", { class: "chart-head" }, cap);
+  html("span", { class: "chart-title" }, head, spec.title);
+  if (spec.info) {
+    const info = infoButton(head, spec.title, spec.info);
+    if (open) info.open(open.pinned);
+    if (focused) {
+      quietFocus = true;
+      info.wrap.querySelector(focused)?.focus();
+      quietFocus = false;
+    }
+  }
   const subtitle = spec.subtitle ? html("span", { class: "chart-subtitle" }, cap, spec.subtitle) : null;
   const legend = html("ul", { class: "legend" }, fig);
   for (const item of legendItems) {

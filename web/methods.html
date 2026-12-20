@@ -55,10 +55,10 @@
     rate. Money values are relative to GDP per adult in 2025.
     (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md">model.md §1–8</a>)</p>
 
-  <h3>Who captures the gain</h3>
+  <h3 id="value-chain">Who captures the gain</h3>
   <p>The value-chain block compares your scenario with the same economy without further
     automation (automation held at its 2025 level, no AI productivity boost). The difference
-    in output is the gain from AI. AI services reach adopting firms through compute and energy
+    in net output (output minus depreciation) is the gain from AI. AI services reach adopting firms through compute and energy
     suppliers, model providers and intermediaries; each layer charges a markup (scarcity rents
     for compute, Cournot competition capped by open-weight models for providers, Cournot
     competition capped by in-house development for intermediaries). Markups reduce AI use
@@ -67,6 +67,82 @@
     consumers, through the pass-through of cost savings into prices. The explorer shows the
     present value of each part at a 3% discount rate, and each part year by year.
     (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#13-value-chain-who-captures-the-gains-from-ai">model.md §13</a>)</p>
+
+  <h2 id="charts">What the charts show</h2>
+  <p>Every chart shows one year per point, from 2025 to 2075, for your scenario, the calibrated
+    baseline and, if you choose one, a second scenario. The (i) button next to each chart's
+    title summarises this section.</p>
+
+  <h3 id="unemployment">Unemployment</h3>
+  <p>The unemployment rate counts job seekers and displaced workers as a share of the labour
+    force. The frictional rate is the one that hiring and separations alone would sustain;
+    structural unemployment is the pool of workers whose tasks were automated and who must
+    retrain before they can search again. Job seekers include new entrants to the labour
+    force. While the labour market adjusts, the actual rate differs from the sum of the two;
+    the difference is a transitional gap. Automation therefore raises unemployment for a
+    while, and it falls back as displaced workers retrain and find jobs. Unemployed job
+    seekers, but not displaced workers before they have retrained, move to the better-paid group.
+    The 2025 level is calibrated to US unemployment by education.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#6-labour-market">model.md §6</a>)</p>
+
+  <h3 id="wages">Wages by group</h3>
+  <p>The wage of an employed worker of each skill group, set by bargaining in the group's
+    labour market. Like all money values it is measured relative to GDP per adult in 2025.
+    Automation holds a group's wage back relative to output, while productivity growth,
+    capital accumulation and the productivity AI adds to the tasks workers keep push it up.
+    In the fast-AI scenario real wages fall behind output during the transition but are not
+    lower in absolute terms at any point. Incomes are equal within a group.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#10-scenarios-and-results">model.md §10</a>)</p>
+
+  <h3 id="automation">Tasks done by AI</h3>
+  <p>The share of each group's tasks that are automated. A task can be automated once it lies
+    below the capability frontier (and below the group's ceiling, the breadth slider); firms
+    automate it at a finite speed, and only where AI is cheaper than labour. New tasks for
+    labour dilute the automated share, so the share can fall; but an automated task never
+    goes back to labour.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#3-tasks-capability-feasibility-adoption">model.md §3</a>)</p>
+
+  <h3 id="labour-share">Labour share</h3>
+  <p>The wage bill as a share of output. The rest is paid to traditional capital and AI
+    capital, or kept by firms as the surplus of their matches with workers; the four shares
+    add up to one. The back-test reproduces the direction of the historical decline of the
+    labour share but not its size (see the <a href="#backtest">back-test</a>).</p>
+
+  <h3 id="gdp">GDP per adult</h3>
+  <p>Output per adult relative to 2025. It is shown on a logarithmic scale by default, where
+    equal vertical steps are equal growth rates; the button above the chart switches to a
+    linear scale. In fast scenarios output grows far faster than in any historical
+    period: in the fast-AI scenario output per adult is about 48 times its 2025 level by 2075.
+    With fast AI and a substitutability of AI and labour of 0.9, growth is 13.4% a year, close
+    to an AI growth explosion (see the
+    <a href="#interest-rate">interest rate</a> and the <a href="#assumptions">key assumptions</a>).</p>
+
+  <h3 id="gini">Gini coefficient</h3>
+  <p>The Gini coefficient of disposable income per adult (after taxes, benefits, a basic
+    income and the budget-balancing transfer) across household types: capital owners, and the
+    employed and the unemployed of each skill group. Because incomes are equal within a type,
+    it is a lower bound of the true Gini, meant for comparing scenarios, not for matching
+    survey figures.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#8-distribution">model.md §8</a>)</p>
+
+  <h3 id="interest-rate">Interest rate</h3>
+  <p>The net real return on traditional capital: its marginal product minus depreciation. It
+    is the economy's natural rate, determined by technology and saving; the model has no
+    central bank, so it is not a policy rate. Households split their wealth so that
+    traditional and AI capital earn the same return after tax, and save more when the return
+    is high, up to a cap (40% of disposable income in the calibration).</p>
+  <p>In fast scenarios the return becomes very high: in the fast-AI scenario it rises from
+    about 7% in 2025 to a peak of about 39% in 2044, and in the full-automation scenario it
+    exceeds 400% by the end of the run. This is a mechanical consequence of the model: cheap
+    AI capital makes automated tasks nearly free, the remaining labour tasks and traditional
+    capital become scarce, and saving cannot rise enough to arbitrage the return away. These
+    paths are not forecasts. A model with forward-looking saving, adjustment costs or a finite
+    supply of complementary inputs such as energy, land and data would cap them. Read the
+    labour-share and unemployment results with this in mind.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#10-scenarios-and-results">model.md §10, "Growth and the interest rate"</a>)</p>
+
+  <p>The two value-chain charts are explained <a href="#value-chain">above</a>, the
+    back-test charts <a href="#backtest">below</a>.</p>
 
   <h2 id="calibration">Calibration</h2>
   <p>The baseline is calibrated to the United States in 2015–2024. Some parameters are taken
@@ -82,7 +158,7 @@
     choices, not estimates; the presets document what each one assumes. The values of the
     value chain are provisional.</p>
 
-  <h3>Back-test</h3>
+  <h3 id="backtest">Back-test</h3>
   <p>The model is run on computerisation in the United States, 1980–2024, with ICT as the AI
     capital of the time. It reproduces output growth and the ICT-capital path. It gets the
     college wage premium wrong (the model's premium falls, while in the data it rises) and the labour-share decline too small. Only a college-specific productivity

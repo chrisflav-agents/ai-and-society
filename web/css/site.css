@@ -118,7 +118,13 @@ button:hover { border-color: var(--ink-2); }
 .card.wide { grid-column: 1 / -1; }
 .chart { margin: 0; }
 .chart figcaption { display: flex; flex-direction: column; }
+.chart-head { position: relative; display: flex; align-items: center; gap: 0.4rem; }
 .chart-title { font-weight: 600; }
+.info { display: inline; }
+.info-button { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.5rem; height: 1.5rem; padding: 0; border-radius: 50%; font-size: 0.8rem; font-weight: 700; font-style: italic; font-family: Georgia, serif; line-height: 1; color: var(--ink-2); background: transparent; cursor: help; }
+.info-button[aria-expanded="true"] { color: var(--surface); background: var(--ink-2); border-color: var(--ink-2); }
+.info-popover { position: absolute; top: calc(100% + 0.3rem); left: 0; right: 0; max-width: 34rem; z-index: 5; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 0.6rem 0.75rem; font-size: 0.85rem; color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); }
+.info-popover p { margin: 0 0 0.4rem; }
 .chart-subtitle { font-size: 0.82rem; color: var(--ink-muted); }
 .chart figcaption.has-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; }
 .chart figcaption.has-toggle > span { grid-column: 1; }
