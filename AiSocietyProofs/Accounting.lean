@@ -43,6 +43,17 @@ theorem resource_constraint :
   simp only [consumption, saving, disposable, lumpSum, capitalIncome, rents]
   grind
 
+/-- (D1) Owners keep `1 − τ_K` of net capital income other than AI income and
+`(1 − τ_K)(1 − τ_C)` of net AI income: the AI tax is a wedge of exactly `τ_C` between the
+after-tax returns, which is what the portfolio choice (K1) and the adoption user cost (T4)
+use. -/
+theorem netCapitalIncome_split :
+    x.netCapitalIncome =
+      (1 - x.capitalTax) * (x.capitalIncome - x.depreciation - x.netAiIncome) +
+        (1 - x.capitalTax) * (1 - x.aiTax) * x.netAiIncome := by
+  simp only [netCapitalIncome, capitalTaxRevenue]
+  grind
+
 end Accounts
 
 /-- Workers are conserved: the labour force of a group changes only by entry and by

@@ -105,13 +105,29 @@ of about 45 years after invention across technologies, shorter for newer ones; `
 
 **T4 — Profitability.** Automating a task pays if AI's cost per effective unit is below
 labour's. In the task model with uniform productivities this is the comparison of
-`w_g / (h A_g)` with the AI user cost `R_C = p_C (r + δ_C + g_p) / (1 − τ_C)`. A logistic
-switch smooths it:
+`w_g / (h A_g)` with the AI user cost
+
+    R_C = p_C · (r / (1 − τ_C) + δ_C + g_p),        r = MPK − δ_K,
+
+the rental rate at which AI capital earns the same after-tax return as traditional capital
+(K1, A3). A logistic switch smooths the comparison:
 
     π_g = 1 / (1 + exp(−ln[(w_g / (h A_g)) / R_C] / ς)).
 
-`ς` is the width of the switch in log cost ratio (heterogeneous firms, frictions). A high AI
-tax `τ_C` or high wages relative to productivity change adoption speed through `π_g`.
+`ς` is the width of the switch in log cost ratio (heterogeneous firms, frictions). `π_g` is
+reported per year as `profitability`.
+
+*In all current scenarios the switch is practically inert: adoption is bound by the frontier,
+not by cost.* From 2025 on, `π_g` stays between 0.985 and 1.000 in every scenario except
+`full-automation`, also with a 30% AI tax, so adoption is effectively `κ (φ_g − a_g)⁺`. The
+reason is the calibration: initially labour costs about four times as much per effective unit
+as AI capital in the automatable tasks, and with `ς = 0.3` a log cost ratio of `ln 4 ≈ 1.4` is
+4.6 widths into the switch (`π ≈ 0.99`); the AI tax and the rising interest rate move the
+ratio by far less than that. An AI tax therefore reduces AI *investment* (K1) but in these
+scenarios not *automation*. Only in `full-automation`, where the interest rate climbs above
+60%, does `π_g` fall to about 0.41 (mid-2040s) — by then over 90% of tasks are already
+automated. Making the switch bind needs a calibration of `ς` and of the initial cost ratio,
+e.g. from the share of technically automatable tasks that are not automated.
 
 ## 4. Production
 
@@ -152,13 +168,28 @@ the tasks that remain for labour (`σ` well below 1); see the sensitivity notes 
 ## 5. Capital
 
 **K1 — Portfolio choice.** Given wealth `W = K + p_C C`, households hold the two kinds of
-capital so that their net returns are equal:
+capital so that their after-tax net returns, as paid out in D1, are equal:
 
-    MPK − δ_K = (1 − τ_C) · MPC / p_C − δ_C − g_p.
+    (1 − τ_K)(MPK − δ_K) = (1 − τ_K)(1 − τ_C)(MPC / p_C − δ_C − g_p),
 
-`g_p` is the expected capital loss on AI capital from its falling price; `τ_K` applies to both
-returns and cancels. The left side increases and the right side decreases in `C`, so the
-split is unique; it is found by bisection. (`splitWealth`)
+that is, `MPK − δ_K = (1 − τ_C)(MPC / p_C − δ_C − g_p)`. `g_p` is the capital loss on AI
+capital from its falling price; it is part of AI capital's economic depreciation
+`Dep_C = (δ_C + g_p) p_C C`, which is deducted from the base of both capital taxes (A3) and
+from net disposable income (D1, D3). The capital income tax `τ_K` applies to both net returns
+and cancels; the AI tax `τ_C` is levied on net AI income after `τ_K` (A3), so it is a wedge of
+exactly `τ_C` on AI capital's net return (`netCapitalIncome_split`, proved; tested along the
+fast-AI path for `τ_C = 0, 0.3, 0.6`). The left side increases and the right side decreases in
+`C`, so the split is unique; it is found by bisection. (`splitWealth`)
+
+*Why tax net rather than gross AI income.* A tax on gross rental income `MPC·C` would also
+tax the depreciation and obsolescence of AI capital, which are large (`δ_C + g_p = 0.17`), and
+its effective rate on the net return would depend on `τ_K`, `δ_C`, `g_p` and the return
+itself: a gross tax `τ_C` enters the portfolio condition as `τ_C/(1 − τ_K)` of the gross
+rental rate (40% for `τ_C = 0.3`, `τ_K = 0.25`), which is an even larger share of the net
+return. Taxing net
+AI income after the capital income tax keeps the statutory rate equal to the wedge that
+investors face, in the same way as a corporate tax with depreciation allowances; it is
+equivalent to a tax at rate `τ_C` on net AI income that is deductible from the base of `τ_K`.
 
 **K2 — Accumulation.** Gross investment `I = s · Y_d` (saving, A6) is added to depreciated
 stocks. Investment is irreversible: the target split of next period's wealth is computed with
@@ -258,7 +289,7 @@ identities below are **proved** for every field in `AiSocietyProofs/Accounting.l
 |---|---|
 | A1 | rents `Π = Y − Σ_g w_g E_g − MPK·K − MPC·C` (match surplus kept by firms) |
 | A2 | capital income `Y_K = MPK·K + MPC·C + Π − V`, with recruiting costs `V = Σ_g c_g y_g θ_g U_g` |
-| A3 | taxes `T = τ_L W + τ_K (Y_K − Dep) + τ_C · MPC·C`, wage bill `W`, depreciation `Dep = δ_K K + δ_C p_C C` |
+| A3 | taxes `T = τ_L W + τ_K (Y_K − Dep) + τ_C (1 − τ_K)(MPC·C − Dep_C)`, wage bill `W`, depreciation `Dep = δ_K K + Dep_C`, `Dep_C = (δ_C + g_p) p_C C` |
 | A4 | balancing transfer `T_B = T − G − Ben − UBI − Ret` |
 | A5 | disposable income `Y_d = W + Y_K − T + Ben + UBI + T_B` |
 | A6 | saving `S = s_t · Y_d` |
@@ -278,6 +309,8 @@ Proved identities (`AiSocietyProofs`):
 
 * `shares_sum_one`: labour + capital + AI-capital + rent shares = 1;
 * `budget_balanced`: `T = G + Ben + UBI + Ret + T_B`;
+* `netCapitalIncome_split`: owners keep `1 − τ_K` of net non-AI capital income and
+  `(1 − τ_K)(1 − τ_C)` of net AI income (the wedge used by K1 and T4);
 * `disposable_eq`: `Y_d = Y − V − G − Ret` — taxes and transfers only redistribute;
 * `resource_constraint`: `Y = Cons + S + G + V + Ret` (consumption, investment, government
   consumption, recruiting, retraining);
@@ -292,7 +325,7 @@ Proved identities (`AiSocietyProofs`):
 Household types: capital owners (population share `o`, no labour income), and for each group
 `g` the employed (`E_g`) and the unemployed (`U_g + M_g`).
 
-**D1 — Capital income.** Net capital income `(1 − τ_K)(Y_K − Dep) − τ_C MPC·C` is distributed
+**D1 — Capital income.** Net capital income `(1 − τ_K)(Y_K − Dep) − τ_C (1 − τ_K)(MPC·C − Dep_C)` is distributed
 in proportion to wealth per person; a member of group `g` holds `ω_g` times average wealth,
 an owner `ω_o` (US top-1% wealth shares of 30–40% correspond to `ω_o ≈ 30–40` for `o = 0.01`;
 Saez & Zucman 2016).
@@ -379,7 +412,7 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | `γ_G` | `fiscal.govConsumptionShare` | – | 0.20 | |
 | `b` | `fiscal.unemploymentReplacement` | – | 0.40 | OECD net replacement rates for the initial phase of unemployment vary widely around this value. |
 | `t_P`, `T_P` | `policy.startYear`, `policy.phaseInYears` | yr | 2027, 5 | |
-| `τ_C` | `policy.aiTax` | – | 0 | Policy lever. |
+| `τ_C` | `policy.aiTax` | – | 0 | Policy lever: tax on net AI-capital income after the capital income tax (A3). |
 | `u_B` | `policy.ubiShare` | – | 0 | Policy lever. |
 | `β_R` | `policy.retrainingBoost` | – | 1 | Policy lever: multiplier on `ρ_M` and `ρ`. Card, Kluve & Weber (2018) find training programmes' effects small in the short run and larger after 2–3 years. |
 | `c_R` | `policy.retrainingCost` | mean wages | 0.5 | |

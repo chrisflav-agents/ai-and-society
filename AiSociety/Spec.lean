@@ -77,13 +77,17 @@ structure Accounts (α : Type) where
   rentC : α
   /-- Vacancy (recruiting) costs `Σ_g c_g y_g V_g`. -/
   vacancyCost : α
-  /-- Depreciation `δ_K K + δ_C p_C C`. -/
-  depreciation : α
+  /-- Depreciation of traditional capital `δ_K K`. -/
+  capitalDepreciation : α
+  /-- Economic depreciation of AI capital `(δ_C + g_p) p_C C`: physical wear plus the capital
+  loss from the falling AI price (obsolescence). -/
+  aiDepreciation : α
   /-- Labour income tax rate. -/
   laborTax : α
   /-- Capital income tax rate (on income net of depreciation). -/
   capitalTax : α
-  /-- Extra tax on automation/AI capital rental income. -/
+  /-- Extra tax on net automation/AI capital income, levied on the income left after the capital
+  income tax (A3). -/
   aiTax : α
   /-- Government consumption. -/
   govConsumption : α
@@ -99,7 +103,7 @@ structure Accounts (α : Type) where
 
 namespace Accounts
 
-variable (x : Accounts α)
+variable [OfNat α 1] (x : Accounts α)
 
 /-- (A1) Pure profits (match rents): output not paid to labour or as factor rentals. -/
 def rents : α := x.output - x.wageBill - x.rentK - x.rentC
@@ -107,9 +111,24 @@ def rents : α := x.output - x.wageBill - x.rentK - x.rentC
 /-- (A2) Gross capital income: everything that is not wages or recruiting costs. -/
 def capitalIncome : α := x.rentK + x.rentC + x.rents - x.vacancyCost
 
+/-- Depreciation `Dep = δ_K K + (δ_C + g_p) p_C C`. -/
+def depreciation : α := x.capitalDepreciation + x.aiDepreciation
+
+/-- Net AI-capital income `MPC·C − (δ_C + g_p) p_C C`, the base of the AI tax. -/
+def netAiIncome : α := x.rentC - x.aiDepreciation
+
+/-- Taxes on capital income: the capital income tax on net capital income and the AI tax on
+net AI income after the capital income tax, so that an owner keeps `(1 − τ_K)(1 − τ_C)` of
+net AI income and `(1 − τ_K)` of all other net capital income (A3). -/
+def capitalTaxRevenue : α :=
+  x.capitalTax * (x.capitalIncome - x.depreciation) +
+    x.aiTax * ((1 - x.capitalTax) * x.netAiIncome)
+
 /-- (A3) Tax revenue. -/
-def taxRevenue : α :=
-  x.laborTax * x.wageBill + x.capitalTax * (x.capitalIncome - x.depreciation) + x.aiTax * x.rentC
+def taxRevenue : α := x.laborTax * x.wageBill + x.capitalTaxRevenue
+
+/-- (D1) Capital income net of depreciation and of the taxes on it. -/
+def netCapitalIncome : α := x.capitalIncome - x.depreciation - x.capitalTaxRevenue
 
 /-- (A4) The budget-balancing transfer to households (negative: a levy); it is distributed in
 proportion to market income (D2). -/

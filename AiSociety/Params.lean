@@ -147,7 +147,8 @@ structure Fiscal where
 structure Policy where
   startYear : Float
   phaseInYears : Float
-  /-- `τ_C`: tax on AI capital rental income. -/
+  /-- `τ_C`: tax on net AI-capital income (after depreciation, obsolescence and the capital
+  income tax). -/
   aiTax : Float
   /-- UBI per adult as a share of current output per adult. -/
   ubiShare : Float

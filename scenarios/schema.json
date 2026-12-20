@@ -430,7 +430,7 @@
             },
             "aiTax": {
               "type": "number",
-              "description": "τ_C: tax on AI-capital rental income (A3, K1, T4).",
+              "description": "τ_C: tax on net AI-capital income after the capital income tax (A3, K1, T4).",
               "minimum": 0,
               "exclusiveMaximum": 1
             },

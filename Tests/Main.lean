@@ -209,6 +209,42 @@ def testMonotonicity : TestM Unit := do
   let harsh := simulate { fast with labourMarket := { fast.labourMarket with displacementIntensity := 1 } }
   check "more displacement ⇒ higher peak unemployment" (peak harsh > peak f)
 
+/-- After-tax net income (D1) of a single asset with gross rental income `rent` and economic
+depreciation `dep`, taxed as in A3 with the tax rates of `acc`. -/
+def assetNetIncome (acc : Spec.Accounts Float) (isAi : Bool) (rent dep : Float) : Float :=
+  let one : Spec.Accounts Float :=
+    { output := rent, wageBill := 0, rentK := if isAi then 0 else rent,
+      rentC := if isAi then rent else 0, vacancyCost := 0,
+      capitalDepreciation := if isAi then 0 else dep, aiDepreciation := if isAi then dep else 0,
+      laborTax := acc.laborTax, capitalTax := acc.capitalTax, aiTax := acc.aiTax,
+      govConsumption := 0, benefits := 0, ubi := 0, retraining := 0, savingRate := 0 }
+  one.netCapitalIncome
+
+def testAiTaxWedge : TestM Unit := do
+  section_ "AI tax: the K1 split equalises the after-tax returns that D1 pays"
+  let fast ← load "fast-ai"
+  for τC in [0.0, 0.3, 0.6] do
+    let p := { fast with policy := { fast.policy with aiTax := τC } }
+    let run := simulate p
+    let mut worst := 0.0
+    for k in [0:run.periods.size] do
+      if k % 20 != 0 then continue
+      let per := run.periods[k]!
+      let s := run.states[k]!
+      let x := per.exo
+      let employed := s.groups.map (·.employed)
+      let automated := s.groups.map (·.automated)
+      let (K, C) := splitWealth p x (s.capital + x.aiPrice * s.aiCapital) employed automated
+      if C ≤ 0 then continue
+      let pr := produce p x K C employed automated
+      -- one unit of wealth in each asset
+      let netK := assetNetIncome per.accounts false pr.mpk p.capital.depreciation
+      let netC := assetNetIncome per.accounts true (pr.mpc / x.aiPrice)
+        (p.aiCapital.depreciation + p.aiCapital.priceDecline)
+      worst := max worst (netK - netC).abs
+    check s!"equal after-tax net returns at the K1 split (τ_C = {τC})" (worst < 1e-9)
+      s!"max gap {worst}"
+
 def testReproducibility : TestM Unit := do
   section_ "reproducibility"
   let sc ← loadScenario (scenarioDir / "baseline.json")
@@ -293,6 +329,7 @@ def main : IO UInt32 := do
       testBalancedGrowth
       testFullAutomation
       testMonotonicity
+      testAiTaxWedge
       testReproducibility
       testSpeed : TestM Unit).run {}
   for f in o.failures do IO.eprintln s!"FAIL {f}"

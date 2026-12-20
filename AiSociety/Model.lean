@@ -107,7 +107,8 @@ def produce (p : Params) (x : Exogenous) (K C : Float) (employed automated : Arr
       common * taskMarginal σ X laborFactors[i]! * x.hours * x.laborProductivity[i]! }
 
 /-- (K1) Split of wealth `W` into traditional capital and AI capital (in efficiency units) that
-equalises the net returns `MPK − δ_K = (1 − τ_C) MPC / p_C − δ_C − g_p`. -/
+equalises the after-tax net returns `(1 − τ_K)(MPK − δ_K) = (1 − τ_K)(1 − τ_C)(MPC / p_C − δ_C − g_p)`
+(D1); `1 − τ_K` cancels. -/
 def splitWealth (p : Params) (x : Exogenous) (W : Float) (employed automated : Array Float) :
     Float × Float :=
   let sC := (List.range p.groups.size).foldl
@@ -118,7 +119,8 @@ def splitWealth (p : Params) (x : Exogenous) (W : Float) (employed automated : A
     let C := W * v / x.aiPrice
     let pr := produce p x K C employed automated
     (pr.mpk - p.capital.depreciation) -
-      ((1 - x.aiTax) * pr.mpc / x.aiPrice - p.aiCapital.depreciation - p.aiCapital.priceDecline)
+      (1 - x.aiTax) *
+        (pr.mpc / x.aiPrice - p.aiCapital.depreciation - p.aiCapital.priceDecline)
   let v := bisectIncreasing gap 1e-12 (1 - 1e-12)
   (W * (1 - v), W * v / x.aiPrice)
 
@@ -217,8 +219,8 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
   let feasibleNext := (Array.range n).map fun i =>
     let g := p.groups[i]!
     Spec.frontierStep dt lamI g.maxAutomation g.newTaskRate s.groups[i]!.feasible
-  let aiUserCost := x.aiPrice * (r + p.aiCapital.depreciation + p.aiCapital.priceDecline) /
-    (1 - x.aiTax)
+  let aiUserCost := x.aiPrice * (r / (1 - x.aiTax) + p.aiCapital.depreciation +
+    p.aiCapital.priceDecline)
   let profitable := (Array.range n).map fun i =>
     let laborCost := ws[i]! / (x.hours * x.laborProductivity[i]!)
     if aiUserCost ≤ 0 then 1 else
@@ -264,8 +266,9 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
       rentK := prod.mpk * s.capital, rentC := prod.mpc * s.aiCapital,
       vacancyCost := (Array.range n).foldl (fun acc i =>
         acc + cal.vacancyCost[i]! * prod.mpl[i]! * θs[i]! * unemployed[i]!) 0,
-      depreciation := p.capital.depreciation * s.capital +
-        p.aiCapital.depreciation * x.aiPrice * s.aiCapital,
+      capitalDepreciation := p.capital.depreciation * s.capital,
+      aiDepreciation :=
+        (p.aiCapital.depreciation + p.aiCapital.priceDecline) * x.aiPrice * s.aiCapital,
       laborTax := p.fiscal.laborTax, capitalTax := p.fiscal.capitalTax, aiTax := x.aiTax,
       govConsumption := p.fiscal.govConsumptionShare * Y,
       benefits := (Array.range n).foldl (fun acc i =>
@@ -278,8 +281,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
   let wealthWeights := owners * p.population.ownerRelativeWealth +
     (Array.range n).foldl (fun a i => a + p.groups[i]!.relativeWealth *
       (employed[i]! + unemployed[i]! + s.groups[i]!.mismatched)) 0
-  let netCapital := (1 - p.fiscal.capitalTax) * (acc.capitalIncome - acc.depreciation) -
-    x.aiTax * acc.rentC
+  let netCapital := acc.netCapitalIncome
   let ubiPer := acc.ubi / x.population
   let share (rel : Float) := if wealthWeights > 0 then rel / wealthWeights else 0
   -- (D2) the budget-balancing transfer is a proportional rebate (or surcharge) on market income
@@ -341,6 +343,8 @@ structure YearRecord where
   gini : Float
   feasibleAutomation : Array Float
   automation : Array Float
+  /-- Probability-weighted profitability of automation `π_g` (T4). -/
+  profitability : Array Float
   interestRate : Float
   capitalPerAdult : Float
   aiCapitalValuePerAdult : Float
@@ -379,6 +383,7 @@ def record (p : Params) (cal : Calibration) (s : State) (per : Period) : YearRec
     gini := per.gini,
     feasibleAutomation := s.groups.map (·.feasible),
     automation := s.groups.map (·.automated),
+    profitability := per.profitable,
     interestRate := per.interestRate,
     capitalPerAdult := s.capital / N / u,
     aiCapitalValuePerAdult := x.aiPrice * s.aiCapital / N / u,
