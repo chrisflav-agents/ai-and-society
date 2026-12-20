@@ -14,7 +14,11 @@ def usage : String := "usage:
       simulated and observed series of the comparisons
   ai-society value-chain <value-chain-scenario.json> [--out <results.json>] [--csv <results.csv>]
       split the AI surplus of a scenario between workers, the AI value chain, the owners of
-      adopting firms and consumers"
+      adopting firms and consumers
+  ai-society resolve-value-chain <value-chain-scenario.json>
+      print the value-chain scenario with 'extends' resolved and all parameters filled in
+  ai-society web <request.json>
+      answer a request of the website's model (AiSociety/Web.lean) natively"
 
 def writeFile (path : System.FilePath) (content : String) : IO Unit := do
   if let some dir := path.parent then
@@ -59,6 +63,13 @@ def main (args : List String) : IO UInt32 := do
     | ["resolve", path] =>
       let sc ← loadScenario path
       IO.println (toJson sc).pretty
+      return 0
+    | ["resolve-value-chain", path] =>
+      let (sc, _) ← ValueChain.loadScenario path
+      IO.println (toJson sc).pretty
+      return 0
+    | ["web", path] =>
+      IO.println (Web.handleString (← IO.FS.readFile path))
       return 0
     | "run" :: path :: rest =>
       let (out, csv) ← match parseRunFlags rest none none with

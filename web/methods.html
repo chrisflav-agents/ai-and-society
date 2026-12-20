@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the scenario explorer works: the model, its calibration, the assumptions it makes and what it leaves out.">
+<title>Methods: AI and society scenario explorer</title>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name"><a href="./">AI and society</a></p>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Scenario explorer</a></li>
+        <li><a href="./#backtest">Back-test</a></li>
+        <li><a href="methods.html" aria-current="page">Methods</a></li>
+        <li><a href="https://github.com/chrisflav/ai-and-society">Code and docs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="wrap prose">
+  <h1>Methods</h1>
+  <p>The explorer runs one model: a task-based model of AI and the economy, written in
+    <a href="https://lean-lang.org">Lean 4</a>, calibrated to United States data, with an
+    overlay that splits the gain from AI along the value chain. This page summarises it. The
+    full specification, with every equation, parameter and source, is in the repository:
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md">model specification</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration.md">calibration and back-test</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/survey.md">literature survey</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/value-capture.md">value-chain survey</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/scenarios.md">scenario format</a>.</p>
+
+  <h2 id="model">The model</h2>
+  <p>Output is produced from traditional capital and a continuum of tasks. Each task is done
+    either by workers of one of two skill groups (routine: no bachelor's degree; non-routine:
+    a degree) or, once automated, by AI capital: software, compute, robots. An AI capability
+    frontier rises along a logistic path and makes more tasks automatable, up to a ceiling for
+    each group (the "breadth" sliders). Firms adopt automation where it is cheaper than labour,
+    at a finite speed (the adoption slider). New labour-intensive tasks keep appearing, and AI
+    makes workers more productive in the tasks they keep.</p>
+  <p>Each group has a search-and-matching labour market. Workers displaced by automation must
+    retrain before they can look for work again, so automation raises structural unemployment
+    for a while; unemployed workers drift to the better-paid group. Households save at a rate
+    that rises with the return on capital. The government taxes labour, capital and AI
+    income and pays unemployment benefits, a universal basic income and retraining; any gap
+    in its budget is closed by a lump-sum transfer. The model reports, year by year from 2025
+    to 2075, unemployment (frictional and structural), wages by group, the labour share, GDP
+    and consumption per adult, a Gini coefficient across household types and the interest
+    rate. Money values are relative to GDP per adult in 2025.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md">model.md §1–8</a>)</p>
+
+  <h3>Who captures the gain</h3>
+  <p>The value-chain block compares your scenario with the same economy without further
+    automation (automation held at its 2025 level, no AI productivity boost). The difference
+    in output is the gain from AI. AI services reach adopting firms through compute and energy
+    suppliers, model providers and intermediaries; each layer charges a markup (scarcity rents
+    for compute, Cournot competition capped by open-weight models for providers, Cournot
+    competition capped by in-house development for intermediaries). Markups reduce AI use
+    along a demand curve and create a deadweight loss. What remains is split between workers
+    (the wage gain of the economy), the three layers, the owners of adopting firms and
+    consumers, through the pass-through of cost savings into prices. The explorer shows the
+    present value of each part at a 3% discount rate, and each part year by year.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#13-value-chain-who-captures-the-gains-from-ai">model.md §13</a>)</p>
+
+  <h2 id="calibration">Calibration</h2>
+  <p>The baseline is calibrated to the United States in 2015–2024. Some parameters are taken
+    directly from data: the capital–output ratio, depreciation, the ICT price decline, the job-finding
+    rate, population growth and the education mix. Others are estimated by matching moments:
+    the labour share, the college wage premium, unemployment by education, the ICT capital
+    stock, investment and growth. The rest come from the literature, with the ranges used in
+    the sensitivity analysis. The baseline's growth trend is estimated without new AI, so the
+    AI path of a scenario does not absorb the historical trend.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration.md">calibration.md</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration/us-2025.md">generated report</a>)</p>
+  <p>The scenario parameters (when AI arrives, how broad it is, how fast firms adopt it) are
+    choices, not estimates; the presets document what each one assumes. The values of the
+    value chain are provisional.</p>
+
+  <h3>Back-test</h3>
+  <p>The model is run on computerisation in the United States, 1980–2024, with ICT as the AI
+    capital of the time. It reproduces output growth and the ICT-capital path. It gets the
+    college wage premium wrong (the model's premium falls, while in the data it rises) and the labour-share decline too small. Only a college-specific productivity
+    trend, estimated from the data, fixes the premium, and it does so by construction. Read
+    the distributional results of the scenarios with this in mind.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration.md#5-back-test-computerisation-in-the-united-states-19802024">calibration.md §5</a>)</p>
+
+  <h2 id="assumptions">Key assumptions</h2>
+  <ul>
+    <li><strong>Substitutability of AI and labour (σ = 0.7)</strong> is the most important
+      single number. It comes from the literature (estimates range from 0.4 to 1.25). With σ
+      at 0.9 or above, fast AI makes output grow explosively, because abundant AI capital can
+      replace labour without bound. The explorer lets you change it.</li>
+    <li><strong>Technology is exogenous.</strong> Capability, the automation ceilings,
+      new-task creation and productivity growth are paths you choose. They are not the
+      outcome of R&amp;D, profits or policy.</li>
+    <li><strong>One final good, closed economy.</strong> There are no relative prices between
+      consumer goods, no trade and no capital flows. The frontier labs and chip makers are
+      mostly American, so for other countries part of the value chain's rents are payments
+      abroad.</li>
+    <li><strong>Two skill groups and type-level incomes.</strong> There is no dispersion within
+      groups and no superstar firms, so the Gini is a lower bound.</li>
+    <li><strong>Myopic saving.</strong> A single saving rate that rises with the return; wealth
+      shares across household types are fixed.</li>
+    <li><strong>Labour supply is inelastic</strong> apart from the working-time policy;
+      participation does not respond to wages or to a UBI.</li>
+  </ul>
+
+  <h2 id="limitations">Limitations</h2>
+  <ul>
+    <li><strong>The value chain does not feed back into the economy.</strong> Markups reduce
+      AI use along the demand curve, but the economy is not re-run with the higher price. So
+      adoption, wages and capital accumulation do not respond to the chain's market structure,
+      apart from a proportional scaling of the wage gain. That is why the workers' share
+      changes little when you change the value-chain sliders: it is an output of the economy,
+      not of the chain. A coupled version would pass the delivered markup into the user cost
+      of AI capital.</li>
+    <li><strong>The value-chain results depend on the shape of demand.</strong> The central
+      case uses constant-elasticity (isoelastic) demand, with the elasticity pinned by the
+      ratio of AI spending to the gain. With that curve a monopolist on the whole chain keeps
+      less than half of the realised surplus, (ε − 1)/(2ε − 1), and deadweight losses stay
+      small. With linear demand the same monopolist keeps two thirds. No evidence pins down
+      the curvature. The "Linear" switch shows how much it matters; it keeps the chain's
+      prices fixed instead of recomputing the markups.
+      (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#a-bound-on-what-a-monopolist-can-take-and-how-it-depends-on-the-demand-curve">model.md §13</a>)</li>
+    <li><strong>Static market structure.</strong> The numbers of providers and intermediaries
+      and the caps on their markups are paths, not the outcome of entry, exit, integration or
+      regulation. Pass-through is a parameter, uniform across sectors.</li>
+    <li><strong>The back-test fails on wages and the labour share</strong> (see above).</li>
+    <li><strong>Reduced-form displacement and retraining.</strong> The share of displaced
+      workers who lose their job and the speed of retraining have no direct empirical
+      counterparts yet.</li>
+    <li><strong>New-task creation does not respond to automation</strong>, and new tasks are
+      not more productive than old ones.</li>
+    <li><strong>One country.</strong> European labour markets find jobs for the unemployed
+      five to ten times more slowly than the United States; a European calibration is left
+      open.</li>
+  </ul>
+  <p>The full lists are in
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#11-assumptions-and-limitations">model.md §11</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#limitations">§13 (limitations)</a> and
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration.md#7-limitations-of-the-calibration">calibration.md §7</a>.</p>
+
+  <h2 id="how-it-runs">How the explorer runs the model</h2>
+  <p>The model is compiled to WebAssembly. Lean compiles the model, its scenario handling and
+    the parts of Lean's library it uses to C; Emscripten compiles that C, together with the
+    Lean runtime, into a 1.8 MB WebAssembly module that runs in a background thread of your
+    browser. A scenario with its value chain takes about 50 milliseconds. Every number on the
+    charts comes from this module. Nothing is precomputed and nothing is interpolated: the
+    page sends the preset's scenario file and your changes to the model, and the model merges
+    them exactly as an <code>"extends"</code> scenario file would be merged.</p>
+  <p>The tests check that the WebAssembly module and the command-line tool give the same
+    response, byte for byte, on every preset and value-chain structure. They also check that
+    an untouched preset reproduces <code>ai-society run</code> on its scenario file, and that
+    the back-test series match the calibration's comparison file. The observed back-test
+    series come from the repository's <code>data/</code> directory, through the calibration.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/web/README.md">web/README.md</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/blob/main/AiSociety/Web.lean">AiSociety/Web.lean</a>,
+    <a href="https://github.com/chrisflav/ai-and-society/tree/main/web/wasm">web/wasm/</a>)</p>
+  <p>No cookies, no analytics, no requests to third parties. Your settings are kept in the
+    address bar only (the part after <code>#</code>, which browsers do not send to the
+    server), so a copied link reproduces your scenario.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Model, calibration and site: <a href="https://github.com/chrisflav/ai-and-society">github.com/chrisflav/ai-and-society</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

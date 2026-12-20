@@ -560,6 +560,53 @@ def testCalibrationReproducible : TestM Unit := do
       | none => check s!"{scen}: report states the objective" false
     | .error e => check s!"{scen}: evaluates" false e
 
+/-- Run a website request, or fail with the error. -/
+def webRun (request : Json) : IO Json :=
+  match Web.handle request with
+  | .ok r => pure r
+  | .error e => throw <| IO.userError s!"web request failed: {e}"
+
+def webRequest (layers : List Json) (vc : Option Json := none) : Json :=
+  Json.mkObj ([("scenario", Json.arr layers.toArray)] ++
+    (vc.map fun v => [("valueChain", Json.arr #[v])]).getD [])
+
+def runJson (sc : Scenario) : Json := toJson (results sc (simulate sc.params))
+
+/-- The website's entry point (AiSociety/Web.lean): layering, value chain and errors. -/
+def testWeb : TestM Unit := do
+  section_ "website entry point"
+  let resolved ← loadScenarioJson (scenarioDir / "fast-ai.json")
+  let direct := runJson (← loadScenario (scenarioDir / "fast-ai.json"))
+  let r ← webRun (webRequest [resolved])
+  check "web: a resolved preset runs exactly as its file"
+    ((r.getObjValD "economy").compress == direct.compress)
+  -- fast-ai + {aiTax 0.3} equals fast-ai-ai-tax-ubi with the UBI set back to zero
+  let tax := Json.mkObj [("params", Json.mkObj [("policy", Json.mkObj [("aiTax", toJson (0.3 : Float))])])]
+  let r ← webRun (webRequest [resolved, tax])
+  let noUbi := Json.mkObj [("params", Json.mkObj [("policy", Json.mkObj [("ubiShare", toJson (0 : Float))])])]
+  let base ← loadScenarioJson (scenarioDir / "fast-ai-ai-tax-ubi.json")
+  match decodeScenario (mergeJson base noUbi) with
+  | .ok sc =>
+    let same := ((r.getObjValD "economy").getObjValD "records").compress ==
+      ((runJson sc).getObjValD "records").compress
+    check "web: a patch layer changes the scenario like an extending file" same
+  | .error e => check "web: patched scenario decodes" false e
+  let vc ← loadScenarioJson "scenarios/value-chain/central.json"
+  let r ← webRun (webRequest [resolved] (some vc))
+  let (vsc, eco) ← ValueChain.loadScenario "scenarios/value-chain/central.json"
+  let want := toJson (ValueChain.results vsc eco (ValueChain.simulate eco.params vsc.valueChain))
+  check "web: value chain matches `ai-society value-chain`"
+    ((r.getObjValD "valueChain").compress == want.compress)
+  let bad := Json.mkObj [("params", Json.mkObj
+    [("labourMarket", Json.mkObj [("bargainingPower", toJson (1.5 : Float))])])]
+  check "web: invalid parameters are an error" (Web.handle (webRequest [resolved, bad])).toBool.not
+  check "web: unresolved 'extends' is an error"
+    (Web.handle (webRequest [Json.mkObj [("extends", "baseline.json")]])).toBool.not
+  let isError (s : String) : Bool := s.startsWith "{\"error\""
+  check "web: malformed requests are errors"
+    (isError (Web.handleString "not json") && isError (Web.handleString "{}") &&
+     isError (Web.handleString "{\"scenario\": []}"))
+
 def main : IO UInt32 := do
   let fast ← load "fast-ai"
   let (_, o) ← (do
@@ -588,7 +635,8 @@ def main : IO UInt32 := do
       testDemography
       testCalibrationTools
       testData
-      testCalibrationReproducible : TestM Unit).run {}
+      testCalibrationReproducible
+      testWeb : TestM Unit).run {}
   let (vcPassed, vcFailures) ← Tests.ValueChain.run
   let o := { o with passed := o.passed + vcPassed, failures := o.failures ++ vcFailures }
   for f in o.failures do IO.eprintln s!"FAIL {f}"

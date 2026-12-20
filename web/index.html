@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test your own scenarios of how AI affects jobs, wages, inequality and who captures the gains. The calibrated model runs in your browser.">
+<title>AI and society: scenario explorer</title>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="site-name"><a href="./">AI and society</a></p>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./" aria-current="page">Scenario explorer</a></li>
+        <li><a href="#backtest">Back-test</a></li>
+        <li><a href="methods.html">Methods</a></li>
+        <li><a href="https://github.com/chrisflav/ai-and-society">Code and docs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>How might AI change jobs, wages and who gets the gains?</h1>
+    <p>Choose a scenario or move the sliders. The model behind every chart is the calibrated
+      economic model of this project, written in Lean and compiled to WebAssembly: it runs in
+      your browser, year by year from 2025 to 2075. The charts compare your scenario
+      (<span class="key key-solid" aria-hidden="true"></span>solid lines) with the calibrated
+      baseline (<span class="key key-dashed" aria-hidden="true"></span>dashed). Results are
+      quantified mechanisms under stated assumptions, not forecasts; see
+      <a href="methods.html">Methods</a> for what the model leaves out.</p>
+    <noscript><p class="error">The explorer needs JavaScript and WebAssembly: the model runs in your browser.</p></noscript>
+  </section>
+
+  <div class="layout">
+    <form id="controls" class="controls" aria-label="Scenario settings">
+      <div class="field">
+        <label for="preset">Start from scenario</label>
+        <select id="preset"></select>
+        <p id="preset-description" class="help"></p>
+      </div>
+      <div class="field">
+        <label for="compare">Also compare with</label>
+        <select id="compare"><option value="">Nothing else</option></select>
+      </div>
+      <div id="sliders"></div>
+      <div class="field">
+        <label for="chain">Value-chain structure</label>
+        <select id="chain"></select>
+        <p id="chain-description" class="help"></p>
+      </div>
+      <div id="chain-sliders"></div>
+      <fieldset class="field">
+        <legend>Demand for AI services</legend>
+        <label class="radio"><input type="radio" name="demand" value="isoelastic"> Constant elasticity (central)</label>
+        <label class="radio"><input type="radio" name="demand" value="linear"> Linear (sensitivity check)</label>
+      </fieldset>
+      <div class="buttons">
+        <button type="button" id="reset">Reset to the scenario</button>
+        <button type="button" id="share">Copy link to these settings</button>
+      </div>
+      <p id="share-status" class="help" role="status"></p>
+    </form>
+
+    <section id="results" class="results" aria-labelledby="results-heading" tabindex="-1">
+      <h2 id="results-heading">Results</h2>
+      <p id="status" class="status" role="status">Loading the model…</p>
+      <div id="tiles" class="tiles"></div>
+      <h3>Jobs and wages</h3>
+      <div class="charts">
+        <div id="chart-unemployment" class="card"></div>
+        <div id="chart-wages" class="card"></div>
+        <div id="chart-automation" class="card"></div>
+        <div id="chart-labour-share" class="card"></div>
+      </div>
+      <h3>Output, inequality, capital</h3>
+      <div class="charts">
+        <div id="chart-gdp" class="card"></div>
+        <div id="chart-gini" class="card"></div>
+        <div id="chart-interest" class="card"></div>
+      </div>
+      <h3>Who captures the gains from AI</h3>
+      <p class="note">The gain from AI is output in your scenario minus output in the same economy
+        without further automation. The value-chain block splits it between workers, compute and
+        energy suppliers, model providers, intermediaries, the owners of adopting firms and
+        consumers. It does not feed back into the economy: markups do not slow adoption
+        (<a href="methods.html#limitations">limitations</a>).</p>
+      <div class="charts">
+        <div id="chart-split" class="card wide"></div>
+        <div id="chart-split-time" class="card wide"></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="backtest" class="backtest" aria-labelledby="backtest-heading">
+    <h2 id="backtest-heading">Back-test: computerisation in the United States, 1980–2024</h2>
+    <p>Does the model reproduce a past episode? The back-test treats ICT (computers and
+      software) as the "AI capital" of 1980–2024 and runs the model from 1980 with parameters
+      calibrated to that period. The model gets output growth and the ICT-capital path right,
+      but not the rise of the college wage premium or the size of the labour-share decline:
+      with ICT as the only driver the premium falls. The second variant adds a college-specific
+      productivity trend estimated from the data, which fixes the premium by construction.
+      Details: <a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/calibration.md#5-back-test-computerisation-in-the-united-states-19802024">calibration, section 5</a>.</p>
+    <label class="checkbox"><input type="checkbox" id="backtest-structure"> Use my values of σ and σ<sub>L</sub> in the back-test</label>
+    <p id="backtest-status" class="status" role="status"></p>
+    <div id="backtest-charts" class="charts"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>No cookies, no analytics, no third-party requests: the page, the model and its data are
+      static files, and your settings stay in your browser (and in the link, if you copy it).</p>
+    <p>Model, calibration and site: <a href="https://github.com/chrisflav/ai-and-society">github.com/chrisflav/ai-and-society</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

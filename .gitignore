@@ -2,3 +2,5 @@
 /results/
 /data/raw/
 __pycache__/
+/_site/
+/.wasm-deps/
