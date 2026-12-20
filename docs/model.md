@@ -121,17 +121,18 @@ the rental rate at which AI capital earns the same after-tax return as tradition
 `ς` is the width of the switch in log cost ratio (heterogeneous firms, frictions). `π_g` is
 reported per year as `profitability`.
 
-*In all current scenarios the switch is practically inert: adoption is bound by the frontier,
-not by cost.* From 2025 on, `π_g` stays between 0.985 and 1.000 in every scenario except
-`full-automation`, also with a 30% AI tax, so adoption is effectively `κ (φ_g − a_g)⁺`. The
-reason is the calibration: initially labour costs about four times as much per effective unit
-as AI capital in the automatable tasks, and with `ς = 0.3` a log cost ratio of `ln 4 ≈ 1.4` is
-4.6 widths into the switch (`π ≈ 0.99`); the AI tax and the rising interest rate move the
-ratio by far less than that. An AI tax therefore reduces AI *investment* (K1) but in these
-scenarios not *automation*. Only in `full-automation`, where the interest rate climbs above
-60%, does `π_g` fall to about 0.41 (mid-2040s) — by then over 90% of tasks are already
-automated. Making the switch bind needs a calibration of `ς` and of the initial cost ratio,
-e.g. from the share of technically automatable tasks that are not automated.
+*In the calibrated scenarios the switch is still nearly inert: adoption is bound by the
+frontier, not by cost.* `π_g` is lowest in the first year, 0.93 for routine tasks in the
+baseline and 0.88 in fast AI (0.99 for non-routine tasks), and rises towards 1 afterwards; a
+30% AI tax does not change these values. The reason is the cost comparison at the start: with
+`ς = 0.3`, labour costs per effective unit are about twice the AI user cost (`π = 0.93` means
+a log cost ratio of 0.77, 2.6 widths into the switch). The calibration made AI capital more
+expensive than the provisional version (`δ_C` 0.29 instead of 0.15; provisional `π ≈ 0.99`),
+but not by enough to make cost bind. An AI tax therefore reduces AI *investment* (K1) and,
+in these scenarios, hardly changes *automation*. Only in `full-automation`, where the
+interest rate climbs above 100%, does `π_g` fall to 0.33 (in 2045). Making the switch bind
+needs a calibration of `ς` and of the initial cost ratio, which the data used here do not
+contain (for example the share of technically automatable tasks that are not automated).
 
 ## 4. Production
 
@@ -483,46 +484,57 @@ Figures are produced by `scripts/run-all.sh` and `scripts/plot.py`.
 
 ![Routine wage](figures/wage-routine.svg)
 
-**Technology scenarios.** In the baseline the automated share of routine tasks rises from 15%
-to about 43% by 2075, the labour share falls from 64% to 54% and unemployment rises by
-about two points around 2050 before receding as displaced workers retrain; output per adult
-grows about 3% a year (4.6-fold by 2075). Fast AI compresses this into the 2030s: unemployment
-peaks near 16% in 2037 — more than half of it structural (displaced workers who have not yet
-retrained) — the labour share falls to about 34% in the mid-2040s, and then *recovers*: with `σ < 1`, once AI
-capital is abundant the remaining labour tasks become the scarce factor, and new tasks keep
-diluting automation. Real wages fall behind output during the transition but are not lower in
-absolute terms at any point, because augmentation and capital deepening raise the marginal
-product of the remaining labour tasks. Slow adoption spreads the same frontier over decades:
-unemployment barely moves, and income gains are smaller. Strong new-task creation keeps the
-labour share higher, but in this model it slightly lowers output: new tasks are only modelled
-as labour-intensive, not as more productive (see limitations).
+The results below are those of the calibrated scenarios (`scripts/run-all.sh`); the
+provisional scenarios give the numbers of the first version, and
+[`calibration.md`](calibration.md) §3 compares the two. Uncertainty ranges and the
+sensitivity to the parameters the data do not pin down are in the calibration report.
+
+![Labour share: calibrated vs. provisional](figures/calibrated-vs-provisional.svg)
+
+**Technology scenarios.** In the baseline the automated share of routine tasks rises from 17%
+to 41% by 2075. The labour share falls from 59% to a trough of 53% in the early 2060s and ends
+at 54%. Unemployment rises from 3.4% to a peak of 5.2% around 2050, a third of it structural,
+before displaced workers retrain. Output per adult grows 2.3% a year (3.2-fold by 2075). Fast
+AI compresses this into the 2030s: unemployment peaks near 13% in 2037, about two thirds of it
+structural (displaced workers who have not yet retrained). The labour share falls to about 37%
+in the early 2040s and then *recovers* to 55% by 2075: with `σ < 1`, once AI capital is
+abundant the remaining labour tasks become the scarce factor, and new tasks keep diluting
+automation. Real wages fall behind output during the transition but are not lower in absolute
+terms at any point, because augmentation and capital deepening raise the marginal product of
+the remaining labour tasks. The college premium widens (2.07 → 2.46) because routine tasks
+are automated faster. Slow adoption spreads the same frontier over decades: unemployment
+barely moves (peak 4.6%), and income gains are smaller. Strong new-task creation keeps the
+labour share higher (55% in 2075), but in this model it slightly lowers output, because new
+tasks are only modelled as labour-intensive, not as more productive (see limitations).
 
 **Growth and the interest rate.** The fast-AI numbers above come with growth far outside
-historical experience: output per adult is about **38 times** its 2025 level by 2075 (about
-7.6% a year). The net return on capital `r = MPK − δ_K` rises from 5.6% in 2025 to a peak of
-about **39%** in 2044 and is still 19% in 2075 (baseline: 5.7% → 15% around 2062). Both are
-mechanical consequences of the model's structure: cheap AI capital makes the automated tasks
-nearly free, the remaining labour tasks and traditional capital become scarce (`σ < 1`), and
-saving cannot rise above `s_max = 0.4` to arbitrage the return away (K1, A6′). The peak
-interest rate is about 30% with `σ = 0.5`, 50% with `σ = 0.9`, and 181% at the end of the
-`full-automation` run, where output per adult grows by seven orders of magnitude. These paths
-are not forecasts; they show that the scenario's assumptions on AI prices and capability imply
-returns that a model with forward-looking saving, adjustment costs or a finite supply of
-complementary inputs (energy, land, data) would cap. Read the labour-share and unemployment
-results with this in mind.
+historical experience: output per adult is about **35 times** its 2025 level by 2075 (7.1% a
+year). The net return on capital `r = MPK − δ_K` rises from 6.5% in 2025 to a peak of about
+**37%** in 2044 (baseline: 6.6% → 12% around 2065). Both are mechanical consequences of the
+model's structure: cheap AI capital makes the automated tasks nearly free, the remaining
+labour tasks and traditional capital become scarce (`σ < 1`), and saving cannot rise above
+`s_max = 0.4` to arbitrage the return away (K1, A6′). With `σ = 0.9` (re-calibrated) growth is
+12.6% a year and the peak return 61%. In `full-automation` the return exceeds 400% at the end
+of the run, and output per adult grows by twelve orders of magnitude. These paths are not
+forecasts. They show that the scenario's assumptions on AI prices and capability imply returns
+that a model with forward-looking saving, adjustment costs or a finite supply of complementary
+inputs (energy, land, data) would cap. Read the labour-share and unemployment results with
+this in mind.
 
 ![Policy: unemployment](figures/policy-unemployment.svg)
 
 ![Policy: Gini](figures/policy-gini.svg)
 
 **Policy variants (fast AI).** Retraining (three times faster) cuts the unemployment peak
-from about 16% to about 11.5% at a small fiscal cost, without changing the long-run outcome.
-An AI tax of 30% that funds a UBI of 10% of output per adult lowers the Gini of disposable
-income across household types by about 0.06 at the peak (0.34 → 0.28) and by about 0.05 in
-2075, at a cost of up to about 3.5% of output around 2050 and 1% by 2075. The cost comes from
-lower AI *investment* (the AI capital stock is about 15% smaller), not from slower automation:
-adoption is bound by the frontier (T4), `π_g` stays above 0.98 with the tax, and the automated
-shares are the same with and without it (0.73 / 0.68 in 2075). Shorter hours lower output
+from about 13% to about 8.4% at a small fiscal cost, without changing the long-run outcome; it
+also moves more workers into the non-routine group, which lowers output by 2075 by about 7%
+and widens the premium, because the reallocated workers lower non-routine wages less than
+they raise routine ones. An AI tax of 30% that funds a UBI of 10% of output per adult lowers
+the Gini of disposable income across household types by about 0.06 at the peak (0.35 → 0.29)
+and by 0.05 in 2075. Its output cost is at most about 1% (mid-2040s) and vanishes by 2075.
+The cost comes from lower AI *investment* (the AI capital stock is about 7% smaller in 2075),
+not from slower automation: adoption is bound by the frontier (T4), and the automated shares
+are the same with and without the tax (0.73 / 0.68 in 2075). Shorter hours lower output
 roughly in proportion and raise hourly wages, but do not reduce unemployment: in a
 search-and-matching model job creation depends on the surplus per job, not on the amount of
 work to share — in line with the evidence from French and German hours reductions (Crépon &
@@ -536,13 +548,14 @@ balanced growth path with growth `g_A + g_Z/(1 − β)` and constant shares and 
 labour share goes to zero (test `limiting case: full automation`). Both hold for every
 parameter value in the respective class, but are tested for the defaults only.
 
-**Sensitivity.** The elasticity `σ` dominates the growth results. With the default
-`σ = 0.7` output per adult in the fast-AI scenario grows about 38-fold in 50 years; with
-`σ = 0.9` it grows about 200-fold (close to an "AI growth
-explosion" in the sense of Aghion, Jones & Jones 2019 and Nordhaus 2021), and the labour share
-recovers only to about 32%; with `σ = 0.5` it grows about sixteen-fold and the labour share
-returns to about 61%, close to its initial level. These numbers show what drives the model, not what
-the model predicts; pinning down `σ` for AI-relevant tasks is a priority for the calibration.
+**Sensitivity.** The elasticity `σ` dominates the results, and the calibration cannot pin it
+down: every value between 0.5 and 0.9 fits today's US data about equally well. Re-calibrated at
+`σ = 0.5`, fast-AI output per adult grows 5.0% a year and the labour share returns to 61% by
+2075; at `σ = 0.9` growth is 12.6% a year (close to an "AI growth explosion" in the sense of
+Aghion, Jones & Jones 2019 and Nordhaus 2021) and the labour share recovers only to 36%. The
+unemployment peak depends almost only on the displacement and retraining parameters `χ` and
+`ρ_M`, which have no empirical counterpart in our data (8.5–17.8% across their ranges). The
+full table is in [`calibration/us-2025.md`](calibration/us-2025.md).
 
 ## 11. Assumptions and limitations
 

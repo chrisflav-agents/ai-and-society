@@ -1,6 +1,10 @@
 # Scenario files
 
-A scenario is a JSON file in `scenarios/`:
+A scenario is a JSON file in `scenarios/`. The scenarios at the top level are built on the
+calibrated `baseline.json`, which `ai-society calibrate calibration/us-2025.json` writes (do
+not edit it by hand; change the calibration file or extend the baseline instead).
+`scenarios/provisional/` keeps the first, uncalibrated version of every scenario for
+comparison; `scenarios/backtest/` holds the historical back-test.
 
 ```json
 {

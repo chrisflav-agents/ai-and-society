@@ -25,8 +25,30 @@ jobs:
       - name: Run all scenarios
         run: ./scripts/run-all.sh
 
+      - name: Check that the Python scripts compile
+        run: python3 -I -m py_compile scripts/fetch_data.py scripts/plot.py
+
       - name: Render figures
-        run: python3 -I scripts/plot.py results docs/figures
+        run: python3 -I scripts/plot.py results docs/figures docs/calibration
 
       - name: Check that the committed figures are up to date
         run: git diff --exit-code --stat docs/figures
+
+  # Re-runs every calibration from the committed data (about half an hour) and checks that the
+  # calibrated scenarios and the reports are reproduced.
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1.6.2
+        with:
+          test: false
+
+      - name: Calibrate
+        run: ./scripts/calibrate-all.sh
+
+      - name: Check that the calibrated scenarios and reports are up to date
+        run: git diff --exit-code --stat scenarios docs/calibration
