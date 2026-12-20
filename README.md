@@ -3,10 +3,11 @@
 How AI may affect labour markets, wages and prosperity: an explicit, calibrated economic model
 with an interactive scenario explorer.
 
-The project has three stages: (1) a literature and data survey, a written model specification
-and a reference implementation; (2) calibration to data and a back-test on a historical
-episode — both in this repository now; (3) an interactive website where readers run the model
-with their own assumptions.
+The project has three stages, all in this repository: (1) a literature and data survey, a
+written model specification and a reference implementation; (2) calibration to data and a
+back-test on a historical episode; (3) an interactive website where readers run the model with
+their own assumptions. The website runs the Lean model itself, compiled to WebAssembly, in the
+reader's browser ([`web/README.md`](web/README.md)).
 
 **Status.** The baseline is calibrated to US data (2015–2024) with documented uncertainty and
 sensitivity ([`docs/calibration.md`](docs/calibration.md)). A back-test on computerisation
@@ -45,7 +46,8 @@ coefficient, year by year. Every equation and parameter is in [`docs/model.md`](
 | `Tests/` | `lake test`: identities, limiting cases, monotonicity, reproducibility |
 | `Main.lean` | The `ai-society` command-line tool |
 | `scenarios/` | Calibrated scenarios and their JSON Schema; `provisional/`: the first, uncalibrated version; `backtest/`: the 1980–2024 back-test |
-| `scripts/` | Fetch the data; calibrate; run all scenarios; plot the figures in `docs/figures/` |
+| `scripts/` | Fetch the data; calibrate; run all scenarios; plot the figures in `docs/figures/`; build the website |
+| `web/` | The scenario website: pages, charts, the WebAssembly build of the model and its tests ([`web/README.md`](web/README.md)) |
 
 ## Running it
 
@@ -64,6 +66,8 @@ python3 -I scripts/plot.py results docs/figures docs/calibration   # figures (st
 python3 -I scripts/plot_value_chain.py results/value-chain docs/figures
 python3 -I scripts/fetch_data.py    # download and process the data (standard library only)
 ./scripts/calibrate-all.sh     # re-run all calibrations (about half an hour)
+./scripts/fetch-wasm-deps.sh && source .wasm-deps/emsdk/emsdk_env.sh && ./scripts/build-site.sh
+                               # the website → _site/ (see web/README.md)
 lake exe ai-society calibrate calibration/us-2025.json --no-write --report /tmp/report.md
 ```
 

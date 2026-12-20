@@ -596,17 +596,16 @@ full table is in [`calibration/us-2025.md`](calibration/us-2025.md).
 * `AiSocietyProofs/` — proofs of §7 and of the bounds, with core Lean's `grind` (no mathlib).
 * `Tests/Main.lean` — `lake test`.
 
-A 50-year run (200 quarterly steps) takes a few milliseconds. Options for the website:
+* `AiSociety/Web.lean` — the website's entry point (JSON request in, JSON results out).
 
-1. **Small Lean HTTP service** wrapping `simulate` (JSON in, JSON out). Simplest, keeps one
-   implementation; needs a server.
-2. **WebAssembly.** Lean compiles to C; compiling that C together with the Lean runtime with
-   Emscripten is possible in principle, but there is no officially supported WASM target, so
-   it needs a feasibility test (binary size, runtime initialisation).
-3. **Port to TypeScript** for client-side runs, with golden-file tests that compare it with
-   the Lean CLI on all scenarios and on random parameter draws.
-4. **Precomputed grid**: run the Lean model on a grid of slider values at build time and serve
-   static JSON; no runtime code, but only the grid's combinations.
+A 50-year run (200 quarterly steps) takes a few milliseconds. The website
+([`web/README.md`](../web/README.md)) runs the model compiled to **WebAssembly**: Lean's C
+output for the model and the parts of Lean's library it imports, compiled with Emscripten
+together with the Lean runtime (single-threaded, since GitHub Pages cannot serve the headers
+WebAssembly threads need). Its output is byte-identical to the CLI's, which the site's tests
+check on every preset. A precomputed grid would have needed interpolation across a dozen
+parameters, a server would need hosting, and a JavaScript port would be a second
+implementation.
 
 ## 13. Value chain: who captures the gains from AI
 
