@@ -558,6 +558,251 @@ A 50-year run (200 quarterly steps) takes a few milliseconds. Options for the we
 4. **Precomputed grid**: run the Lean model on a grid of slider values at build time and serve
    static JSON; no runtime code, but only the grid's combinations.
 
+## 13. Value chain: who captures the gains from AI
+
+Sections 1–10 ask how large the gains from AI are and how they divide between labour and
+capital. This section asks **who captures them**: the suppliers of compute and energy, the
+model providers, the intermediaries that sell AI services, the owners of the firms that use AI
+to make other things, their workers, or the consumers of those things. The evidence behind
+the design and the parameter values is in [`value-capture.md`](value-capture.md).
+
+The block is an **overlay** on the economy of sections 2–8: it takes a scenario's economy as
+given, compares it with a counterfactual without AI progress, and splits the difference. It
+does not feed back into the economy, so the phase-1 equations and scenarios are unchanged
+(see the limitations below).
+
+### Structure
+
+AI services reach the adopting firms through three layers:
+
+| Layer | Cost share at competitive prices | Markup | Constrained by |
+|---|---|---|---|
+| compute and energy (chips, data centres, power) | `θ_H` | `μ_H(τ)`, a path | building capacity (the path falls) |
+| model providers (closed models) | `θ_M` (serving, staff) | Cournot, `N_M` firms | open-weight models (premium `g`) |
+| intermediaries (applications, software vendors, integrators) | `θ_I` (integration, sales, support) | Cournot, `N_I` firms | in-house development (premium `h`) |
+
+Prices are per unit of AI services and measured in units of the **competitive delivered cost**:
+if every layer sold at cost, a unit would cost `θ_H + θ_M + θ_I = 1`. A share `ω(τ)` of AI
+services is built on open-weight models, which carry no provider markup. Every time-varying
+parameter is a path `x(τ) = x_∞ + (x_0 − x_∞) 2^{−τ/h}` that moves from an initial to a final
+value with half-life `h`.
+
+### Equations
+
+**Prices (V1–V3).**
+
+```
+p_H = (1 + μ_H) θ_H                                      compute in one unit          (V1)
+p_M^closed = (1 + μ_M)(p_H + θ_M),   p_M^open = p_H + θ_M                             (V2)
+p_M = (1 − ω) p_M^closed + ω p_M^open
+m = (1 + μ_I)(p_M + θ_I)                                  delivered price              (V3)
+```
+
+**Rents per unit (V4).** `μ_H θ_H` (compute), `(1 − ω) μ_M (p_H + θ_M)` (providers, before
+fixed costs), `μ_I (p_M + θ_I)` (intermediaries). They sum to `m − 1` (proved:
+`Chain.deliveredPrice_eq`), and `m ≥ 1` whenever markups and cost shares are non-negative
+(`Chain.one_le_deliveredPrice`).
+
+**Markups (V5).** A layer with `N` symmetric Cournot competitors facing demand elasticity `ε`
+has Lerner index `L = min(1/(N ε), 0.9)` and markup `μ = L/(1 − L)`. The provider markup is
+capped by the open-weight premium, `μ_M = min(μ(N_M, ε), g(τ))`: users will not pay more than
+`1 + g` times the cost of self-hosting an open model of slightly lower quality. The
+intermediary markup is capped by the in-house option, `μ_I = min(μ(N_I, ε), h)`. `N` is the
+effective number of firms (the inverse Herfindahl index). The compute markup `μ_H(τ)` is a
+path: it reflects scarcity (chips, data-centre capacity, grid connections) and the market
+power of a few chip designers, and falls as capacity is built.
+
+**Demand and the competitive benchmark (V6).** The economy of sections 2–8 is the
+**competitive benchmark**: AI capital there is rented at its user cost, i.e. the chain sells at
+cost. For each year the block takes from the AI scenario and from the counterfactual (same
+parameters, but `φ̄_g = a_g(0)` and `α_g = 0`: nothing beyond today's automation becomes
+feasible and AI does not augment labour):
+
+```
+ΔY*  = (Y − Dep)_AI − (Y − Dep)_0        gain in net output
+ΔWB* = (Σ w_g E_g)_AI − (Σ w_g E_g)_0    gain in the wage bill
+Q*   = max(0, (MPC·C)_AI − (MPC·C)_0)    spending on AI services at cost
+```
+
+Demand for AI services has constant elasticity, `Q(P) = Q* P^{−ε}`, and passes through the
+competitive point `(Q*, 1)`. Its elasticity is set so that the surplus under it equals the gain
+of the economy: `∫₁^∞ Q(P) dP = Q*/(ε − 1) = ΔY*`, i.e.
+
+```
+ε = 1 + Q* / ΔY*                                                                    (V6)
+```
+
+So the demand curve is *calibrated to the economy*, not chosen freely: where AI creates a
+large gain relative to what is spent on it, demand is inelastic (the uses are worth far more
+than they cost) and markups are high; where gain and spending are close, demand is elastic.
+Years without a gain yet use the elasticity of the nearest later year.
+
+**Quantity and deadweight loss (V7).** At the delivered price `m`, AI use falls to
+`q = m^{−ε}` of the competitive level, spending is `m q Q*`, and the surplus lost is the
+deadweight loss
+
+```
+DWL = Q* [ (m^{1−ε} − 1)/(1 − ε) − (m − 1) m^{−ε} ]   (log m − (m − 1)/m when ε = 1).
+```
+
+**The split (V8–V9).**
+
+```
+S   = ΔY* − DWL − F,          F = N_M f_M Y                     AI surplus
+S_W = (1 − DWL/ΔY*) ΔWB*                                         workers
+S_H = μ_H θ_H q Q*                                               compute and energy
+S_M = (1 − ω) μ_M (p_H + θ_M) q Q* − F                            model providers
+S_I = μ_I (p_M + θ_I) q Q*                                       intermediaries
+A   = S − S_W − S_H − S_M − S_I                                  adopting firms   (V8)
+S_C = ρ A,   S_O = (1 − ρ) A                                     consumers, owners (V9)
+```
+
+`F` are the providers' fixed costs (training runs, research), `f_M` of output per frontier
+provider; more providers means more duplicated fixed costs. The workers' gain shrinks with the
+deadweight loss in proportion. `A` is what the adopting firms gain from AI after paying the
+chain and the change in wages; a share `ρ(τ)` of it is passed on to their customers through
+lower prices (consumers), the rest is retained by their owners. The six parts sum to `S` and
+their shares to one (`Split.parts_sum`, `Split.shares_sum_one`, proved in every field;
+`lake test` checks them along every path).
+
+**Accounting convention.** Workers' gain is the change in labour income; consumers' gain is
+the fall in prices from pass-through, which accrues to all households in proportion to their
+spending. A worker is also a consumer and may own shares; the split is by *channel*, not by
+person. In the one-good economy of sections 2–8 all of `A` is capital income; the overlay
+reinterprets it as firms' gain that is either kept (profits) or passed on (lower prices).
+
+**Summary.** The model reports every part as a share of output each year, and their present
+values (discounted at `valueChain.discountRate`) and shares of the present value of `S`.
+
+### A bound on what a monopolist can take
+
+With constant-elasticity demand a monopolist on the whole chain prices at `m = ε/(ε − 1)` and
+keeps `(ε − 1)/(2ε − 1)` of the realised surplus (checked in `lake test`), which is below one
+half for every `ε`; of the *potential* surplus `Q*/(ε − 1)` it keeps `((ε − 1)/ε)^ε < 1/e`.
+Market power upstream therefore cannot by itself capture most of the gain from AI; it can
+only do so when the gain is small relative to AI spending (large `ε`), and then markups are
+small. Rents stacked over several layers (double marginalisation) raise the chain's total
+take but also the deadweight loss.
+
+### Parameters
+
+| Parameter | Symbol | Central value | Range in scenarios | Basis |
+|---|---|---|---|---|
+| `costShares.compute` | `θ_H` | 0.5 | 0.3–0.7 | inference compute is the largest cost of serving models ([value-capture.md](value-capture.md) §2, §5) |
+| `costShares.provider` | `θ_M` | 0.2 | 0.1–0.2 | provider staff, serving and sales costs |
+| `costShares.intermediary` | `θ_I` | 0.3 | 0.2–0.6 | integration, sales and support of applications (§6) |
+| `compute.markup` | `μ_H` | 1.5 → 0.3, half-life 4 y | 0.1–4 | data-centre GPU gross margins of about 70–75% imply markups of 2–3 over direct cost; capacity build-out (§5) |
+| `providers.number` | `N_M` | 4 | 1–8 | a handful of frontier labs (§2) |
+| `providers.fixedCostShare` | `f_M` | 0.05% of output | 0.05–0.1% | training and research spending of the largest labs (§2) |
+| `providers.openWeightPremium` | `g` | 1.0 → 0.2, half-life 5 y | 0.02–100 | open-weight models lag the frontier by about a year (§4) |
+| `providers.openWeightShare` | `ω` | 0.15 → 0.35, half-life 5 y | 0–0.7 | share of use on open models (§4) |
+| `intermediaries.number` | `N_I` | 8 | 1–8 | many application companies, low switching costs (§6) |
+| `intermediaries.inHousePremium` | `h` | 0.3 | 0.3–100 | firms can call model APIs directly (§6) |
+| `adopters.passThrough` | `ρ` | 0.3 → 0.7, half-life 5 y | 0.1–1 | cost pass-through estimates; slow in the short run (§8) |
+| `discountRate` | | 3% | | |
+
+All values are provisional. The demand elasticity is not a parameter: it follows from the
+economy by (V6).
+
+### Scenarios and results
+
+Value-chain scenarios are in `scenarios/value-chain/` (format in [`scenarios.md`](scenarios.md));
+each names the economy it runs on. Eight run on the fast-AI economy (one on the baseline);
+five on the full-automation limiting case, in which AI replaces labour so that workers gain
+nothing.
+
+| Scenario | Economy | What changes |
+|---|---|---|
+| `central` | fast-AI | central values above |
+| `central-baseline` | baseline | central values |
+| `concentrated-providers` | fast-AI | `N_M = 1.5`, open models far behind (`g = 2`, `ω = 5%`), double fixed costs |
+| `commoditised-models` | fast-AI | `N_M = 8`, open models close the gap (`g` 0.3 → 0.02) and carry 30 → 70% of use |
+| `compute-bottleneck` | fast-AI | compute markup 3 → 1.5 (half-life 8 y), compute 60% of cost |
+| `platform-intermediaries` | fast-AI | `N_I = 1.2`, in-house premium 2 |
+| `strong-pass-through` | fast-AI | `ρ` 0.8 → 1 |
+| `weak-pass-through` | fast-AI | `ρ` 0.1 → 0.2 |
+| `automation-central` | full automation | central values |
+| `automation-monopoly-provider` | full automation | one provider, no open models, cheap compute, `ρ = 0.5` |
+| `automation-concentrated-chain` | full automation | monopoly provider, one platform, compute markup 2 |
+| `automation-strong-pass-through` | full automation | `ρ` 0.8 → 1 |
+| `automation-weak-pass-through` | full automation | `ρ` 0.1 → 0.2 |
+
+![Shares of the present value of the AI surplus](figures/value-chain-shares.svg)
+
+![Central value chain on the fast-AI economy](figures/value-chain-central.svg)
+
+![Central value chain on the full-automation economy](figures/value-chain-automation.svg)
+
+**What the scenarios show** (present values over the horizon, discounted at 3%; all
+parameters provisional):
+
+* **The AI value chain takes a small share in most configurations.** In the central case
+  compute and energy, model providers and intermediaries together get about 8% of the
+  surplus on the fast-AI economy and 16% under full automation; their share is highest early
+  (about 15% of the annual surplus in the 2030s, when compute is scarce) and falls as compute
+  markups fade and open-weight models close the gap. Providers' fixed costs exceed their
+  margins in the first years. With commoditised models providers' present value is slightly
+  negative: their margins do not cover the fixed costs.
+* **Concentration moves rents between layers but cannot capture the bulk.** A concentrated
+  provider market (`N_M = 1.5`, no open-weight competition) raises providers' share from 2% to
+  10%; a monopoly provider on the full-automation economy reaches 24%, close to the
+  monopoly bound. Stacking monopolies at every layer (`automation-concentrated-chain`) gives
+  the chain 40% of a surplus that is less than a third as large as in the central case:
+  triple marginalisation raises the delivered price about eightfold and cuts AI use to 2% of
+  the competitive level.
+* **Workers' share is set by the economy, not by the chain.** On the fast-AI economy workers
+  get about half of the surplus in every value-chain scenario, because in that economy the
+  wage bill rises with the capital that AI induces (section 10). The share is low at first
+  (the 2030s, while displacement dominates) and rises later. Under full automation workers get
+  nothing.
+* **Pass-through decides between consumers and owners.** What is left after workers and the
+  chain goes to the adopting firms; with strong pass-through consumers get 43% (fast AI) or
+  84% (full automation) of the surplus, with weak pass-through the owners of the adopting
+  firms get 35% or 67%. Consumers are the largest group in the central full-automation case
+  (59%) and in the 2035–2048 window of the central fast-AI case.
+
+So, under these assumptions, the group that captures most is **workers** when AI complements
+labour enough for wages to rise, and otherwise **consumers** if adopting sectors are
+competitive and **owners of adopting firms** if they are not; the AI providers' share is
+bounded and is largest early. This mirrors the historical pattern that innovators capture a
+small share of the social return of their innovations (Nordhaus 2004; see
+[`value-capture.md`](value-capture.md)).
+
+### Limitations
+
+* **No feedback to the economy.** Markups lower AI use along the demand curve (V7), but the
+  economy of sections 2–8 is not re-run with the higher price, so adoption, wages and capital
+  accumulation do not respond to the chain's market structure except through the
+  proportional scaling of the wage gain. A coupled version would pass the delivered markup
+  `m(τ)` into the AI user cost (T4, K1).
+* **Constant-elasticity demand calibrated to one number.** (V6) pins the elasticity by the
+  ratio of AI spending to gain; the true demand curve may be more or less convex, which
+  changes the deadweight loss and the monopoly bound.
+* **The competitive benchmark includes the returns to the extra capital** that AI induces
+  households to save; these are part of `ΔY*` and end up in `A`.
+* **Static market structure.** `N_M`, `N_I` and the caps are paths, not outcomes of entry,
+  exit, vertical integration or regulation. Cournot with symmetric firms ignores product
+  differentiation, price discrimination (subscriptions, enterprise contracts) and bundling.
+* **Fixed costs scale with output**, not with the frontier's compute needs; open-weight
+  developers' fixed costs are not counted.
+* **Pass-through is a parameter**, not derived from the market structure of the adopting
+  sectors; it is uniform across sectors.
+* **Ownership is not traced.** The owners of providers, compute firms and adopting firms are
+  partly the same households (pension funds, index investors); the split is by channel.
+* **Closed economy.** In reality most frontier providers and chip designers are in the United
+  States; their rents are, for other countries, payments abroad.
+
+### Implementation
+
+* `AiSociety/ValueChain/Spec.lean` — scalar-generic prices, rents and split (V1–V4, V8, V9).
+* `AiSociety/ValueChain/Params.lean` — parameters and paths.
+* `AiSociety/ValueChain/Model.lean` — counterfactual, markups, demand, annual records, summary.
+* `AiSociety/ValueChain/Scenario.lean` — value-chain scenario files and results.
+* `AiSocietyProofs/ValueChain.lean` — the identities and the price bound.
+* `Tests/ValueChain.lean` — identities along paths, limits, monotonicity, formulas.
+* `ai-society value-chain <file> --out <json> --csv <csv>`; `scripts/run-value-chain.sh`;
+  `scripts/plot_value_chain.py`.
+
 ## References
 
 Full references with DOIs are in [`survey.md`](survey.md). Cited here: Acemoglu & Autor (2011);
