@@ -254,7 +254,12 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
   let retire := stepProb p.population.retirementRate dt
   let retiredE := (Array.range n).map fun i =>
     min (retire * employed[i]!) (employed[i]! - seps[i]! - displaced[i]!)
-  let retiredU := (Array.range n).map fun i => retire * (unemployed[i]! - hires[i]!)
+  -- job seekers over the step: the time average `∫U dt / dt = H / (f dt)` of unemployment
+  -- (hires within a step can exceed the stock at its start when `f dt > 1`)
+  let seekers : Array Float := (Array.range n).map fun (i : Nat) =>
+    let f : Float := fs[i]!
+    if f > 0 then hires[i]! / (f * dt) else unemployed[i]!
+  let retiredU := (Array.range n).map fun i => retire * min unemployed[i]! seekers[i]!
   let retiredM := s.groups.map (retire * ·.mismatched)
   let retiredTotal := retiredE.foldl (· + ·) 0 + retiredU.foldl (· + ·) 0 +
     retiredM.foldl (· + ·) 0
@@ -274,7 +279,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
         if j == i || ws[j]! ≤ ws[i]! then 0 else ρ * (ws[j]! - ws[i]!) / ws[j]! / (n - 1).toFloat
       let total := rates.foldl (· + ·) 0
       if total > 0 then
-        let movers := stepProb total dt * (unemployed[i]! - hires[i]! - retiredU[i]!)
+        let movers := stepProb total dt * seekers[i]!
         reallocOut := reallocOut.set! i movers
         for j in [0:n] do
           reallocIn := reallocIn.set! j (reallocIn[j]! + movers * rates[j]! / total)
