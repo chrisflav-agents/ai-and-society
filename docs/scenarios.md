@@ -66,7 +66,7 @@ the inputs that produced it.
   "description": "…",
   "groups": ["routine", "nonroutine"],
   "params": { … resolved parameters … },
-  "records": [ { "year": 2025, "gdpPerAdult": 1, "unemploymentRate": 0.0657, … }, … ]
+  "records": [ { "year": 2025, "gdpPerAdult": 1, "unemploymentRate": 0.0335, … }, … ]
 }
 ```
 

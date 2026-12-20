@@ -20,7 +20,7 @@ row — are [`calibration/us-2025.md`](calibration/us-2025.md) (the baseline),
 [`calibration/us-1980-backtest-sbtc.md`](calibration/us-1980-backtest-sbtc.md) (the
 back-test). The numbers quoted below are taken from them. `lake test` checks that re-running
 the baseline calibration reproduces `scenarios/baseline.json` and that the committed
-back-test scenarios reproduce their targeted moments. The calibration workflow of CI
+back-test scenarios reproduce the objective their reports state (within 1%). The calibration workflow of CI
 (`.github/workflows/calibration.yml`, about half an hour) re-runs all calibrations on main, weekly
 and on pull requests that change the data, the calibration files or the calibration code, and
 fails if a scenario, a report or a compared series changes by more than 0.1% (relative; plus one
@@ -61,7 +61,8 @@ three kinds.
 1. **Set from data** (`assigned`). The parameter has a direct empirical counterpart and is a
    statistic of a data series. Examples: the job-finding hazard `f₀` is the mean CPS hazard;
    the AI-capital depreciation `δ_C` is the BEA depreciation rate of ICT capital; the adoption
-   hazard `κ` comes from the diffusion of past technologies (§3).
+   hazard `κ` comes from the diffusion of past technologies (§3). A value can also be a
+   formula in several statistics (`"formula"` with named `"inputs"`), as for `δ_K` below.
 2. **Estimated** (`estimated`). The parameters that have no direct counterpart are chosen so
    that statistics of the simulated path match the same statistics of the data (moment
    matching). With moments `m_k(θ)`, data `d_k` and target uncertainty `sd_k`, the estimate
@@ -69,7 +70,10 @@ three kinds.
    logit-transformed coordinates, restarted until it stops improving; it is deterministic.
    `sd_k` expresses how precisely we believe the target is known. It is the spread between
    alternative measures (labour share: PWT 0.59, ILO 0.56, BEA 0.52) or a judgement of
-   year-to-year noise, not a sampling standard error.
+   year-to-year noise, not a sampling standard error. A moment can be taken from a
+   counterfactual run of the model instead of the scenario itself (`"counterfactual"`: an object
+   merged into the scenario's `params`), when the data come from an economy that lacks
+   something the scenario contains — see the growth target in §3.
 3. **Literature or scenario values**. The data available here do not identify these: the
    elasticities `σ` and `σ_L`, the bargaining power `η`, the value of non-work `ℓ`, the
    displacement and retraining parameters `χ`, `ρ_M`, the new-task rate `ν`, and the scenario
@@ -102,7 +106,7 @@ is used only to download the data and convert spreadsheets to CSV.
 
 | Parameter | Value | Provisional | Data |
 |---|---:|---:|---|
-| `δ_K` depreciation of traditional capital | 0.045 | 0.05 | PWT `delta`, US 2015–2023 |
+| `δ_K` depreciation of traditional (non-ICT) capital | 0.0366 | 0.05 | PWT `delta` net of ICT depreciation, US 2015–2023 (below) |
 | `Ω` wealth / output | 3.34 | 3.0 | PWT capital stock / output, 2015–2023 |
 | `δ_C` depreciation of AI capital | 0.286 | 0.15 | BEA ICT depreciation / net stock, 2015–2024 |
 | `g_p` decline of the AI-capital price | 0.041 | 0.02 | ICT price relative to the GDP deflator, 2010–2024 |
@@ -111,6 +115,21 @@ is used only to download the data and convert spreadsheets to CSV.
 | `n` population growth | 0.0060 | 0.003 | BEA population, 2015–2024 |
 | `κ` adoption hazard | 0.094 | 0.15 | diffusion of past technologies (below) |
 | `σ_L` elasticity between skill groups | 1.4 | (0.7) | literature: Katz & Murphy (1992) |
+
+**Depreciation of traditional capital.** PWT's `delta` (0.045 in 2015–2023) is the
+depreciation rate of the whole capital stock, ICT included. The model splits capital into
+traditional capital `K`, depreciated at `δ_K`, and AI capital, here ICT, depreciated at `δ_C`;
+applying `delta` to `K` would count ICT depreciation twice (total depreciation about 18% of
+GDP instead of 15%). Total depreciation relative to output is `δ·Ω`, of which `δ_C·c` falls on
+ICT (`c` = ICT stock / GDP, BEA), so the rate of the rest of the stock is
+
+```
+δ_K = (δ·Ω − δ_C·c) / (Ω − c) = (0.0451·3.339 − 0.2842·0.1144) / (3.339 − 0.1144) = 0.0366,
+```
+
+with all four averages over 2015–2023 (`calibration/us-2025.json`). PWT and BEA value the
+ICT stock slightly differently; the formula assumes the PWT stock contains the BEA ICT stock.
+The back-test uses the same formula on 1978–1982 data (`δ_K = 0.032`).
 
 **Adoption speed.** For each of the 31 US household technologies introduced since 1900 with
 enough observations, we regress `ln(s/(1 − s))` on time. Here `s` is adoption relative to the
@@ -126,37 +145,45 @@ household technologies; firms may adopt automation faster or slower.
 
 | Parameter | Estimate | s.e. | Provisional | Main target |
 |---|---:|---:|---:|---|
-| `β` output elasticity of traditional capital | 0.358 | 0.020 | 0.30 | labour share 0.589 |
-| `a_r(0)` automated share of routine tasks (non-routine a third of it) | 0.173 | 0.016 | 0.15 | ICT capital 0.115 of GDP |
-| `m_r` task share of the routine group | 0.341 | 0.015 | 0.48 | college premium 2.07 |
-| `s̄` saving rate | 0.282 | 0.011 | 0.25 | investment 21.5% of GDP |
-| `g_A` labour-augmenting growth | −0.0012 | 0.0036 | 0.01 | GDP per capita growth 1.34%/yr |
+| `β` output elasticity of traditional capital | 0.356 | 0.020 | 0.30 | labour share 0.589 |
+| `a_r(0)` automated share of routine tasks (non-routine a third of it) | 0.178 | 0.016 | 0.15 | ICT capital 0.115 of GDP |
+| `m_r` task share of the routine group | 0.342 | 0.015 | 0.48 | college premium 2.07 |
+| `s̄` saving rate | 0.272 | 0.011 | 0.25 | investment 21.5% of GDP |
+| `g_A` labour-augmenting growth | 0.0057 | 0.0035 | 0.01 | GDP per capita growth 1.34%/yr, on the economy without new AI |
 | `s_r` separation hazard, routine | 0.244 | 0.030 | 0.35 | unemployment, no degree, 4.2% |
 | `s_n` separation hazard, non-routine | 0.127 | 0.017 | 0.20 | unemployment, degree, 2.25% |
 
-Seven parameters, eight moments. The model matches the labour share, ICT capital, premium and
-unemployment by education almost exactly. Three moments miss by about one target s.d. each
-(objective 2.84):
+Seven parameters, eight moments. The model matches every moment within 0.1 target s.d.
+(objective 0.020): investment 21.6% vs 21.5% of GDP, growth 1.31% vs 1.34% a year, and
+wealth/output falls by 0.01 in ten years against a target of no change.
 
-* investment share 22.3% vs 21.5%;
-* growth in 2025–2035 1.09% vs 1.34% a year;
-* wealth/output falls by 0.12 in ten years, against a target of no change.
-
-The three pull against each other: a higher saving rate raises investment and growth and
-stops the capital–output ratio from falling.
+**Growth is targeted on the economy without new AI.** The growth target is the growth of real
+GDP per capita in 2000–2024, a period with ICT but without the AI the scenarios add. The model
+statistic is therefore the growth of output per adult in 2025–2035 of a counterfactual run in
+which AI capability is frozen at its 2025 level (`capability.steepness = 0`: no task becomes
+newly automatable and AI augments no labour), while the ICT price keeps falling at the measured
+rate `g_p`. The same holds for the ten-year change of wealth/output, which checks that the
+initial capital stock is close to its balanced-growth level. Taking both from the baseline
+itself, as a first version did, let the baseline's own capability path (capability rises from
+0.05 to 0.27 by 2035) supply part of the historical trend: `g_A` came out at −0.0012, the
+baseline without new AI grew only 0.7% a year, and every scenario's growth "from AI" contained
+about 0.6–0.7 points a year of ordinary trend growth.
 
 Two estimates deserve comment:
 
-* **`g_A` is close to zero (−0.0012).** In the model, the 4%-a-year decline of the ICT price
-  with 17% of routine tasks automated, together with the start of the AI capability path, already
-  generates most of the model's 1.1% growth per adult in 2025–2035; TFP adds 0.47 points.
-  This is a property of the model, not a finding about the world: it attributes trend growth
-  to ICT deepening that growth accounting attributes only in part to ICT. The standard error
-  (0.0036) is as large as the estimate.
+* **`g_A` = 0.0057** (s.e. 0.0035). Without new AI, the model's 1.31% growth per adult in
+  2025–2035 consists of the trend `g_A + g_Z/(1 − β)` = 1.04 points (TFP contributes 0.47),
+  about 0.15 points from the 4%-a-year decline of the ICT price (the counterfactual with a
+  constant ICT price grows 1.17%), and the rest from transitional dynamics. The calibrated
+  baseline grows 2.9% a year in 2025–2075; the same economy without new AI grows 1.3%, so the
+  baseline's AI assumption adds about 1.6 points a year.
 * **`m_r` falls from 0.48 to 0.34.** The college premium of mean annual earnings is 2.07, much
   higher than the provisional target of 1.7, and with `σ_L = 1.4` the task share has to move
   further to produce a given premium. (The median weekly premium of full-time workers is 1.8;
-  mean annual earnings also capture hours and the top tail.)
+  mean annual earnings also capture hours and the top tail. Census Table A-3 covers earners
+  aged 18 and over, while the CPS unemployment rates and labour-force shares by education
+  are for ages 25 and over; younger earners without a degree lower non-college mean earnings,
+  so the premium of the 25+ population is somewhat smaller.)
 
 **Uncertainty of the results.** The delta-method standard errors of the scenario outputs from
 the estimated parameters are small (labour share in 2075 ± 0.017, peak unemployment ±
@@ -165,14 +192,14 @@ provisional parameters:
 
 | | Labour share 2050 | Labour share 2075 | Peak unemployment | Growth per adult 2025–75 | Routine wage 2075/2025 | Peak interest rate |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline, calibrated | 0.547 | 0.539 | 5.1% | 2.3%/yr | 3.2 | 12.3% |
+| baseline, calibrated | 0.547 | 0.539 | 5.1% | 2.9%/yr | 4.4 | 13.4% |
 | baseline, provisional | 0.558 | 0.540 | 8.5% | 3.1%/yr | 5.1 | 15.3% |
-| fast AI, calibrated | 0.426 | 0.555 | 12.9% | 7.1%/yr | 36 | 37% |
+| fast AI, calibrated | 0.425 | 0.556 | 12.8% | 7.7%/yr | 50 | 39% |
 | fast AI on provisional parameters | 0.468 | 0.600 | 15.7% | 8.4%/yr | 78 | 42% |
 
 (The fast-AI comparison uses the same fast-AI assumptions — including the 10%-a-year AI price
-decline — on both parameter sets.) The calibration lowers baseline growth and the
-unemployment peak. The peak falls because the US job-finding hazard (5.5 a year) is higher
+decline — on both parameter sets.) The calibration lowers baseline growth slightly and the
+unemployment peak markedly. The peak falls because the US job-finding hazard (5.5 a year) is higher
 than the provisional 4, so displaced workers who have retrained find jobs faster, and because
 adoption is slower. The baseline labour share hardly changes; in fast AI it is 4–5 points
 lower in 2050 and 2075.
@@ -181,22 +208,22 @@ lower in 2050 and 2075.
 matter much more than the estimated ones:
 
 * **`σ` dominates.** Between 0.5 and 0.9, the fast-AI labour share in 2075 ranges from 0.61 to
-  0.36, growth from 4.9% to 12.6% a year and the routine wage multiple from 14 to 364. In the
-  baseline, the 2075 labour share ranges from 0.59 to 0.45. The calibration cannot narrow
-  this: all values of `σ` fit today's data about equally well (objective 2.5 vs 3.3).
+  0.36, growth from 5.5% to 13.4% a year and the routine wage multiple from 18 to 530. In the
+  baseline, the 2075 labour share ranges from 0.59 to 0.46. The calibration cannot narrow
+  this: all values of `σ` fit today's data (objective 0.006 vs 0.045).
 * **The AI-capital price decline `g_p`** (0.02–0.10) moves the baseline labour share in 2075
-  between 0.50 and 0.60 (a faster decline *raises* it because `σ < 1`) and growth between 2.0%
-  and 2.5%.
+  between 0.50 and 0.60 (a faster decline *raises* it because `σ < 1`) and growth between 2.6%
+  and 3.2%.
 * **Adoption speed `κ`** (interquartile range) moves the baseline labour share in 2050 between
   0.57 and 0.53.
 * **Displacement and retraining** (`χ`, `ρ_M`) set the unemployment peak. In fast AI it lies
-  between 8.4% and 17.0% for `χ` from 0.25 to 0.75, and between 17.7% and 9.6% for `ρ_M` from
+  between 8.4% and 16.9% for `χ` from 0.25 to 0.75, and between 17.7% and 9.6% for `ρ_M` from
   0.25 to 1. Neither changes the long-run outcome. These two parameters have no empirical
   counterpart in our data. The calibration targets they would need are re-employment rates
   of displaced workers (BLS Displaced Worker Survey) and transition data after the China
   shock.
 * `σ_L`, `η`, `ℓ` and `ν` change the labour share by about 0.01 or less and unemployment by
-  less than 0.3 points.
+  about 0.3 points or less.
 
 ## 4. Is the calibrated model stable?
 
@@ -204,7 +231,7 @@ matter much more than the estimated ones:
 `scenarios/baseline.json` to within a relative 10⁻⁶. It also requires that the optimiser
 converged and that `J'WJ` is invertible, so the moments identify the estimated parameters
 locally. The sensitivity table shows that the estimates themselves are stable across the
-literature ranges: `β` stays within 0.35–0.37, `s̄` within 0.278–0.286 and `s_r`, `s_n` do
+literature ranges: `β` stays within 0.34–0.37, `s̄` within 0.269–0.276 and `s_r`, `s_n` do
 not move. Only the parameters tied to the task structure (`a_r(0)`, `m_r`, `g_A`) adjust,
 as they should, when `σ`, `σ_L` or the AI-capital parameters change.
 
@@ -220,8 +247,9 @@ calibration then sets three groups of inputs, and nothing else:
 
 1. *the 1980 economy*: labour share 0.62, ICT capital 0.085 of GDP, college premium 1.85,
    investment 24% of GDP and unemployment 7.5% (1976–1985) are matched exactly by `β`,
-   `a_r(0)`, `m_r`, `s̄` and `s_r`; the depreciation rate, the capital–output ratio and the
-   job-finding hazard are set from 1976–1985 data;
+   `a_r(0)`, `m_r`, `s̄` and `s_r`; the depreciation rate of non-ICT capital (0.032, net of
+   ICT depreciation as in §3) and the capital–output ratio are set from 1978–1982 data, the
+   job-finding hazard from 1976–1985 data;
 2. *the technology input*: the ICT price falls 5.3% a year relative to the GDP deflator and ICT
    depreciates at 23% (BEA, 1980–2015). The capability path (`t_mid`, `k`) and the automatable
    share of routine tasks `φ̄_r` are chosen so that ICT capital relative to GDP follows the
@@ -241,11 +269,11 @@ fit:
 
 | 1980 → 2015 | Data | Model | Model + college trend |
 |---|---:|---:|---:|
-| labour share, change (PWT) | −0.033 | −0.008 | −0.008 |
-| labour share, log change (BLS nonfarm business) | −0.117 | −0.013 | −0.013 |
-| college wage premium in 2015 (1.85 in 1980) | 2.10 | 1.06 | 2.02 |
-| real wage, non-college, log change | +0.13 | +0.68 | +0.79 |
-| real wage, college, log change | +0.26 | +0.12 | +0.86 |
+| labour share, change (PWT) | −0.033 | −0.008 | −0.009 |
+| labour share, log change (BLS nonfarm business) | −0.117 | −0.013 | −0.014 |
+| college wage premium in 2015 (1.85 in 1980) | 2.10 | 1.06 | 2.01 |
+| real wage, non-college, log change | +0.13 | +0.68 | +0.85 |
+| real wage, college, log change | +0.26 | +0.13 | +0.90 |
 | unemployment, mean 1990–2015 | 6.1% | 8.4% | 8.5% |
 
 ![Back-test: college premium](figures/backtest-premium.svg)
@@ -274,7 +302,7 @@ fit:
   growth. The literature attributes 50–70% of the change in the US wage structure to
   automation (Acemoglu & Restrepo 2022), but measures automation by task displacement in
   industries, not by the value of ICT capital. The sensitivity rows show that no literature
-  value rescues the premium: `σ_L = 2.9` gives 1.46, `σ = 0.5` gives 1.19.
+  value rescues the premium: `σ_L = 2.9` gives 1.46, `σ = 0.5` gives 1.20.
 * **Non-college wages grow far too fast.** With the premium compressed, the model passes the
   1.6% annual productivity growth to non-college workers (+0.68 log points). In the data their
   mean real earnings rose by 0.13 log points: the stagnation of non-college wages is the
@@ -297,15 +325,15 @@ fit:
 [`calibration/us-1980-backtest-sbtc.md`](calibration/us-1980-backtest-sbtc.md)) asks how much
 skill-biased technical change beyond measured ICT the model needs. It adds one parameter, the
 productivity growth of college workers, and one moment, the 2015 premium. It fits the
-premium (2.02 in 2015 against 2.08 in the data, a three-year average) but only with an implausible split of productivity growth:
-4.7% a year for college workers and −1.0% (the lower bound of the search) for non-college
-workers, a relative trend of 5.7% a year. The fit of everything else gets worse (objective
-38.6 against 9.1): output per worker grows 2.7% a year instead of 1.6%, and both groups' real
-wages grow far faster than in the data (+0.79 and +0.86 log points against +0.13 and +0.26).
-The labour share still hardly moves (−0.008). At `σ_L = 1.4` an exogenous skill bias can
+premium (2.01 in 2015 against 2.08 in the data, a three-year average) but only with an implausible split of productivity growth:
+4.5% a year for college workers and −1.0% (the lower bound of the search) for non-college
+workers, a relative trend of 5.5% a year. The fit of everything else gets worse (objective
+34.3 against 9.1): output per worker grows 2.8% a year instead of 1.6%, and both groups' real
+wages grow far faster than in the data (+0.85 and +0.90 log points against +0.13 and +0.26).
+The labour share still hardly moves (−0.009). At `σ_L = 1.4` an exogenous skill bias can
 fix the relative wage only by breaking the absolute ones. The sensitivity rows of the same
 report qualify this. At `σ_L = 2.9`, the upper end of the literature range, the premium is
-matched with a relative trend of 1.6% a year (0.6% against −0.9%) and no loss of fit
+matched with a relative trend of 1.6% a year (0.6% against −1.0%) and no loss of fit
 (objective 9.1, the same as the back-test without the trend). Real wages then rise by 0.37
 and 0.49 log points, still too fast but much closer to the data. A high elasticity between
 skill groups plus a moderate skill bias is the combination that comes closest; the
@@ -364,6 +392,10 @@ the repository for whoever adds those pieces.
   labour markets have job-finding rates of a fifth to a tenth of the US rate (Hobijn & Şahin
   2009); `data/` has Eurostat and OECD unemployment and ILO/PWT labour shares for Germany,
   France, the UK and Japan, but no flow data, so a European calibration is left open.
+* **Age ranges differ between sources.** The earnings by education (Census Table A-3) are for
+  earners aged 18 and over, the unemployment rates and labour-force shares by education (CPS)
+  for ages 25 and over. The premium target is therefore somewhat higher than the premium of
+  the population the other targets describe.
 * **ICT stands in for AI capital.** Depreciation, the price decline and the initial automated
   share are those of ICT. AI-specific capital (data centres, models) may depreciate and get
   cheaper at different rates; the sensitivity rows for `δ_C` and `g_p` show what that changes.
