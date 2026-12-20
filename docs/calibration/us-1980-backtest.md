@@ -8,7 +8,7 @@ Back-test on computerisation in the United States, 1980–2024. The model starts
 
 | Parameter | Symbol | Value | Provisional | Source |
 | --- | --- | ---: | ---: | --- |
-| depreciation of traditional capital | δ_K | 0.0352 | 0.0451 | `pwt-11.csv`: `delta` (country=USA), mean 1978–1982 |
+| depreciation of traditional capital | δ_K | 0.0319 | 0.0366 | `(δ · Ω − δ_C · c) / (Ω − c)` with c = `us-ict-capital.csv`: `ict_stock_to_gdp`, mean 1978–1982; Ω = `pwt-11.csv`: `capital_output_current` (country=USA), mean 1978–1982; δ = `pwt-11.csv`: `delta` (country=USA), mean 1978–1982; δ_C = `us-ict-capital.csv`: `ict_depreciation_rate`, mean 1978–1982. depreciation of the non-ICT capital stock: ICT depreciation is taken out of PWT's all-asset rate, as in the 2025 calibration |
 | wealth / output | Ω | 3.647 | 3.339 | `pwt-11.csv`: `capital_output_current` (country=USA), mean 1978–1982 |
 | depreciation of ICT capital | δ_C | 0.2290 | 0.2857 | `us-ict-capital.csv`: `ict_depreciation_rate`, mean 1980–2015 |
 | decline of the ICT price | g_p | 0.0527 | 0.0409 | -1.000 × `us-ict-capital.csv`: `ict_relative_price`, log growth rate 1980–2015 |
@@ -19,35 +19,35 @@ Back-test on computerisation in the United States, 1980–2024. The model starts
 
 ## Estimated parameters
 
-Moment matching: 10 parameters, 11 moments; weighted sum of squared deviations 9.057 after 3688 model runs. Standard errors by the delta method from the target uncertainties; the 90% interval is ±1.645 standard errors, cut at the search bounds.
+Moment matching: 10 parameters, 11 moments; weighted sum of squared deviations 9.063 after 3959 model runs. Standard errors by the delta method from the target uncertainties; the 90% interval is ±1.645 standard errors, cut at the search bounds.
 
 | Parameter | Symbol | Estimate | Std. error | 90% interval | Provisional | Bounds | Note |
 | --- | --- | ---: | ---: | --- | ---: | --- | --- |
-| output elasticity of traditional capital | β | 0.3289 | 0.0203 | 0.2955 – 0.3623 | 0.3578 | [0.0500, 0.6000] |  |
-| initial automated share of routine tasks | a_r(0) | 0.0845 | 0.00610 | 0.0744 – 0.0945 | 0.1731 | [0.00500, 0.6000] |  |
-| task share of the routine group | m_r | 0.6604 | 0.00847 | 0.6465 – 0.6744 | 0.3410 | [0.1000, 0.9500] |  |
-| saving rate | s̄ | 0.3064 | 0.0128 | 0.2853 – 0.3275 | 0.2817 | [0.0500, 0.3900] |  |
-| labour-augmenting productivity growth | g_A | -0.00074 | 0.00374 | -0.00689 – 0.00540 | -0.00120 | [-0.0100, 0.0400] |  |
-| separation hazard, routine (non-routine: half) | s_r | 0.5768 | 0.0417 | 0.5083 – 0.6454 | 0.2440 | [0.0500, 1.500] | the 2025 calibration gives s_n/s_r = 0.52 |
-| college share of entrants | e_n | 0.3754 | 0.0231 | 0.3375 – 0.4134 | 0.4414 | [0.0500, 0.9500] |  |
-| capability midpoint (year) | t_mid | 1975.1 | 50.02 | 1975.0 – 2030.0 | 1995.0 | [1975.0, 2030.0] |  |
-| capability steepness | k | 0.1325 | 0.1855 | 0.0200 – 0.4377 | 0.1500 | [0.0200, 0.6000] |  |
-| automatable share of routine tasks (non-routine: one third) | φ̄_r | 0.2315 | 0.0319 | 0.1790 – 0.2839 | 0.5000 | [0.0500, 1.000] |  |
+| output elasticity of traditional capital | β | 0.3286 | 0.0203 | 0.2953 – 0.3620 | 0.3558 | [0.0500, 0.6000] |  |
+| initial automated share of routine tasks | a_r(0) | 0.0850 | 0.00613 | 0.0749 – 0.0951 | 0.1777 | [0.00500, 0.6000] |  |
+| task share of the routine group | m_r | 0.6604 | 0.00845 | 0.6465 – 0.6743 | 0.3419 | [0.1000, 0.9500] |  |
+| saving rate | s̄ | 0.3065 | 0.0128 | 0.2854 – 0.3276 | 0.2720 | [0.0500, 0.3900] |  |
+| labour-augmenting productivity growth | g_A | -0.00146 | 0.00377 | -0.00766 – 0.00475 | 0.00565 | [-0.0100, 0.0400] |  |
+| separation hazard, routine (non-routine: half) | s_r | 0.5770 | 0.0417 | 0.5085 – 0.6456 | 0.2440 | [0.0500, 1.500] | the 2025 calibration gives s_n/s_r = 0.52 |
+| college share of entrants | e_n | 0.3754 | 0.0231 | 0.3375 – 0.4133 | 0.4414 | [0.0500, 0.9500] |  |
+| capability midpoint (year) | t_mid | 1975.0 | 50.18 | 1975.0 – 2030.0 | 1995.0 | [1975.0, 2030.0] |  |
+| capability steepness | k | 0.1322 | 0.1857 | 0.0200 – 0.4376 | 0.1500 | [0.0200, 0.6000] |  |
+| automatable share of routine tasks (non-routine: one third) | φ̄_r | 0.2324 | 0.0325 | 0.1790 – 0.2858 | 0.5000 | [0.0500, 1.000] |  |
 
 ## Targeted moments
 
 | Moment | Data | Model | Target s.d. | (model − data)/s.d. | Data source | Note |
 | --- | ---: | ---: | ---: | ---: | --- | --- |
 | labour share 1980 | 0.6200 | 0.6202 | 0.0200 | 0.01 | `pwt-11.csv`: `labsh` (country=USA), mean 1978–1982 |  |
-| ICT capital / output 1980 | 0.0848 | 0.0875 | 0.00500 | 0.54 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 1980, ±2-year average |  |
-| ICT capital / output 1990 | 0.1095 | 0.1029 | 0.00500 | -1.33 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 1990, ±2-year average |  |
-| ICT capital / output 2000 | 0.1170 | 0.1200 | 0.00500 | 0.59 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 2000, ±2-year average |  |
-| ICT capital / output 2010 | 0.1092 | 0.1184 | 0.00500 | 1.83 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 2010, ±2-year average |  |
+| ICT capital / output 1980 | 0.0848 | 0.0875 | 0.00500 | 0.53 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 1980, ±2-year average |  |
+| ICT capital / output 1990 | 0.1095 | 0.1028 | 0.00500 | -1.34 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 1990, ±2-year average |  |
+| ICT capital / output 2000 | 0.1170 | 0.1199 | 0.00500 | 0.58 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 2000, ±2-year average |  |
+| ICT capital / output 2010 | 0.1092 | 0.1183 | 0.00500 | 1.83 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 2010, ±2-year average |  |
 | ICT capital / output 2020 | 0.1159 | 0.1068 | 0.00500 | -1.82 | `us-ict-capital.csv`: `ict_stock_to_gdp`, value in 2020, ±2-year average |  |
-| college wage premium 1980 | 1.847 | 1.846 | 0.0500 | -0.01 | `us-earnings-by-education.csv`: `college_premium_mean`, value in 1980, ±1-year average |  |
-| investment / output 1980 | 0.2392 | 0.2391 | 0.0100 | -0.01 | `us-national-accounts.csv`: `investment_share`, mean 1978–1982 |  |
+| college wage premium 1980 | 1.847 | 1.847 | 0.0500 | 0.01 | `us-earnings-by-education.csv`: `college_premium_mean`, value in 1980, ±1-year average |  |
+| investment / output 1980 | 0.2392 | 0.2392 | 0.0100 | 0.00 | `us-national-accounts.csv`: `investment_share`, mean 1978–1982 |  |
 | growth of output per adult 1980–2015 | 0.0160 | 0.0160 | 0.00300 | 0.00 | `pwt-11.csv`: `gdp_per_worker_real` (country=USA), log growth rate 1980–2015 | data: output per person engaged (PWT), the counterpart of output per adult when adults grow with the workforce |
-| unemployment rate 1980 | 0.0755 | 0.0754 | 0.00500 | -0.01 | `us-labour-market.csv`: `unemployment_rate`, mean 1976–1985 | a decade around 1980, which spans the 1980–82 recessions and the recovery |
+| unemployment rate 1980 | 0.0755 | 0.0755 | 0.00500 | 0.00 | `us-labour-market.csv`: `unemployment_rate`, mean 1976–1985 | a decade around 1980, which spans the 1980–82 recessions and the recovery |
 | college share of earners 2015 | 0.3573 | 0.3573 | 0.0100 | 0.00 | `us-earnings-by-education.csv`: `college_share_of_earners`, value in 2015 |  |
 
 ## Scenario outputs
@@ -56,37 +56,37 @@ Calibrated values with the delta-method standard error that comes from the estim
 
 | Scenario | Δ labour share 1980–2015 (PWT: −0.033) | college premium 2015 (data: 2.10) | log change of non-college wage 1980–2015 (data: 0.13) | log change of college wage 1980–2015 (data: 0.26) | mean unemployment 1990–2015 (data: 0.061) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| computerisation | -0.00822 ± 0.00215 | 1.057 ± 0.0447 | 0.6820 ± 0.1047 | 0.1246 ± 0.1063 | 0.0835 ± 0.00454 |
-| computerisation (base scenario, before calibration) | -0.0192 | 2.103 | 0.4502 | 0.4673 | 0.0507 |
+| computerisation | -0.00782 ± 0.00216 | 1.058 ± 0.0448 | 0.6828 ± 0.1049 | 0.1255 ± 0.1063 | 0.0835 ± 0.00453 |
+| computerisation (base scenario, before calibration) | -0.0186 | 2.100 | 0.6816 | 0.6971 | 0.0506 |
 
 ## Sensitivity
 
-Each row moves one parameter to the low and the high end of its range, re-calibrates the estimated parameters to the same moments, and re-runs the scenarios. Entries are `low / high` outputs; the fit column gives the objective after re-calibration (calibrated: 9.057).
+Each row moves one parameter to the low and the high end of its range, re-calibrates the estimated parameters to the same moments, and re-runs the scenarios. Entries are `low / high` outputs; the fit column gives the objective after re-calibration (calibrated: 9.063).
 
-**computerisation** — calibrated: Δ labour share 1980–2015 (PWT: −0.033) -0.00822, college premium 2015 (data: 2.10) 1.057, log change of non-college wage 1980–2015 (data: 0.13) 0.6820, log change of college wage 1980–2015 (data: 0.26) 0.1246, mean unemployment 1990–2015 (data: 0.061) 0.0835
+**computerisation** — calibrated: Δ labour share 1980–2015 (PWT: −0.033) -0.00782, college premium 2015 (data: 2.10) 1.058, log change of non-college wage 1980–2015 (data: 0.13) 0.6828, log change of college wage 1980–2015 (data: 0.26) 0.1255, mean unemployment 1990–2015 (data: 0.061) 0.0835
 
 | Parameter | Range | Δ labour share 1980–2015 (PWT: −0.033) | college premium 2015 (data: 2.10) | log change of non-college wage 1980–2015 (data: 0.13) | log change of college wage 1980–2015 (data: 0.26) | mean unemployment 1990–2015 (data: 0.061) | Fit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| task elasticity σ | 0.5000 – 0.9000 (0.7000) | -0.00816 / -0.00900 | 1.194 / 1.010 | 0.6436 / 0.6958 | 0.2075 / 0.0926 | 0.0900 / 0.0808 | 13.15 / 2.491 |
-| elasticity between skill groups σ_L | 1.000 – 2.900 (1.400) | -0.00883 / -0.00741 | 0.8276 / 1.458 | 0.7671 / 0.5497 | -0.0355 / 0.3134 | 0.0833 / 0.0848 | 9.048 / 9.071 |
-| adoption hazard κ | 0.0480 – 0.1390 (0.0940) | -0.00858 / -0.00834 | 1.058 / 1.057 | 0.6815 / 0.6821 | 0.1244 / 0.1245 | 0.0834 / 0.0836 | 6.597 / 8.774 |
-| reallocation hazard ρ | 0.000 – 0.4000 (0.2000) | -0.00825 / -0.00820 | 1.059 / 1.057 | 0.6827 / 0.6832 | 0.1263 / 0.1251 | 0.0841 / 0.0831 | 9.040 / 9.065 |
-| new-task rate (routine; non-routine 1.5×) ν | 0.00200 – 0.00800 (0.00400) | -0.00824 / -0.00819 | 1.057 / 1.059 | 0.6820 / 0.6825 | 0.1238 / 0.1267 | 0.0832 / 0.0841 | 8.868 / 9.414 |
+| task elasticity σ | 0.5000 – 0.9000 (0.7000) | -0.00771 / -0.00861 | 1.197 / 1.010 | 0.6436 / 0.6963 | 0.2101 / 0.0929 | 0.0901 / 0.0808 | 13.19 / 2.482 |
+| elasticity between skill groups σ_L | 1.000 – 2.900 (1.400) | -0.00843 / -0.00700 | 0.8276 / 1.459 | 0.7682 / 0.5502 | -0.0343 / 0.3140 | 0.0833 / 0.0849 | 9.059 / 9.090 |
+| adoption hazard κ | 0.0480 – 0.1390 (0.0940) | -0.00819 / -0.00794 | 1.058 / 1.058 | 0.6825 / 0.6833 | 0.1257 / 0.1260 | 0.0834 / 0.0836 | 6.601 / 8.784 |
+| reallocation hazard ρ | 0.000 – 0.4000 (0.2000) | -0.00784 / -0.00780 | 1.059 / 1.057 | 0.6825 / 0.6827 | 0.1264 / 0.1250 | 0.0841 / 0.0831 | 9.055 / 9.069 |
+| new-task rate (routine; non-routine 1.5×) ν | 0.00200 – 0.00800 (0.00400) | -0.00783 / -0.00778 | 1.057 / 1.059 | 0.6820 / 0.6833 | 0.1239 / 0.1276 | 0.0832 / 0.0841 | 8.873 / 9.425 |
 
 Re-calibrated estimates at the ends of each range:
 
 | Parameter | End | β | a_r(0) | m_r | s̄ | g_A | s_r | e_n | t_mid | k | φ̄_r |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| task elasticity | low 0.5000 | 0.3278 | 0.1126 | 0.6652 | 0.3064 | -0.00550 | 0.5771 | 0.3579 | 1975.0 | 0.0563 | 0.6180 |
-| task elasticity | high 0.9000 | 0.3299 | 0.0636 | 0.6569 | 0.3066 | 0.00196 | 0.5772 | 0.3841 | 1975.1 | 0.5998 | 0.1115 |
-| elasticity between skill groups | low 1.000 | 0.3292 | 0.0810 | 0.7111 | 0.3065 | -0.00009 | 0.5771 | 0.4157 | 1975.0 | 0.1316 | 0.2220 |
-| elasticity between skill groups | high 2.900 | 0.3289 | 0.1035 | 0.4465 | 0.3064 | -0.00151 | 0.5771 | 0.3095 | 1975.0 | 0.1326 | 0.2849 |
-| adoption hazard | low 0.0480 | 0.3295 | 0.0825 | 0.6600 | 0.3065 | -0.00091 | 0.5772 | 0.3750 | 1975.4 | 0.2883 | 0.2512 |
-| adoption hazard | high 0.1390 | 0.3287 | 0.0851 | 0.6605 | 0.3065 | -0.00055 | 0.5771 | 0.3760 | 1975.0 | 0.0909 | 0.2375 |
-| reallocation hazard | low 0.000 | 0.3288 | 0.0844 | 0.6604 | 0.3064 | -0.00067 | 0.5770 | 0.4249 | 1975.0 | 0.1324 | 0.2314 |
-| reallocation hazard | high 0.4000 | 0.3285 | 0.0844 | 0.6604 | 0.3064 | -0.00071 | 0.5770 | 0.3439 | 1975.1 | 0.1331 | 0.2309 |
-| new-task rate (routine; non-routine 1.5×) | low 0.00200 | 0.3288 | 0.0845 | 0.6603 | 0.3066 | -0.00076 | 0.5772 | 0.3756 | 1975.1 | 0.1324 | 0.2236 |
-| new-task rate (routine; non-routine 1.5×) | high 0.00800 | 0.3290 | 0.0844 | 0.6603 | 0.3064 | -0.00070 | 0.5771 | 0.3749 | 1975.1 | 0.1328 | 0.2473 |
+| task elasticity | low 0.5000 | 0.3273 | 0.1130 | 0.6652 | 0.3063 | -0.00632 | 0.5774 | 0.3573 | 1975.0 | 0.0565 | 0.6220 |
+| task elasticity | high 0.9000 | 0.3296 | 0.0642 | 0.6569 | 0.3065 | 0.00129 | 0.5771 | 0.3841 | 1975.0 | 0.5991 | 0.1113 |
+| elasticity between skill groups | low 1.000 | 0.3283 | 0.0813 | 0.7112 | 0.3065 | -0.00078 | 0.5772 | 0.4157 | 1975.0 | 0.1324 | 0.2222 |
+| elasticity between skill groups | high 2.900 | 0.3284 | 0.1041 | 0.4463 | 0.3065 | -0.00222 | 0.5772 | 0.3094 | 1975.1 | 0.1328 | 0.2859 |
+| adoption hazard | low 0.0480 | 0.3292 | 0.0830 | 0.6601 | 0.3064 | -0.00161 | 0.5771 | 0.3749 | 1975.1 | 0.2860 | 0.2521 |
+| adoption hazard | high 0.1390 | 0.3283 | 0.0856 | 0.6606 | 0.3064 | -0.00124 | 0.5771 | 0.3759 | 1975.0 | 0.0912 | 0.2381 |
+| reallocation hazard | low 0.000 | 0.3288 | 0.0850 | 0.6604 | 0.3065 | -0.00143 | 0.5771 | 0.4249 | 1975.0 | 0.1320 | 0.2326 |
+| reallocation hazard | high 0.4000 | 0.3285 | 0.0849 | 0.6604 | 0.3065 | -0.00148 | 0.5770 | 0.3436 | 1975.0 | 0.1328 | 0.2320 |
+| new-task rate (routine; non-routine 1.5×) | low 0.00200 | 0.3285 | 0.0850 | 0.6604 | 0.3066 | -0.00150 | 0.5770 | 0.3757 | 1975.0 | 0.1313 | 0.2248 |
+| new-task rate (routine; non-routine 1.5×) | high 0.00800 | 0.3286 | 0.0849 | 0.6604 | 0.3065 | -0.00141 | 0.5771 | 0.3750 | 1975.0 | 0.1324 | 0.2483 |
 
 ## Simulated and observed paths
 
@@ -94,17 +94,17 @@ Not targeted unless listed among the moments above. `difference`: change since t
 
 | Series | Transform | 1980 | 1985 | 1990 | 1995 | 2000 | 2005 | 2010 | 2015 | 2020 | 2024 | Mean error | RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| labour share (PWT) | difference from 1980 | 0.000 (0.000) | -0.001 (-0.022) | -0.005 (-0.009) | -0.009 (-0.017) | -0.011 (0.013) | -0.011 (-0.019) | -0.010 (-0.039) | -0.008 (-0.033) | -0.006 (-0.019) | -0.004 (–) | 0.011 | 0.020 |
-| labour share (BLS nonfarm business) | logratio from 1980 | 0.000 (0.000) | -0.002 (-0.033) | -0.008 (-0.013) | -0.015 (-0.045) | -0.018 (-0.005) | -0.018 (-0.071) | -0.016 (-0.120) | -0.013 (-0.117) | -0.010 (-0.091) | -0.006 (-0.142) | 0.050 | 0.068 |
-| college wage premium | level | 1.846 (1.849) | 1.486 (1.983) | 1.303 (1.997) | 1.203 (2.052) | 1.143 (2.166) | 1.104 (2.128) | 1.077 (2.142) | 1.057 (2.104) | 1.043 (2.102) | 1.035 (2.041) | -0.850 | 0.894 |
-| real wage, non-college | logratio from 1980 | 0.000 (0.000) | 0.139 (-0.007) | 0.258 (0.018) | 0.362 (0.044) | 0.454 (0.133) | 0.538 (0.136) | 0.614 (0.075) | 0.682 (0.130) | 0.744 (0.162) | 0.790 (0.203) | 0.373 | 0.409 |
-| real wage, college | logratio from 1980 | 0.000 (0.000) | -0.078 (0.063) | -0.091 (0.095) | -0.067 (0.148) | -0.025 (0.292) | 0.024 (0.277) | 0.074 (0.222) | 0.125 (0.259) | 0.173 (0.290) | 0.211 (0.302) | -0.170 | 0.188 |
+| labour share (PWT) | difference from 1980 | 0.000 (0.000) | -0.001 (-0.022) | -0.005 (-0.009) | -0.009 (-0.017) | -0.011 (0.013) | -0.011 (-0.019) | -0.010 (-0.039) | -0.008 (-0.033) | -0.005 (-0.019) | -0.003 (–) | 0.012 | 0.020 |
+| labour share (BLS nonfarm business) | logratio from 1980 | 0.000 (0.000) | -0.001 (-0.033) | -0.008 (-0.013) | -0.014 (-0.045) | -0.017 (-0.005) | -0.018 (-0.071) | -0.016 (-0.120) | -0.013 (-0.117) | -0.009 (-0.091) | -0.006 (-0.142) | 0.051 | 0.069 |
+| college wage premium | level | 1.847 (1.849) | 1.487 (1.983) | 1.303 (1.997) | 1.203 (2.052) | 1.143 (2.166) | 1.104 (2.128) | 1.077 (2.142) | 1.058 (2.104) | 1.044 (2.102) | 1.035 (2.041) | -0.850 | 0.893 |
+| real wage, non-college | logratio from 1980 | 0.000 (0.000) | 0.142 (-0.007) | 0.262 (0.018) | 0.367 (0.044) | 0.459 (0.133) | 0.542 (0.136) | 0.616 (0.075) | 0.683 (0.130) | 0.743 (0.162) | 0.787 (0.203) | 0.375 | 0.411 |
+| real wage, college | logratio from 1980 | 0.000 (0.000) | -0.075 (0.063) | -0.087 (0.095) | -0.062 (0.148) | -0.020 (0.292) | 0.028 (0.277) | 0.077 (0.222) | 0.126 (0.259) | 0.172 (0.290) | 0.208 (0.302) | -0.167 | 0.185 |
 | unemployment rate | level | 0.075 (0.072) | 0.086 (0.072) | 0.086 (0.056) | 0.085 (0.056) | 0.084 (0.040) | 0.083 (0.051) | 0.082 (0.096) | 0.081 (0.053) | 0.080 (0.081) | 0.080 (0.040) | 0.023 | 0.028 |
 | unemployment rate, non-college | level | 0.083 (–) | 0.092 (–) | 0.096 (–) | 0.097 (0.051) | 0.097 (0.036) | 0.096 (0.048) | 0.095 (0.101) | 0.095 (0.054) | 0.094 (0.089) | 0.094 (0.041) | 0.039 | 0.044 |
-| unemployment rate, college | level | 0.043 (–) | 0.066 (–) | 0.062 (–) | 0.060 (0.025) | 0.058 (0.017) | 0.057 (0.023) | 0.056 (0.047) | 0.056 (0.026) | 0.055 (0.048) | 0.055 (0.023) | 0.029 | 0.031 |
-| college share | level | 0.185 (0.185) | 0.241 (0.215) | 0.279 (0.234) | 0.306 (0.254) | 0.325 (0.275) | 0.340 (0.294) | 0.350 (0.329) | 0.357 (0.357) | 0.363 (0.402) | 0.366 (0.411) | 0.020 | 0.037 |
+| unemployment rate, college | level | 0.043 (–) | 0.066 (–) | 0.062 (–) | 0.060 (0.025) | 0.058 (0.017) | 0.057 (0.023) | 0.056 (0.047) | 0.056 (0.026) | 0.055 (0.048) | 0.055 (0.023) | 0.030 | 0.031 |
+| college share | level | 0.185 (0.185) | 0.241 (0.215) | 0.279 (0.234) | 0.306 (0.254) | 0.326 (0.275) | 0.340 (0.294) | 0.350 (0.329) | 0.357 (0.357) | 0.363 (0.402) | 0.366 (0.411) | 0.020 | 0.037 |
 | ICT capital / output | level | 0.087 (0.086) | 0.090 (0.104) | 0.103 (0.110) | 0.114 (0.109) | 0.120 (0.121) | 0.121 (0.103) | 0.118 (0.109) | 0.113 (0.110) | 0.107 (0.120) | 0.101 (0.118) | 0.000 | 0.010 |
-| output per adult | logratio from 1980 | 0.000 (0.000) | 0.092 (0.081) | 0.187 (0.146) | 0.277 (0.231) | 0.359 (0.370) | 0.434 (0.465) | 0.500 (0.522) | 0.560 (0.560) | 0.614 (0.623) | 0.654 (–) | 0.007 | 0.024 |
+| output per adult | logratio from 1980 | 0.000 (0.000) | 0.095 (0.081) | 0.191 (0.146) | 0.282 (0.231) | 0.364 (0.370) | 0.437 (0.465) | 0.502 (0.522) | 0.560 (0.560) | 0.612 (0.623) | 0.650 (–) | 0.010 | 0.025 |
 
 Cells: model (data).
 

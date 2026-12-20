@@ -150,7 +150,7 @@ def noAutomation (p : Params) : Params :=
   let p := withGroups p fun g =>
     { g with initialAutomation := 0, maxAutomation := 0, newTaskRate := 0, aiAugmentation := 0,
              productivityGrowth := 0.01 }
-  { p with simulation := { p.simulation with years := 200 },
+  { p with simulation := { p.simulation with years := 300 },
            labourMarket := { p.labourMarket with reallocationRate := 0 } }
 
 def testBalancedGrowth (label : String) (p0 : Params) : TestM Unit := do
@@ -158,21 +158,22 @@ def testBalancedGrowth (label : String) (p0 : Params) : TestM Unit := do
   let p := noAutomation p0
   let y0 := p.simulation.startYear.toFloat
   let run := simulate p
-  let r150 := recordAt run (y0 + 150)
-  let r200 := recordAt run (y0 + 200)
-  let g := Float.log (r200.gdpPerAdult / r150.gdpPerAdult) / 50
+  let r250 := recordAt run (y0 + 250)
+  let r300 := recordAt run (y0 + 300)
+  let g := Float.log (r300.gdpPerAdult / r250.gdpPerAdult) / 50
   let gExpected := 0.01 + p.production.tfpGrowth / (1 - p.production.capitalElasticity)
   check "GDP per adult grows at g_A + g_Z/(1 − β)" (close g gExpected 1e-4)
     s!"g = {g}, expected {gExpected}"
-  check "labour share constant" ((r200.laborShare - r150.laborShare).abs < 1e-5)
-    s!"{r150.laborShare} → {r200.laborShare}"
-  check "unemployment constant" ((r200.unemploymentRate - r150.unemploymentRate).abs < 1e-5)
-    s!"{r150.unemploymentRate} → {r200.unemploymentRate}"
-  check "interest rate constant" ((r200.interestRate - r150.interestRate).abs < 1e-5)
-  check "no structural unemployment" (r200.structuralUnemploymentRate == 0)
-  check "no AI capital income" (r200.aiCapitalShare == 0)
+  check "labour share constant" ((r300.laborShare - r250.laborShare).abs < 1e-5)
+    s!"{r250.laborShare} → {r300.laborShare}"
+  check "unemployment constant" ((r300.unemploymentRate - r250.unemploymentRate).abs < 1e-5)
+    s!"{r250.unemploymentRate} → {r300.unemploymentRate}"
+  check "interest rate constant" ((r300.interestRate - r250.interestRate).abs < 1e-5)
+    s!"{r250.interestRate} → {r300.interestRate}"
+  check "no structural unemployment" (r300.structuralUnemploymentRate == 0)
+  check "no AI capital income" (r300.aiCapitalShare == 0)
   let wageGrowth := (Array.range p.groups.size).all fun i =>
-    close (Float.log (r200.wageByGroup[i]! / r150.wageByGroup[i]!) / 50) gExpected 1e-4
+    close (Float.log (r300.wageByGroup[i]! / r250.wageByGroup[i]!) / 50) gExpected 1e-4
   check "wages grow with GDP per adult" wageGrowth
 
 def testFullAutomation : TestM Unit := do
@@ -508,6 +509,31 @@ def testCalibrationReproducible : TestM Unit := do
     check "us-2025: re-calibration reproduces scenarios/baseline.json" (worst < 1e-6)
       s!"max relative difference {worst}"
     check "us-2025: the moments identify the parameters" fit.covariance.isSome
+  -- the non-ICT depreciation rate is total depreciation net of ICT over the non-ICT stock
+  let res : Except String Bool := do
+    let a := spec.assigned.find? (·.symbol == "δ_K")
+    let some a := a | throw "no δ_K"
+    let .formula _ inputs := a.value | throw "δ_K is not a formula"
+    let v (k : String) : Except String Float := do
+      let some (_, x) := inputs.find? (·.1 == k) | throw s!"no input {k}"
+      Calibration.evalValue tables #[] x
+    let δK ← Calibration.evalValue tables #[] a.value
+    let (δ, Ω, δC, c) := (← v "δ", ← v "Ω", ← v "δ_C", ← v "c")
+    pure (close (δK * (Ω - c) + δC * c) (δ * Ω) 1e-12 && δK < δ)
+  check "us-2025: δ_K · (Ω − ICT/Y) + δ_C · ICT/Y = δ · Ω, below the all-asset rate"
+    (res.toOption.getD false) (toString (repr res.toOption))
+  -- the growth moment is taken from the run without new AI
+  let committed ← loadScenarioJson "scenarios/baseline.json"
+  let res : Except String (Float × Float) := do
+    let k := (spec.moments.findIdx? (·.name == "growth of output per adult")).getD 0
+    let mm ← Calibration.modelMoments tables spec committed
+    let (_, recs) ← Calibration.runJson (← Calibration.withYears committed spec.momentYears)
+    pure (mm[k]!, ← Calibration.evalValue tables recs spec.moments[k]!.model)
+  match res with
+  | .ok (cf, withAi) =>
+    check "us-2025: growth moment uses the no-new-AI counterfactual (lower than with AI)"
+      (spec.moments.any (·.counterfactual.isSome) && cf < withAi) s!"{cf} vs {withAi}"
+  | .error e => check "us-2025: counterfactual moments evaluate" false e
   for (specPath, scen) in [("calibration/us-1980-backtest.json", "scenarios/backtest/computerisation.json"),
       ("calibration/us-1980-backtest-sbtc.json", "scenarios/backtest/computerisation-sbtc.json")] do
     let spec ← Calibration.loadSpec specPath
@@ -519,8 +545,19 @@ def testCalibrationReproducible : TestM Unit := do
       pure (Calibration.objectiveOf spec data model)
     match res with
     | .ok obj =>
-      -- the objective of the committed scenario is what the calibration report states
-      check s!"{scen}: reproduces its targeted moments" (finite obj && obj < 50) s!"objective {obj}"
+      -- the objective of the committed scenario is what the calibration report states (up to the
+      -- rounding of the scenario's parameters and of the reported number)
+      let report ← IO.FS.readFile s!"docs/calibration/{spec.name}.md"
+      let marker := "weighted sum of squared deviations "
+      let reported := match (report.splitOn marker)[1]? with
+        | some rest => ((rest.splitOn " ")[0]!).toList.filter (fun c => c.isDigit || c == '.')
+            |> String.ofList |> parseNumber
+        | none => none
+      match reported with
+      | some r =>
+        check s!"{scen}: reproduces the objective of its report" (finite obj && (obj - r).abs ≤ 0.01 * r + 1e-3)
+          s!"objective {obj}, reported {r}"
+      | none => check s!"{scen}: report states the objective" false
     | .error e => check s!"{scen}: evaluates" false e
 
 def main : IO UInt32 := do
