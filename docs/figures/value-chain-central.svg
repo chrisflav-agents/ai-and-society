@@ -18,67 +18,67 @@
 <text x="56" y="359.3" font-size="11" fill="#52514e" text-anchor="end">0%</text>
 <line x1="64" x2="676" y1="259.8" y2="259.8" stroke="#e4e3df"/>
 <text x="56" y="263.8" font-size="11" fill="#52514e" text-anchor="end">20%</text>
-<line x1="64" x2="676" y1="164.3" y2="164.3" stroke="#e4e3df"/>
-<text x="56" y="168.3" font-size="11" fill="#52514e" text-anchor="end">40%</text>
+<line x1="64" x2="676" y1="164.4" y2="164.4" stroke="#e4e3df"/>
+<text x="56" y="168.4" font-size="11" fill="#52514e" text-anchor="end">40%</text>
 <text x="125.2" y="374" font-size="11" fill="#52514e" text-anchor="middle">2030</text>
 <text x="247.6" y="374" font-size="11" fill="#52514e" text-anchor="middle">2040</text>
 <text x="370.0" y="374" font-size="11" fill="#52514e" text-anchor="middle">2050</text>
 <text x="492.4" y="374" font-size="11" fill="#52514e" text-anchor="middle">2060</text>
 <text x="614.8" y="374" font-size="11" fill="#52514e" text-anchor="middle">2070</text>
 <line x1="64" x2="676" y1="355.3" y2="355.3" stroke="#52514e"/>
-<path d="M64.0,355.3 L76.2,354.7 L88.5,353.5 L100.7,351.5 L113.0,348.1 L125.2,343.2 L137.4,336.8 L149.7,329.4 L161.9,321.4 L174.2,313.6 L186.4,306.1 L198.6,299.1 L210.9,292.3 L223.1,285.3 L235.4,277.9 L247.6,270.0 L259.8,261.4 L272.1,252.6 L284.3,243.6 L296.6,234.6 L308.8,225.8 L321.0,217.4 L333.3,209.3 L345.5,201.7 L357.8,194.6 L370.0,187.8 L382.2,181.6 L394.5,175.7 L406.7,170.2 L419.0,165.1 L431.2,160.3 L443.4,155.8 L455.7,151.5 L467.9,147.6 L480.2,143.8 L492.4,140.3 L504.6,137.0 L516.9,133.8 L529.1,130.8 L541.4,128.0 L553.6,125.3 L565.8,122.8 L578.1,120.3 L590.3,118.0 L602.6,115.8 L614.8,113.7 L627.0,111.7 L639.3,109.8 L651.5,108.0 L663.8,106.2 L676.0,104.5" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,355.3 L76.2,354.7 L88.5,353.6 L100.7,351.6 L113.0,348.3 L125.2,343.4 L137.4,337.2 L149.7,329.9 L161.9,322.1 L174.2,314.4 L186.4,307.2 L198.6,300.3 L210.9,293.7 L223.1,286.9 L235.4,279.6 L247.6,271.8 L259.8,263.3 L272.1,254.4 L284.3,245.4 L296.6,236.3 L308.8,227.5 L321.0,219.0 L333.3,210.8 L345.5,203.1 L357.8,195.9 L370.0,189.1 L382.2,182.7 L394.5,176.8 L406.7,171.2 L419.0,166.0 L431.2,161.1 L443.4,156.6 L455.7,152.3 L467.9,148.2 L480.2,144.4 L492.4,140.9 L504.6,137.5 L516.9,134.3 L529.1,131.2 L541.4,128.4 L553.6,125.6 L565.8,123.0 L578.1,120.6 L590.3,118.2 L602.6,116.0 L614.8,113.9 L627.0,111.8 L639.3,109.9 L651.5,108.0 L663.8,106.2 L676.0,104.5" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="355.3" r="5" fill="transparent"><title>Workers 2025: 0.0% of output</title></circle>
 <circle cx="76.2" cy="354.7" r="5" fill="transparent"><title>Workers 2026: 0.1% of output</title></circle>
-<circle cx="88.5" cy="353.5" r="5" fill="transparent"><title>Workers 2027: 0.4% of output</title></circle>
-<circle cx="100.7" cy="351.5" r="5" fill="transparent"><title>Workers 2028: 0.8% of output</title></circle>
-<circle cx="113.0" cy="348.1" r="5" fill="transparent"><title>Workers 2029: 1.5% of output</title></circle>
-<circle cx="125.2" cy="343.2" r="5" fill="transparent"><title>Workers 2030: 2.5% of output</title></circle>
-<circle cx="137.4" cy="336.8" r="5" fill="transparent"><title>Workers 2031: 3.9% of output</title></circle>
-<circle cx="149.7" cy="329.4" r="5" fill="transparent"><title>Workers 2032: 5.4% of output</title></circle>
-<circle cx="161.9" cy="321.4" r="5" fill="transparent"><title>Workers 2033: 7.1% of output</title></circle>
-<circle cx="174.2" cy="313.6" r="5" fill="transparent"><title>Workers 2034: 8.7% of output</title></circle>
-<circle cx="186.4" cy="306.1" r="5" fill="transparent"><title>Workers 2035: 10.3% of output</title></circle>
-<circle cx="198.6" cy="299.1" r="5" fill="transparent"><title>Workers 2036: 11.8% of output</title></circle>
-<circle cx="210.9" cy="292.3" r="5" fill="transparent"><title>Workers 2037: 13.2% of output</title></circle>
-<circle cx="223.1" cy="285.3" r="5" fill="transparent"><title>Workers 2038: 14.7% of output</title></circle>
-<circle cx="235.4" cy="277.9" r="5" fill="transparent"><title>Workers 2039: 16.2% of output</title></circle>
-<circle cx="247.6" cy="270.0" r="5" fill="transparent"><title>Workers 2040: 17.9% of output</title></circle>
-<circle cx="259.8" cy="261.4" r="5" fill="transparent"><title>Workers 2041: 19.7% of output</title></circle>
-<circle cx="272.1" cy="252.6" r="5" fill="transparent"><title>Workers 2042: 21.5% of output</title></circle>
-<circle cx="284.3" cy="243.6" r="5" fill="transparent"><title>Workers 2043: 23.4% of output</title></circle>
-<circle cx="296.6" cy="234.6" r="5" fill="transparent"><title>Workers 2044: 25.3% of output</title></circle>
-<circle cx="308.8" cy="225.8" r="5" fill="transparent"><title>Workers 2045: 27.1% of output</title></circle>
-<circle cx="321.0" cy="217.4" r="5" fill="transparent"><title>Workers 2046: 28.9% of output</title></circle>
-<circle cx="333.3" cy="209.3" r="5" fill="transparent"><title>Workers 2047: 30.6% of output</title></circle>
-<circle cx="345.5" cy="201.7" r="5" fill="transparent"><title>Workers 2048: 32.2% of output</title></circle>
-<circle cx="357.8" cy="194.6" r="5" fill="transparent"><title>Workers 2049: 33.7% of output</title></circle>
-<circle cx="370.0" cy="187.8" r="5" fill="transparent"><title>Workers 2050: 35.1% of output</title></circle>
-<circle cx="382.2" cy="181.6" r="5" fill="transparent"><title>Workers 2051: 36.4% of output</title></circle>
-<circle cx="394.5" cy="175.7" r="5" fill="transparent"><title>Workers 2052: 37.6% of output</title></circle>
-<circle cx="406.7" cy="170.2" r="5" fill="transparent"><title>Workers 2053: 38.8% of output</title></circle>
-<circle cx="419.0" cy="165.1" r="5" fill="transparent"><title>Workers 2054: 39.8% of output</title></circle>
-<circle cx="431.2" cy="160.3" r="5" fill="transparent"><title>Workers 2055: 40.8% of output</title></circle>
-<circle cx="443.4" cy="155.8" r="5" fill="transparent"><title>Workers 2056: 41.8% of output</title></circle>
-<circle cx="455.7" cy="151.5" r="5" fill="transparent"><title>Workers 2057: 42.7% of output</title></circle>
-<circle cx="467.9" cy="147.6" r="5" fill="transparent"><title>Workers 2058: 43.5% of output</title></circle>
-<circle cx="480.2" cy="143.8" r="5" fill="transparent"><title>Workers 2059: 44.3% of output</title></circle>
-<circle cx="492.4" cy="140.3" r="5" fill="transparent"><title>Workers 2060: 45.0% of output</title></circle>
-<circle cx="504.6" cy="137.0" r="5" fill="transparent"><title>Workers 2061: 45.7% of output</title></circle>
-<circle cx="516.9" cy="133.8" r="5" fill="transparent"><title>Workers 2062: 46.4% of output</title></circle>
-<circle cx="529.1" cy="130.8" r="5" fill="transparent"><title>Workers 2063: 47.0% of output</title></circle>
-<circle cx="541.4" cy="128.0" r="5" fill="transparent"><title>Workers 2064: 47.6% of output</title></circle>
-<circle cx="553.6" cy="125.3" r="5" fill="transparent"><title>Workers 2065: 48.2% of output</title></circle>
-<circle cx="565.8" cy="122.8" r="5" fill="transparent"><title>Workers 2066: 48.7% of output</title></circle>
-<circle cx="578.1" cy="120.3" r="5" fill="transparent"><title>Workers 2067: 49.2% of output</title></circle>
-<circle cx="590.3" cy="118.0" r="5" fill="transparent"><title>Workers 2068: 49.7% of output</title></circle>
-<circle cx="602.6" cy="115.8" r="5" fill="transparent"><title>Workers 2069: 50.2% of output</title></circle>
-<circle cx="614.8" cy="113.7" r="5" fill="transparent"><title>Workers 2070: 50.6% of output</title></circle>
-<circle cx="627.0" cy="111.7" r="5" fill="transparent"><title>Workers 2071: 51.0% of output</title></circle>
-<circle cx="639.3" cy="109.8" r="5" fill="transparent"><title>Workers 2072: 51.4% of output</title></circle>
+<circle cx="88.5" cy="353.6" r="5" fill="transparent"><title>Workers 2027: 0.4% of output</title></circle>
+<circle cx="100.7" cy="351.6" r="5" fill="transparent"><title>Workers 2028: 0.8% of output</title></circle>
+<circle cx="113.0" cy="348.3" r="5" fill="transparent"><title>Workers 2029: 1.5% of output</title></circle>
+<circle cx="125.2" cy="343.4" r="5" fill="transparent"><title>Workers 2030: 2.5% of output</title></circle>
+<circle cx="137.4" cy="337.2" r="5" fill="transparent"><title>Workers 2031: 3.8% of output</title></circle>
+<circle cx="149.7" cy="329.9" r="5" fill="transparent"><title>Workers 2032: 5.3% of output</title></circle>
+<circle cx="161.9" cy="322.1" r="5" fill="transparent"><title>Workers 2033: 7.0% of output</title></circle>
+<circle cx="174.2" cy="314.4" r="5" fill="transparent"><title>Workers 2034: 8.6% of output</title></circle>
+<circle cx="186.4" cy="307.2" r="5" fill="transparent"><title>Workers 2035: 10.1% of output</title></circle>
+<circle cx="198.6" cy="300.3" r="5" fill="transparent"><title>Workers 2036: 11.5% of output</title></circle>
+<circle cx="210.9" cy="293.7" r="5" fill="transparent"><title>Workers 2037: 12.9% of output</title></circle>
+<circle cx="223.1" cy="286.9" r="5" fill="transparent"><title>Workers 2038: 14.3% of output</title></circle>
+<circle cx="235.4" cy="279.6" r="5" fill="transparent"><title>Workers 2039: 15.9% of output</title></circle>
+<circle cx="247.6" cy="271.8" r="5" fill="transparent"><title>Workers 2040: 17.5% of output</title></circle>
+<circle cx="259.8" cy="263.3" r="5" fill="transparent"><title>Workers 2041: 19.3% of output</title></circle>
+<circle cx="272.1" cy="254.4" r="5" fill="transparent"><title>Workers 2042: 21.1% of output</title></circle>
+<circle cx="284.3" cy="245.4" r="5" fill="transparent"><title>Workers 2043: 23.0% of output</title></circle>
+<circle cx="296.6" cy="236.3" r="5" fill="transparent"><title>Workers 2044: 24.9% of output</title></circle>
+<circle cx="308.8" cy="227.5" r="5" fill="transparent"><title>Workers 2045: 26.8% of output</title></circle>
+<circle cx="321.0" cy="219.0" r="5" fill="transparent"><title>Workers 2046: 28.6% of output</title></circle>
+<circle cx="333.3" cy="210.8" r="5" fill="transparent"><title>Workers 2047: 30.3% of output</title></circle>
+<circle cx="345.5" cy="203.1" r="5" fill="transparent"><title>Workers 2048: 31.9% of output</title></circle>
+<circle cx="357.8" cy="195.9" r="5" fill="transparent"><title>Workers 2049: 33.4% of output</title></circle>
+<circle cx="370.0" cy="189.1" r="5" fill="transparent"><title>Workers 2050: 34.8% of output</title></circle>
+<circle cx="382.2" cy="182.7" r="5" fill="transparent"><title>Workers 2051: 36.2% of output</title></circle>
+<circle cx="394.5" cy="176.8" r="5" fill="transparent"><title>Workers 2052: 37.4% of output</title></circle>
+<circle cx="406.7" cy="171.2" r="5" fill="transparent"><title>Workers 2053: 38.6% of output</title></circle>
+<circle cx="419.0" cy="166.0" r="5" fill="transparent"><title>Workers 2054: 39.7% of output</title></circle>
+<circle cx="431.2" cy="161.1" r="5" fill="transparent"><title>Workers 2055: 40.7% of output</title></circle>
+<circle cx="443.4" cy="156.6" r="5" fill="transparent"><title>Workers 2056: 41.6% of output</title></circle>
+<circle cx="455.7" cy="152.3" r="5" fill="transparent"><title>Workers 2057: 42.5% of output</title></circle>
+<circle cx="467.9" cy="148.2" r="5" fill="transparent"><title>Workers 2058: 43.4% of output</title></circle>
+<circle cx="480.2" cy="144.4" r="5" fill="transparent"><title>Workers 2059: 44.2% of output</title></circle>
+<circle cx="492.4" cy="140.9" r="5" fill="transparent"><title>Workers 2060: 44.9% of output</title></circle>
+<circle cx="504.6" cy="137.5" r="5" fill="transparent"><title>Workers 2061: 45.6% of output</title></circle>
+<circle cx="516.9" cy="134.3" r="5" fill="transparent"><title>Workers 2062: 46.3% of output</title></circle>
+<circle cx="529.1" cy="131.2" r="5" fill="transparent"><title>Workers 2063: 46.9% of output</title></circle>
+<circle cx="541.4" cy="128.4" r="5" fill="transparent"><title>Workers 2064: 47.6% of output</title></circle>
+<circle cx="553.6" cy="125.6" r="5" fill="transparent"><title>Workers 2065: 48.1% of output</title></circle>
+<circle cx="565.8" cy="123.0" r="5" fill="transparent"><title>Workers 2066: 48.7% of output</title></circle>
+<circle cx="578.1" cy="120.6" r="5" fill="transparent"><title>Workers 2067: 49.2% of output</title></circle>
+<circle cx="590.3" cy="118.2" r="5" fill="transparent"><title>Workers 2068: 49.7% of output</title></circle>
+<circle cx="602.6" cy="116.0" r="5" fill="transparent"><title>Workers 2069: 50.1% of output</title></circle>
+<circle cx="614.8" cy="113.9" r="5" fill="transparent"><title>Workers 2070: 50.6% of output</title></circle>
+<circle cx="627.0" cy="111.8" r="5" fill="transparent"><title>Workers 2071: 51.0% of output</title></circle>
+<circle cx="639.3" cy="109.9" r="5" fill="transparent"><title>Workers 2072: 51.4% of output</title></circle>
 <circle cx="651.5" cy="108.0" r="5" fill="transparent"><title>Workers 2073: 51.8% of output</title></circle>
 <circle cx="663.8" cy="106.2" r="5" fill="transparent"><title>Workers 2074: 52.2% of output</title></circle>
 <circle cx="676.0" cy="104.5" r="5" fill="transparent"><title>Workers 2075: 52.5% of output</title></circle>
-<path d="M64.0,355.3 L76.2,355.1 L88.5,354.7 L100.7,354.0 L113.0,353.0 L125.2,351.8 L137.4,350.4 L149.7,349.0 L161.9,347.5 L174.2,346.1 L186.4,344.8 L198.6,343.9 L210.9,343.1 L223.1,342.6 L235.4,342.3 L247.6,342.3 L259.8,342.3 L272.1,342.4 L284.3,342.6 L296.6,342.9 L308.8,343.3 L321.0,343.7 L333.3,344.1 L345.5,344.5 L357.8,344.9 L370.0,345.4 L382.2,345.8 L394.5,346.2 L406.7,346.5 L419.0,346.9 L431.2,347.2 L443.4,347.5 L455.7,347.8 L467.9,348.1 L480.2,348.4 L492.4,348.7 L504.6,348.9 L516.9,349.2 L529.1,349.4 L541.4,349.6 L553.6,349.8 L565.8,350.0 L578.1,350.2 L590.3,350.4 L602.6,350.6 L614.8,350.7 L627.0,350.9 L639.3,351.1 L651.5,351.2 L663.8,351.4 L676.0,351.5" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,355.3 L76.2,355.1 L88.5,354.7 L100.7,354.0 L113.0,353.0 L125.2,351.8 L137.4,350.4 L149.7,348.9 L161.9,347.4 L174.2,346.0 L186.4,344.8 L198.6,343.8 L210.9,343.0 L223.1,342.5 L235.4,342.3 L247.6,342.2 L259.8,342.2 L272.1,342.3 L284.3,342.5 L296.6,342.8 L308.8,343.1 L321.0,343.5 L333.3,344.0 L345.5,344.4 L357.8,344.8 L370.0,345.2 L382.2,345.6 L394.5,346.0 L406.7,346.4 L419.0,346.8 L431.2,347.1 L443.4,347.4 L455.7,347.7 L467.9,348.0 L480.2,348.3 L492.4,348.6 L504.6,348.8 L516.9,349.1 L529.1,349.3 L541.4,349.5 L553.6,349.7 L565.8,349.9 L578.1,350.1 L590.3,350.3 L602.6,350.5 L614.8,350.7 L627.0,350.8 L639.3,351.0 L651.5,351.2 L663.8,351.3 L676.0,351.4" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="355.3" r="5" fill="transparent"><title>Compute &amp; energy 2025: 0.0% of output</title></circle>
 <circle cx="76.2" cy="355.1" r="5" fill="transparent"><title>Compute &amp; energy 2026: 0.0% of output</title></circle>
 <circle cx="88.5" cy="354.7" r="5" fill="transparent"><title>Compute &amp; energy 2027: 0.1% of output</title></circle>
@@ -86,51 +86,51 @@
 <circle cx="113.0" cy="353.0" r="5" fill="transparent"><title>Compute &amp; energy 2029: 0.5% of output</title></circle>
 <circle cx="125.2" cy="351.8" r="5" fill="transparent"><title>Compute &amp; energy 2030: 0.7% of output</title></circle>
 <circle cx="137.4" cy="350.4" r="5" fill="transparent"><title>Compute &amp; energy 2031: 1.0% of output</title></circle>
-<circle cx="149.7" cy="349.0" r="5" fill="transparent"><title>Compute &amp; energy 2032: 1.3% of output</title></circle>
-<circle cx="161.9" cy="347.5" r="5" fill="transparent"><title>Compute &amp; energy 2033: 1.6% of output</title></circle>
-<circle cx="174.2" cy="346.1" r="5" fill="transparent"><title>Compute &amp; energy 2034: 1.9% of output</title></circle>
+<circle cx="149.7" cy="348.9" r="5" fill="transparent"><title>Compute &amp; energy 2032: 1.3% of output</title></circle>
+<circle cx="161.9" cy="347.4" r="5" fill="transparent"><title>Compute &amp; energy 2033: 1.6% of output</title></circle>
+<circle cx="174.2" cy="346.0" r="5" fill="transparent"><title>Compute &amp; energy 2034: 1.9% of output</title></circle>
 <circle cx="186.4" cy="344.8" r="5" fill="transparent"><title>Compute &amp; energy 2035: 2.2% of output</title></circle>
-<circle cx="198.6" cy="343.9" r="5" fill="transparent"><title>Compute &amp; energy 2036: 2.4% of output</title></circle>
-<circle cx="210.9" cy="343.1" r="5" fill="transparent"><title>Compute &amp; energy 2037: 2.5% of output</title></circle>
-<circle cx="223.1" cy="342.6" r="5" fill="transparent"><title>Compute &amp; energy 2038: 2.7% of output</title></circle>
+<circle cx="198.6" cy="343.8" r="5" fill="transparent"><title>Compute &amp; energy 2036: 2.4% of output</title></circle>
+<circle cx="210.9" cy="343.0" r="5" fill="transparent"><title>Compute &amp; energy 2037: 2.6% of output</title></circle>
+<circle cx="223.1" cy="342.5" r="5" fill="transparent"><title>Compute &amp; energy 2038: 2.7% of output</title></circle>
 <circle cx="235.4" cy="342.3" r="5" fill="transparent"><title>Compute &amp; energy 2039: 2.7% of output</title></circle>
-<circle cx="247.6" cy="342.3" r="5" fill="transparent"><title>Compute &amp; energy 2040: 2.7% of output</title></circle>
-<circle cx="259.8" cy="342.3" r="5" fill="transparent"><title>Compute &amp; energy 2041: 2.7% of output</title></circle>
-<circle cx="272.1" cy="342.4" r="5" fill="transparent"><title>Compute &amp; energy 2042: 2.7% of output</title></circle>
-<circle cx="284.3" cy="342.6" r="5" fill="transparent"><title>Compute &amp; energy 2043: 2.7% of output</title></circle>
-<circle cx="296.6" cy="342.9" r="5" fill="transparent"><title>Compute &amp; energy 2044: 2.6% of output</title></circle>
-<circle cx="308.8" cy="343.3" r="5" fill="transparent"><title>Compute &amp; energy 2045: 2.5% of output</title></circle>
-<circle cx="321.0" cy="343.7" r="5" fill="transparent"><title>Compute &amp; energy 2046: 2.4% of output</title></circle>
-<circle cx="333.3" cy="344.1" r="5" fill="transparent"><title>Compute &amp; energy 2047: 2.3% of output</title></circle>
-<circle cx="345.5" cy="344.5" r="5" fill="transparent"><title>Compute &amp; energy 2048: 2.3% of output</title></circle>
-<circle cx="357.8" cy="344.9" r="5" fill="transparent"><title>Compute &amp; energy 2049: 2.2% of output</title></circle>
-<circle cx="370.0" cy="345.4" r="5" fill="transparent"><title>Compute &amp; energy 2050: 2.1% of output</title></circle>
-<circle cx="382.2" cy="345.8" r="5" fill="transparent"><title>Compute &amp; energy 2051: 2.0% of output</title></circle>
-<circle cx="394.5" cy="346.2" r="5" fill="transparent"><title>Compute &amp; energy 2052: 1.9% of output</title></circle>
-<circle cx="406.7" cy="346.5" r="5" fill="transparent"><title>Compute &amp; energy 2053: 1.8% of output</title></circle>
-<circle cx="419.0" cy="346.9" r="5" fill="transparent"><title>Compute &amp; energy 2054: 1.8% of output</title></circle>
-<circle cx="431.2" cy="347.2" r="5" fill="transparent"><title>Compute &amp; energy 2055: 1.7% of output</title></circle>
-<circle cx="443.4" cy="347.5" r="5" fill="transparent"><title>Compute &amp; energy 2056: 1.6% of output</title></circle>
-<circle cx="455.7" cy="347.8" r="5" fill="transparent"><title>Compute &amp; energy 2057: 1.6% of output</title></circle>
-<circle cx="467.9" cy="348.1" r="5" fill="transparent"><title>Compute &amp; energy 2058: 1.5% of output</title></circle>
-<circle cx="480.2" cy="348.4" r="5" fill="transparent"><title>Compute &amp; energy 2059: 1.4% of output</title></circle>
-<circle cx="492.4" cy="348.7" r="5" fill="transparent"><title>Compute &amp; energy 2060: 1.4% of output</title></circle>
-<circle cx="504.6" cy="348.9" r="5" fill="transparent"><title>Compute &amp; energy 2061: 1.3% of output</title></circle>
-<circle cx="516.9" cy="349.2" r="5" fill="transparent"><title>Compute &amp; energy 2062: 1.3% of output</title></circle>
-<circle cx="529.1" cy="349.4" r="5" fill="transparent"><title>Compute &amp; energy 2063: 1.2% of output</title></circle>
-<circle cx="541.4" cy="349.6" r="5" fill="transparent"><title>Compute &amp; energy 2064: 1.2% of output</title></circle>
-<circle cx="553.6" cy="349.8" r="5" fill="transparent"><title>Compute &amp; energy 2065: 1.1% of output</title></circle>
-<circle cx="565.8" cy="350.0" r="5" fill="transparent"><title>Compute &amp; energy 2066: 1.1% of output</title></circle>
-<circle cx="578.1" cy="350.2" r="5" fill="transparent"><title>Compute &amp; energy 2067: 1.1% of output</title></circle>
-<circle cx="590.3" cy="350.4" r="5" fill="transparent"><title>Compute &amp; energy 2068: 1.0% of output</title></circle>
-<circle cx="602.6" cy="350.6" r="5" fill="transparent"><title>Compute &amp; energy 2069: 1.0% of output</title></circle>
+<circle cx="247.6" cy="342.2" r="5" fill="transparent"><title>Compute &amp; energy 2040: 2.7% of output</title></circle>
+<circle cx="259.8" cy="342.2" r="5" fill="transparent"><title>Compute &amp; energy 2041: 2.7% of output</title></circle>
+<circle cx="272.1" cy="342.3" r="5" fill="transparent"><title>Compute &amp; energy 2042: 2.7% of output</title></circle>
+<circle cx="284.3" cy="342.5" r="5" fill="transparent"><title>Compute &amp; energy 2043: 2.7% of output</title></circle>
+<circle cx="296.6" cy="342.8" r="5" fill="transparent"><title>Compute &amp; energy 2044: 2.6% of output</title></circle>
+<circle cx="308.8" cy="343.1" r="5" fill="transparent"><title>Compute &amp; energy 2045: 2.5% of output</title></circle>
+<circle cx="321.0" cy="343.5" r="5" fill="transparent"><title>Compute &amp; energy 2046: 2.5% of output</title></circle>
+<circle cx="333.3" cy="344.0" r="5" fill="transparent"><title>Compute &amp; energy 2047: 2.4% of output</title></circle>
+<circle cx="345.5" cy="344.4" r="5" fill="transparent"><title>Compute &amp; energy 2048: 2.3% of output</title></circle>
+<circle cx="357.8" cy="344.8" r="5" fill="transparent"><title>Compute &amp; energy 2049: 2.2% of output</title></circle>
+<circle cx="370.0" cy="345.2" r="5" fill="transparent"><title>Compute &amp; energy 2050: 2.1% of output</title></circle>
+<circle cx="382.2" cy="345.6" r="5" fill="transparent"><title>Compute &amp; energy 2051: 2.0% of output</title></circle>
+<circle cx="394.5" cy="346.0" r="5" fill="transparent"><title>Compute &amp; energy 2052: 1.9% of output</title></circle>
+<circle cx="406.7" cy="346.4" r="5" fill="transparent"><title>Compute &amp; energy 2053: 1.9% of output</title></circle>
+<circle cx="419.0" cy="346.8" r="5" fill="transparent"><title>Compute &amp; energy 2054: 1.8% of output</title></circle>
+<circle cx="431.2" cy="347.1" r="5" fill="transparent"><title>Compute &amp; energy 2055: 1.7% of output</title></circle>
+<circle cx="443.4" cy="347.4" r="5" fill="transparent"><title>Compute &amp; energy 2056: 1.6% of output</title></circle>
+<circle cx="455.7" cy="347.7" r="5" fill="transparent"><title>Compute &amp; energy 2057: 1.6% of output</title></circle>
+<circle cx="467.9" cy="348.0" r="5" fill="transparent"><title>Compute &amp; energy 2058: 1.5% of output</title></circle>
+<circle cx="480.2" cy="348.3" r="5" fill="transparent"><title>Compute &amp; energy 2059: 1.5% of output</title></circle>
+<circle cx="492.4" cy="348.6" r="5" fill="transparent"><title>Compute &amp; energy 2060: 1.4% of output</title></circle>
+<circle cx="504.6" cy="348.8" r="5" fill="transparent"><title>Compute &amp; energy 2061: 1.4% of output</title></circle>
+<circle cx="516.9" cy="349.1" r="5" fill="transparent"><title>Compute &amp; energy 2062: 1.3% of output</title></circle>
+<circle cx="529.1" cy="349.3" r="5" fill="transparent"><title>Compute &amp; energy 2063: 1.3% of output</title></circle>
+<circle cx="541.4" cy="349.5" r="5" fill="transparent"><title>Compute &amp; energy 2064: 1.2% of output</title></circle>
+<circle cx="553.6" cy="349.7" r="5" fill="transparent"><title>Compute &amp; energy 2065: 1.2% of output</title></circle>
+<circle cx="565.8" cy="349.9" r="5" fill="transparent"><title>Compute &amp; energy 2066: 1.1% of output</title></circle>
+<circle cx="578.1" cy="350.1" r="5" fill="transparent"><title>Compute &amp; energy 2067: 1.1% of output</title></circle>
+<circle cx="590.3" cy="350.3" r="5" fill="transparent"><title>Compute &amp; energy 2068: 1.0% of output</title></circle>
+<circle cx="602.6" cy="350.5" r="5" fill="transparent"><title>Compute &amp; energy 2069: 1.0% of output</title></circle>
 <circle cx="614.8" cy="350.7" r="5" fill="transparent"><title>Compute &amp; energy 2070: 1.0% of output</title></circle>
-<circle cx="627.0" cy="350.9" r="5" fill="transparent"><title>Compute &amp; energy 2071: 0.9% of output</title></circle>
-<circle cx="639.3" cy="351.1" r="5" fill="transparent"><title>Compute &amp; energy 2072: 0.9% of output</title></circle>
+<circle cx="627.0" cy="350.8" r="5" fill="transparent"><title>Compute &amp; energy 2071: 0.9% of output</title></circle>
+<circle cx="639.3" cy="351.0" r="5" fill="transparent"><title>Compute &amp; energy 2072: 0.9% of output</title></circle>
 <circle cx="651.5" cy="351.2" r="5" fill="transparent"><title>Compute &amp; energy 2073: 0.9% of output</title></circle>
-<circle cx="663.8" cy="351.4" r="5" fill="transparent"><title>Compute &amp; energy 2074: 0.8% of output</title></circle>
-<circle cx="676.0" cy="351.5" r="5" fill="transparent"><title>Compute &amp; energy 2075: 0.8% of output</title></circle>
-<path d="M64.0,356.0 L76.2,355.9 L88.5,355.7 L100.7,355.4 L113.0,354.8 L125.2,354.1 L137.4,353.2 L149.7,352.0 L161.9,350.8 L174.2,349.6 L186.4,348.4 L198.6,347.2 L210.9,346.2 L223.1,345.4 L235.4,344.7 L247.6,344.1 L259.8,344.2 L272.1,344.5 L284.3,344.9 L296.6,345.3 L308.8,345.8 L321.0,346.3 L333.3,346.7 L345.5,347.2 L357.8,347.6 L370.0,348.1 L382.2,348.4 L394.5,348.8 L406.7,349.2 L419.0,349.5 L431.2,349.8 L443.4,350.1 L455.7,350.3 L467.9,350.6 L480.2,350.8 L492.4,351.0 L504.6,351.2 L516.9,351.4 L529.1,351.6 L541.4,351.8 L553.6,351.9 L565.8,352.1 L578.1,352.2 L590.3,352.4 L602.6,352.5 L614.8,352.6 L627.0,352.8 L639.3,352.9 L651.5,353.0 L663.8,353.1 L676.0,353.2" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="663.8" cy="351.3" r="5" fill="transparent"><title>Compute &amp; energy 2074: 0.8% of output</title></circle>
+<circle cx="676.0" cy="351.4" r="5" fill="transparent"><title>Compute &amp; energy 2075: 0.8% of output</title></circle>
+<path d="M64.0,356.0 L76.2,355.9 L88.5,355.7 L100.7,355.4 L113.0,354.8 L125.2,354.1 L137.4,353.2 L149.7,352.1 L161.9,350.8 L174.2,349.6 L186.4,348.4 L198.6,347.3 L210.9,346.2 L223.1,345.4 L235.4,344.6 L247.6,344.1 L259.8,344.1 L272.1,344.4 L284.3,344.8 L296.6,345.2 L308.8,345.7 L321.0,346.2 L333.3,346.6 L345.5,347.1 L357.8,347.5 L370.0,348.0 L382.2,348.4 L394.5,348.7 L406.7,349.1 L419.0,349.4 L431.2,349.7 L443.4,350.0 L455.7,350.2 L467.9,350.5 L480.2,350.7 L492.4,350.9 L504.6,351.1 L516.9,351.3 L529.1,351.5 L541.4,351.7 L553.6,351.9 L565.8,352.0 L578.1,352.2 L590.3,352.3 L602.6,352.5 L614.8,352.6 L627.0,352.7 L639.3,352.8 L651.5,352.9 L663.8,353.1 L676.0,353.2" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="356.0" r="5" fill="transparent"><title>Model providers 2025: -0.1% of output</title></circle>
 <circle cx="76.2" cy="355.9" r="5" fill="transparent"><title>Model providers 2026: -0.1% of output</title></circle>
 <circle cx="88.5" cy="355.7" r="5" fill="transparent"><title>Model providers 2027: -0.1% of output</title></circle>
@@ -138,62 +138,62 @@
 <circle cx="113.0" cy="354.8" r="5" fill="transparent"><title>Model providers 2029: 0.1% of output</title></circle>
 <circle cx="125.2" cy="354.1" r="5" fill="transparent"><title>Model providers 2030: 0.2% of output</title></circle>
 <circle cx="137.4" cy="353.2" r="5" fill="transparent"><title>Model providers 2031: 0.4% of output</title></circle>
-<circle cx="149.7" cy="352.0" r="5" fill="transparent"><title>Model providers 2032: 0.7% of output</title></circle>
+<circle cx="149.7" cy="352.1" r="5" fill="transparent"><title>Model providers 2032: 0.7% of output</title></circle>
 <circle cx="161.9" cy="350.8" r="5" fill="transparent"><title>Model providers 2033: 0.9% of output</title></circle>
 <circle cx="174.2" cy="349.6" r="5" fill="transparent"><title>Model providers 2034: 1.2% of output</title></circle>
 <circle cx="186.4" cy="348.4" r="5" fill="transparent"><title>Model providers 2035: 1.4% of output</title></circle>
-<circle cx="198.6" cy="347.2" r="5" fill="transparent"><title>Model providers 2036: 1.7% of output</title></circle>
+<circle cx="198.6" cy="347.3" r="5" fill="transparent"><title>Model providers 2036: 1.7% of output</title></circle>
 <circle cx="210.9" cy="346.2" r="5" fill="transparent"><title>Model providers 2037: 1.9% of output</title></circle>
 <circle cx="223.1" cy="345.4" r="5" fill="transparent"><title>Model providers 2038: 2.1% of output</title></circle>
-<circle cx="235.4" cy="344.7" r="5" fill="transparent"><title>Model providers 2039: 2.2% of output</title></circle>
+<circle cx="235.4" cy="344.6" r="5" fill="transparent"><title>Model providers 2039: 2.2% of output</title></circle>
 <circle cx="247.6" cy="344.1" r="5" fill="transparent"><title>Model providers 2040: 2.3% of output</title></circle>
-<circle cx="259.8" cy="344.2" r="5" fill="transparent"><title>Model providers 2041: 2.3% of output</title></circle>
-<circle cx="272.1" cy="344.5" r="5" fill="transparent"><title>Model providers 2042: 2.3% of output</title></circle>
-<circle cx="284.3" cy="344.9" r="5" fill="transparent"><title>Model providers 2043: 2.2% of output</title></circle>
-<circle cx="296.6" cy="345.3" r="5" fill="transparent"><title>Model providers 2044: 2.1% of output</title></circle>
-<circle cx="308.8" cy="345.8" r="5" fill="transparent"><title>Model providers 2045: 2.0% of output</title></circle>
-<circle cx="321.0" cy="346.3" r="5" fill="transparent"><title>Model providers 2046: 1.9% of output</title></circle>
-<circle cx="333.3" cy="346.7" r="5" fill="transparent"><title>Model providers 2047: 1.8% of output</title></circle>
-<circle cx="345.5" cy="347.2" r="5" fill="transparent"><title>Model providers 2048: 1.7% of output</title></circle>
-<circle cx="357.8" cy="347.6" r="5" fill="transparent"><title>Model providers 2049: 1.6% of output</title></circle>
-<circle cx="370.0" cy="348.1" r="5" fill="transparent"><title>Model providers 2050: 1.5% of output</title></circle>
-<circle cx="382.2" cy="348.4" r="5" fill="transparent"><title>Model providers 2051: 1.4% of output</title></circle>
-<circle cx="394.5" cy="348.8" r="5" fill="transparent"><title>Model providers 2052: 1.4% of output</title></circle>
-<circle cx="406.7" cy="349.2" r="5" fill="transparent"><title>Model providers 2053: 1.3% of output</title></circle>
-<circle cx="419.0" cy="349.5" r="5" fill="transparent"><title>Model providers 2054: 1.2% of output</title></circle>
-<circle cx="431.2" cy="349.8" r="5" fill="transparent"><title>Model providers 2055: 1.2% of output</title></circle>
-<circle cx="443.4" cy="350.1" r="5" fill="transparent"><title>Model providers 2056: 1.1% of output</title></circle>
-<circle cx="455.7" cy="350.3" r="5" fill="transparent"><title>Model providers 2057: 1.0% of output</title></circle>
-<circle cx="467.9" cy="350.6" r="5" fill="transparent"><title>Model providers 2058: 1.0% of output</title></circle>
-<circle cx="480.2" cy="350.8" r="5" fill="transparent"><title>Model providers 2059: 0.9% of output</title></circle>
-<circle cx="492.4" cy="351.0" r="5" fill="transparent"><title>Model providers 2060: 0.9% of output</title></circle>
-<circle cx="504.6" cy="351.2" r="5" fill="transparent"><title>Model providers 2061: 0.9% of output</title></circle>
-<circle cx="516.9" cy="351.4" r="5" fill="transparent"><title>Model providers 2062: 0.8% of output</title></circle>
-<circle cx="529.1" cy="351.6" r="5" fill="transparent"><title>Model providers 2063: 0.8% of output</title></circle>
-<circle cx="541.4" cy="351.8" r="5" fill="transparent"><title>Model providers 2064: 0.7% of output</title></circle>
+<circle cx="259.8" cy="344.1" r="5" fill="transparent"><title>Model providers 2041: 2.3% of output</title></circle>
+<circle cx="272.1" cy="344.4" r="5" fill="transparent"><title>Model providers 2042: 2.3% of output</title></circle>
+<circle cx="284.3" cy="344.8" r="5" fill="transparent"><title>Model providers 2043: 2.2% of output</title></circle>
+<circle cx="296.6" cy="345.2" r="5" fill="transparent"><title>Model providers 2044: 2.1% of output</title></circle>
+<circle cx="308.8" cy="345.7" r="5" fill="transparent"><title>Model providers 2045: 2.0% of output</title></circle>
+<circle cx="321.0" cy="346.2" r="5" fill="transparent"><title>Model providers 2046: 1.9% of output</title></circle>
+<circle cx="333.3" cy="346.6" r="5" fill="transparent"><title>Model providers 2047: 1.8% of output</title></circle>
+<circle cx="345.5" cy="347.1" r="5" fill="transparent"><title>Model providers 2048: 1.7% of output</title></circle>
+<circle cx="357.8" cy="347.5" r="5" fill="transparent"><title>Model providers 2049: 1.6% of output</title></circle>
+<circle cx="370.0" cy="348.0" r="5" fill="transparent"><title>Model providers 2050: 1.5% of output</title></circle>
+<circle cx="382.2" cy="348.4" r="5" fill="transparent"><title>Model providers 2051: 1.5% of output</title></circle>
+<circle cx="394.5" cy="348.7" r="5" fill="transparent"><title>Model providers 2052: 1.4% of output</title></circle>
+<circle cx="406.7" cy="349.1" r="5" fill="transparent"><title>Model providers 2053: 1.3% of output</title></circle>
+<circle cx="419.0" cy="349.4" r="5" fill="transparent"><title>Model providers 2054: 1.2% of output</title></circle>
+<circle cx="431.2" cy="349.7" r="5" fill="transparent"><title>Model providers 2055: 1.2% of output</title></circle>
+<circle cx="443.4" cy="350.0" r="5" fill="transparent"><title>Model providers 2056: 1.1% of output</title></circle>
+<circle cx="455.7" cy="350.2" r="5" fill="transparent"><title>Model providers 2057: 1.1% of output</title></circle>
+<circle cx="467.9" cy="350.5" r="5" fill="transparent"><title>Model providers 2058: 1.0% of output</title></circle>
+<circle cx="480.2" cy="350.7" r="5" fill="transparent"><title>Model providers 2059: 1.0% of output</title></circle>
+<circle cx="492.4" cy="350.9" r="5" fill="transparent"><title>Model providers 2060: 0.9% of output</title></circle>
+<circle cx="504.6" cy="351.1" r="5" fill="transparent"><title>Model providers 2061: 0.9% of output</title></circle>
+<circle cx="516.9" cy="351.3" r="5" fill="transparent"><title>Model providers 2062: 0.8% of output</title></circle>
+<circle cx="529.1" cy="351.5" r="5" fill="transparent"><title>Model providers 2063: 0.8% of output</title></circle>
+<circle cx="541.4" cy="351.7" r="5" fill="transparent"><title>Model providers 2064: 0.8% of output</title></circle>
 <circle cx="553.6" cy="351.9" r="5" fill="transparent"><title>Model providers 2065: 0.7% of output</title></circle>
-<circle cx="565.8" cy="352.1" r="5" fill="transparent"><title>Model providers 2066: 0.7% of output</title></circle>
-<circle cx="578.1" cy="352.2" r="5" fill="transparent"><title>Model providers 2067: 0.6% of output</title></circle>
-<circle cx="590.3" cy="352.4" r="5" fill="transparent"><title>Model providers 2068: 0.6% of output</title></circle>
+<circle cx="565.8" cy="352.0" r="5" fill="transparent"><title>Model providers 2066: 0.7% of output</title></circle>
+<circle cx="578.1" cy="352.2" r="5" fill="transparent"><title>Model providers 2067: 0.7% of output</title></circle>
+<circle cx="590.3" cy="352.3" r="5" fill="transparent"><title>Model providers 2068: 0.6% of output</title></circle>
 <circle cx="602.6" cy="352.5" r="5" fill="transparent"><title>Model providers 2069: 0.6% of output</title></circle>
 <circle cx="614.8" cy="352.6" r="5" fill="transparent"><title>Model providers 2070: 0.6% of output</title></circle>
-<circle cx="627.0" cy="352.8" r="5" fill="transparent"><title>Model providers 2071: 0.5% of output</title></circle>
-<circle cx="639.3" cy="352.9" r="5" fill="transparent"><title>Model providers 2072: 0.5% of output</title></circle>
-<circle cx="651.5" cy="353.0" r="5" fill="transparent"><title>Model providers 2073: 0.5% of output</title></circle>
+<circle cx="627.0" cy="352.7" r="5" fill="transparent"><title>Model providers 2071: 0.5% of output</title></circle>
+<circle cx="639.3" cy="352.8" r="5" fill="transparent"><title>Model providers 2072: 0.5% of output</title></circle>
+<circle cx="651.5" cy="352.9" r="5" fill="transparent"><title>Model providers 2073: 0.5% of output</title></circle>
 <circle cx="663.8" cy="353.1" r="5" fill="transparent"><title>Model providers 2074: 0.5% of output</title></circle>
 <circle cx="676.0" cy="353.2" r="5" fill="transparent"><title>Model providers 2075: 0.4% of output</title></circle>
-<path d="M64.0,355.3 L76.2,355.2 L88.5,355.1 L100.7,354.9 L113.0,354.5 L125.2,354.0 L137.4,353.4 L149.7,352.6 L161.9,351.8 L174.2,350.8 L186.4,349.9 L198.6,349.1 L210.9,348.3 L223.1,347.7 L235.4,347.1 L247.6,346.6 L259.8,346.3 L272.1,346.0 L284.3,345.9 L296.6,345.8 L308.8,345.8 L321.0,345.9 L333.3,346.0 L345.5,346.1 L357.8,346.3 L370.0,346.5 L382.2,346.7 L394.5,347.0 L406.7,347.2 L419.0,347.4 L431.2,347.6 L443.4,347.8 L455.7,348.1 L467.9,348.3 L480.2,348.5 L492.4,348.7 L504.6,348.9 L516.9,349.1 L529.1,349.3 L541.4,349.5 L553.6,349.6 L565.8,349.8 L578.1,350.0 L590.3,350.2 L602.6,350.3 L614.8,350.5 L627.0,350.6 L639.3,350.8 L651.5,350.9 L663.8,351.0 L676.0,351.2" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64.0,355.3 L76.2,355.2 L88.5,355.1 L100.7,354.9 L113.0,354.5 L125.2,354.1 L137.4,353.4 L149.7,352.6 L161.9,351.8 L174.2,350.9 L186.4,350.0 L198.6,349.1 L210.9,348.3 L223.1,347.7 L235.4,347.1 L247.6,346.6 L259.8,346.3 L272.1,346.0 L284.3,345.8 L296.6,345.7 L308.8,345.7 L321.0,345.8 L333.3,345.9 L345.5,346.1 L357.8,346.2 L370.0,346.4 L382.2,346.6 L394.5,346.9 L406.7,347.1 L419.0,347.3 L431.2,347.5 L443.4,347.7 L455.7,348.0 L467.9,348.2 L480.2,348.4 L492.4,348.6 L504.6,348.8 L516.9,349.0 L529.1,349.2 L541.4,349.4 L553.6,349.6 L565.8,349.7 L578.1,349.9 L590.3,350.1 L602.6,350.2 L614.8,350.4 L627.0,350.6 L639.3,350.7 L651.5,350.8 L663.8,351.0 L676.0,351.1" fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="355.3" r="5" fill="transparent"><title>Intermediaries 2025: 0.0% of output</title></circle>
 <circle cx="76.2" cy="355.2" r="5" fill="transparent"><title>Intermediaries 2026: 0.0% of output</title></circle>
 <circle cx="88.5" cy="355.1" r="5" fill="transparent"><title>Intermediaries 2027: 0.0% of output</title></circle>
 <circle cx="100.7" cy="354.9" r="5" fill="transparent"><title>Intermediaries 2028: 0.1% of output</title></circle>
 <circle cx="113.0" cy="354.5" r="5" fill="transparent"><title>Intermediaries 2029: 0.2% of output</title></circle>
-<circle cx="125.2" cy="354.0" r="5" fill="transparent"><title>Intermediaries 2030: 0.3% of output</title></circle>
+<circle cx="125.2" cy="354.1" r="5" fill="transparent"><title>Intermediaries 2030: 0.3% of output</title></circle>
 <circle cx="137.4" cy="353.4" r="5" fill="transparent"><title>Intermediaries 2031: 0.4% of output</title></circle>
 <circle cx="149.7" cy="352.6" r="5" fill="transparent"><title>Intermediaries 2032: 0.6% of output</title></circle>
 <circle cx="161.9" cy="351.8" r="5" fill="transparent"><title>Intermediaries 2033: 0.7% of output</title></circle>
-<circle cx="174.2" cy="350.8" r="5" fill="transparent"><title>Intermediaries 2034: 0.9% of output</title></circle>
-<circle cx="186.4" cy="349.9" r="5" fill="transparent"><title>Intermediaries 2035: 1.1% of output</title></circle>
+<circle cx="174.2" cy="350.9" r="5" fill="transparent"><title>Intermediaries 2034: 0.9% of output</title></circle>
+<circle cx="186.4" cy="350.0" r="5" fill="transparent"><title>Intermediaries 2035: 1.1% of output</title></circle>
 <circle cx="198.6" cy="349.1" r="5" fill="transparent"><title>Intermediaries 2036: 1.3% of output</title></circle>
 <circle cx="210.9" cy="348.3" r="5" fill="transparent"><title>Intermediaries 2037: 1.5% of output</title></circle>
 <circle cx="223.1" cy="347.7" r="5" fill="transparent"><title>Intermediaries 2038: 1.6% of output</title></circle>
@@ -201,141 +201,141 @@
 <circle cx="247.6" cy="346.6" r="5" fill="transparent"><title>Intermediaries 2040: 1.8% of output</title></circle>
 <circle cx="259.8" cy="346.3" r="5" fill="transparent"><title>Intermediaries 2041: 1.9% of output</title></circle>
 <circle cx="272.1" cy="346.0" r="5" fill="transparent"><title>Intermediaries 2042: 1.9% of output</title></circle>
-<circle cx="284.3" cy="345.9" r="5" fill="transparent"><title>Intermediaries 2043: 2.0% of output</title></circle>
-<circle cx="296.6" cy="345.8" r="5" fill="transparent"><title>Intermediaries 2044: 2.0% of output</title></circle>
-<circle cx="308.8" cy="345.8" r="5" fill="transparent"><title>Intermediaries 2045: 2.0% of output</title></circle>
-<circle cx="321.0" cy="345.9" r="5" fill="transparent"><title>Intermediaries 2046: 2.0% of output</title></circle>
-<circle cx="333.3" cy="346.0" r="5" fill="transparent"><title>Intermediaries 2047: 1.9% of output</title></circle>
+<circle cx="284.3" cy="345.8" r="5" fill="transparent"><title>Intermediaries 2043: 2.0% of output</title></circle>
+<circle cx="296.6" cy="345.7" r="5" fill="transparent"><title>Intermediaries 2044: 2.0% of output</title></circle>
+<circle cx="308.8" cy="345.7" r="5" fill="transparent"><title>Intermediaries 2045: 2.0% of output</title></circle>
+<circle cx="321.0" cy="345.8" r="5" fill="transparent"><title>Intermediaries 2046: 2.0% of output</title></circle>
+<circle cx="333.3" cy="345.9" r="5" fill="transparent"><title>Intermediaries 2047: 2.0% of output</title></circle>
 <circle cx="345.5" cy="346.1" r="5" fill="transparent"><title>Intermediaries 2048: 1.9% of output</title></circle>
-<circle cx="357.8" cy="346.3" r="5" fill="transparent"><title>Intermediaries 2049: 1.9% of output</title></circle>
-<circle cx="370.0" cy="346.5" r="5" fill="transparent"><title>Intermediaries 2050: 1.8% of output</title></circle>
-<circle cx="382.2" cy="346.7" r="5" fill="transparent"><title>Intermediaries 2051: 1.8% of output</title></circle>
-<circle cx="394.5" cy="347.0" r="5" fill="transparent"><title>Intermediaries 2052: 1.7% of output</title></circle>
-<circle cx="406.7" cy="347.2" r="5" fill="transparent"><title>Intermediaries 2053: 1.7% of output</title></circle>
-<circle cx="419.0" cy="347.4" r="5" fill="transparent"><title>Intermediaries 2054: 1.7% of output</title></circle>
-<circle cx="431.2" cy="347.6" r="5" fill="transparent"><title>Intermediaries 2055: 1.6% of output</title></circle>
-<circle cx="443.4" cy="347.8" r="5" fill="transparent"><title>Intermediaries 2056: 1.6% of output</title></circle>
-<circle cx="455.7" cy="348.1" r="5" fill="transparent"><title>Intermediaries 2057: 1.5% of output</title></circle>
-<circle cx="467.9" cy="348.3" r="5" fill="transparent"><title>Intermediaries 2058: 1.5% of output</title></circle>
-<circle cx="480.2" cy="348.5" r="5" fill="transparent"><title>Intermediaries 2059: 1.4% of output</title></circle>
-<circle cx="492.4" cy="348.7" r="5" fill="transparent"><title>Intermediaries 2060: 1.4% of output</title></circle>
-<circle cx="504.6" cy="348.9" r="5" fill="transparent"><title>Intermediaries 2061: 1.3% of output</title></circle>
-<circle cx="516.9" cy="349.1" r="5" fill="transparent"><title>Intermediaries 2062: 1.3% of output</title></circle>
-<circle cx="529.1" cy="349.3" r="5" fill="transparent"><title>Intermediaries 2063: 1.3% of output</title></circle>
-<circle cx="541.4" cy="349.5" r="5" fill="transparent"><title>Intermediaries 2064: 1.2% of output</title></circle>
+<circle cx="357.8" cy="346.2" r="5" fill="transparent"><title>Intermediaries 2049: 1.9% of output</title></circle>
+<circle cx="370.0" cy="346.4" r="5" fill="transparent"><title>Intermediaries 2050: 1.9% of output</title></circle>
+<circle cx="382.2" cy="346.6" r="5" fill="transparent"><title>Intermediaries 2051: 1.8% of output</title></circle>
+<circle cx="394.5" cy="346.9" r="5" fill="transparent"><title>Intermediaries 2052: 1.8% of output</title></circle>
+<circle cx="406.7" cy="347.1" r="5" fill="transparent"><title>Intermediaries 2053: 1.7% of output</title></circle>
+<circle cx="419.0" cy="347.3" r="5" fill="transparent"><title>Intermediaries 2054: 1.7% of output</title></circle>
+<circle cx="431.2" cy="347.5" r="5" fill="transparent"><title>Intermediaries 2055: 1.6% of output</title></circle>
+<circle cx="443.4" cy="347.7" r="5" fill="transparent"><title>Intermediaries 2056: 1.6% of output</title></circle>
+<circle cx="455.7" cy="348.0" r="5" fill="transparent"><title>Intermediaries 2057: 1.5% of output</title></circle>
+<circle cx="467.9" cy="348.2" r="5" fill="transparent"><title>Intermediaries 2058: 1.5% of output</title></circle>
+<circle cx="480.2" cy="348.4" r="5" fill="transparent"><title>Intermediaries 2059: 1.4% of output</title></circle>
+<circle cx="492.4" cy="348.6" r="5" fill="transparent"><title>Intermediaries 2060: 1.4% of output</title></circle>
+<circle cx="504.6" cy="348.8" r="5" fill="transparent"><title>Intermediaries 2061: 1.4% of output</title></circle>
+<circle cx="516.9" cy="349.0" r="5" fill="transparent"><title>Intermediaries 2062: 1.3% of output</title></circle>
+<circle cx="529.1" cy="349.2" r="5" fill="transparent"><title>Intermediaries 2063: 1.3% of output</title></circle>
+<circle cx="541.4" cy="349.4" r="5" fill="transparent"><title>Intermediaries 2064: 1.2% of output</title></circle>
 <circle cx="553.6" cy="349.6" r="5" fill="transparent"><title>Intermediaries 2065: 1.2% of output</title></circle>
-<circle cx="565.8" cy="349.8" r="5" fill="transparent"><title>Intermediaries 2066: 1.1% of output</title></circle>
-<circle cx="578.1" cy="350.0" r="5" fill="transparent"><title>Intermediaries 2067: 1.1% of output</title></circle>
-<circle cx="590.3" cy="350.2" r="5" fill="transparent"><title>Intermediaries 2068: 1.1% of output</title></circle>
-<circle cx="602.6" cy="350.3" r="5" fill="transparent"><title>Intermediaries 2069: 1.0% of output</title></circle>
-<circle cx="614.8" cy="350.5" r="5" fill="transparent"><title>Intermediaries 2070: 1.0% of output</title></circle>
+<circle cx="565.8" cy="349.7" r="5" fill="transparent"><title>Intermediaries 2066: 1.2% of output</title></circle>
+<circle cx="578.1" cy="349.9" r="5" fill="transparent"><title>Intermediaries 2067: 1.1% of output</title></circle>
+<circle cx="590.3" cy="350.1" r="5" fill="transparent"><title>Intermediaries 2068: 1.1% of output</title></circle>
+<circle cx="602.6" cy="350.2" r="5" fill="transparent"><title>Intermediaries 2069: 1.1% of output</title></circle>
+<circle cx="614.8" cy="350.4" r="5" fill="transparent"><title>Intermediaries 2070: 1.0% of output</title></circle>
 <circle cx="627.0" cy="350.6" r="5" fill="transparent"><title>Intermediaries 2071: 1.0% of output</title></circle>
-<circle cx="639.3" cy="350.8" r="5" fill="transparent"><title>Intermediaries 2072: 0.9% of output</title></circle>
-<circle cx="651.5" cy="350.9" r="5" fill="transparent"><title>Intermediaries 2073: 0.9% of output</title></circle>
+<circle cx="639.3" cy="350.7" r="5" fill="transparent"><title>Intermediaries 2072: 1.0% of output</title></circle>
+<circle cx="651.5" cy="350.8" r="5" fill="transparent"><title>Intermediaries 2073: 0.9% of output</title></circle>
 <circle cx="663.8" cy="351.0" r="5" fill="transparent"><title>Intermediaries 2074: 0.9% of output</title></circle>
-<circle cx="676.0" cy="351.2" r="5" fill="transparent"><title>Intermediaries 2075: 0.9% of output</title></circle>
-<path d="M64.0,355.3 L76.2,355.0 L88.5,354.3 L100.7,353.1 L113.0,351.3 L125.2,348.7 L137.4,345.4 L149.7,341.5 L161.9,337.1 L174.2,332.5 L186.4,327.9 L198.6,323.5 L210.9,319.5 L223.1,316.1 L235.4,313.2 L247.6,310.9 L259.8,309.0 L272.1,307.6 L284.3,306.7 L296.6,306.2 L308.8,306.0 L321.0,306.1 L333.3,306.3 L345.5,306.6 L357.8,307.0 L370.0,307.5 L382.2,308.0 L394.5,308.6 L406.7,309.1 L419.0,309.6 L431.2,310.1 L443.4,310.6 L455.7,311.1 L467.9,311.5 L480.2,312.0 L492.4,312.4 L504.6,312.8 L516.9,313.2 L529.1,313.5 L541.4,313.9 L553.6,314.2 L565.8,314.6 L578.1,314.9 L590.3,315.2 L602.6,315.5 L614.8,315.8 L627.0,316.1 L639.3,316.3 L651.5,316.6 L663.8,316.8 L676.0,317.1" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="676.0" cy="351.1" r="5" fill="transparent"><title>Intermediaries 2075: 0.9% of output</title></circle>
+<path d="M64.0,355.3 L76.2,355.0 L88.5,354.3 L100.7,353.1 L113.0,351.3 L125.2,348.8 L137.4,345.6 L149.7,341.7 L161.9,337.3 L174.2,332.7 L186.4,328.1 L198.6,323.7 L210.9,319.7 L223.1,316.2 L235.4,313.2 L247.6,310.9 L259.8,308.9 L272.1,307.4 L284.3,306.4 L296.6,305.8 L308.8,305.5 L321.0,305.4 L333.3,305.6 L345.5,305.8 L357.8,306.2 L370.0,306.6 L382.2,307.0 L394.5,307.5 L406.7,307.9 L419.0,308.4 L431.2,308.8 L443.4,309.3 L455.7,309.7 L467.9,310.1 L480.2,310.5 L492.4,310.8 L504.6,311.2 L516.9,311.5 L529.1,311.8 L541.4,312.1 L553.6,312.4 L565.8,312.7 L578.1,313.0 L590.3,313.2 L602.6,313.5 L614.8,313.7 L627.0,313.9 L639.3,314.2 L651.5,314.4 L663.8,314.6 L676.0,314.8" fill="none" stroke="#e87ba4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="355.3" r="5" fill="transparent"><title>Owners of adopting firms 2025: 0.0% of output</title></circle>
 <circle cx="76.2" cy="355.0" r="5" fill="transparent"><title>Owners of adopting firms 2026: 0.1% of output</title></circle>
 <circle cx="88.5" cy="354.3" r="5" fill="transparent"><title>Owners of adopting firms 2027: 0.2% of output</title></circle>
 <circle cx="100.7" cy="353.1" r="5" fill="transparent"><title>Owners of adopting firms 2028: 0.5% of output</title></circle>
 <circle cx="113.0" cy="351.3" r="5" fill="transparent"><title>Owners of adopting firms 2029: 0.8% of output</title></circle>
-<circle cx="125.2" cy="348.7" r="5" fill="transparent"><title>Owners of adopting firms 2030: 1.4% of output</title></circle>
-<circle cx="137.4" cy="345.4" r="5" fill="transparent"><title>Owners of adopting firms 2031: 2.1% of output</title></circle>
-<circle cx="149.7" cy="341.5" r="5" fill="transparent"><title>Owners of adopting firms 2032: 2.9% of output</title></circle>
-<circle cx="161.9" cy="337.1" r="5" fill="transparent"><title>Owners of adopting firms 2033: 3.8% of output</title></circle>
-<circle cx="174.2" cy="332.5" r="5" fill="transparent"><title>Owners of adopting firms 2034: 4.8% of output</title></circle>
-<circle cx="186.4" cy="327.9" r="5" fill="transparent"><title>Owners of adopting firms 2035: 5.7% of output</title></circle>
-<circle cx="198.6" cy="323.5" r="5" fill="transparent"><title>Owners of adopting firms 2036: 6.7% of output</title></circle>
-<circle cx="210.9" cy="319.5" r="5" fill="transparent"><title>Owners of adopting firms 2037: 7.5% of output</title></circle>
-<circle cx="223.1" cy="316.1" r="5" fill="transparent"><title>Owners of adopting firms 2038: 8.2% of output</title></circle>
+<circle cx="125.2" cy="348.8" r="5" fill="transparent"><title>Owners of adopting firms 2030: 1.4% of output</title></circle>
+<circle cx="137.4" cy="345.6" r="5" fill="transparent"><title>Owners of adopting firms 2031: 2.0% of output</title></circle>
+<circle cx="149.7" cy="341.7" r="5" fill="transparent"><title>Owners of adopting firms 2032: 2.9% of output</title></circle>
+<circle cx="161.9" cy="337.3" r="5" fill="transparent"><title>Owners of adopting firms 2033: 3.8% of output</title></circle>
+<circle cx="174.2" cy="332.7" r="5" fill="transparent"><title>Owners of adopting firms 2034: 4.7% of output</title></circle>
+<circle cx="186.4" cy="328.1" r="5" fill="transparent"><title>Owners of adopting firms 2035: 5.7% of output</title></circle>
+<circle cx="198.6" cy="323.7" r="5" fill="transparent"><title>Owners of adopting firms 2036: 6.6% of output</title></circle>
+<circle cx="210.9" cy="319.7" r="5" fill="transparent"><title>Owners of adopting firms 2037: 7.5% of output</title></circle>
+<circle cx="223.1" cy="316.2" r="5" fill="transparent"><title>Owners of adopting firms 2038: 8.2% of output</title></circle>
 <circle cx="235.4" cy="313.2" r="5" fill="transparent"><title>Owners of adopting firms 2039: 8.8% of output</title></circle>
 <circle cx="247.6" cy="310.9" r="5" fill="transparent"><title>Owners of adopting firms 2040: 9.3% of output</title></circle>
-<circle cx="259.8" cy="309.0" r="5" fill="transparent"><title>Owners of adopting firms 2041: 9.7% of output</title></circle>
-<circle cx="272.1" cy="307.6" r="5" fill="transparent"><title>Owners of adopting firms 2042: 10.0% of output</title></circle>
-<circle cx="284.3" cy="306.7" r="5" fill="transparent"><title>Owners of adopting firms 2043: 10.2% of output</title></circle>
-<circle cx="296.6" cy="306.2" r="5" fill="transparent"><title>Owners of adopting firms 2044: 10.3% of output</title></circle>
-<circle cx="308.8" cy="306.0" r="5" fill="transparent"><title>Owners of adopting firms 2045: 10.3% of output</title></circle>
-<circle cx="321.0" cy="306.1" r="5" fill="transparent"><title>Owners of adopting firms 2046: 10.3% of output</title></circle>
-<circle cx="333.3" cy="306.3" r="5" fill="transparent"><title>Owners of adopting firms 2047: 10.3% of output</title></circle>
-<circle cx="345.5" cy="306.6" r="5" fill="transparent"><title>Owners of adopting firms 2048: 10.2% of output</title></circle>
-<circle cx="357.8" cy="307.0" r="5" fill="transparent"><title>Owners of adopting firms 2049: 10.1% of output</title></circle>
-<circle cx="370.0" cy="307.5" r="5" fill="transparent"><title>Owners of adopting firms 2050: 10.0% of output</title></circle>
-<circle cx="382.2" cy="308.0" r="5" fill="transparent"><title>Owners of adopting firms 2051: 9.9% of output</title></circle>
-<circle cx="394.5" cy="308.6" r="5" fill="transparent"><title>Owners of adopting firms 2052: 9.8% of output</title></circle>
-<circle cx="406.7" cy="309.1" r="5" fill="transparent"><title>Owners of adopting firms 2053: 9.7% of output</title></circle>
-<circle cx="419.0" cy="309.6" r="5" fill="transparent"><title>Owners of adopting firms 2054: 9.6% of output</title></circle>
-<circle cx="431.2" cy="310.1" r="5" fill="transparent"><title>Owners of adopting firms 2055: 9.5% of output</title></circle>
-<circle cx="443.4" cy="310.6" r="5" fill="transparent"><title>Owners of adopting firms 2056: 9.4% of output</title></circle>
-<circle cx="455.7" cy="311.1" r="5" fill="transparent"><title>Owners of adopting firms 2057: 9.3% of output</title></circle>
-<circle cx="467.9" cy="311.5" r="5" fill="transparent"><title>Owners of adopting firms 2058: 9.2% of output</title></circle>
-<circle cx="480.2" cy="312.0" r="5" fill="transparent"><title>Owners of adopting firms 2059: 9.1% of output</title></circle>
-<circle cx="492.4" cy="312.4" r="5" fill="transparent"><title>Owners of adopting firms 2060: 9.0% of output</title></circle>
-<circle cx="504.6" cy="312.8" r="5" fill="transparent"><title>Owners of adopting firms 2061: 8.9% of output</title></circle>
-<circle cx="516.9" cy="313.2" r="5" fill="transparent"><title>Owners of adopting firms 2062: 8.8% of output</title></circle>
-<circle cx="529.1" cy="313.5" r="5" fill="transparent"><title>Owners of adopting firms 2063: 8.7% of output</title></circle>
-<circle cx="541.4" cy="313.9" r="5" fill="transparent"><title>Owners of adopting firms 2064: 8.7% of output</title></circle>
-<circle cx="553.6" cy="314.2" r="5" fill="transparent"><title>Owners of adopting firms 2065: 8.6% of output</title></circle>
-<circle cx="565.8" cy="314.6" r="5" fill="transparent"><title>Owners of adopting firms 2066: 8.5% of output</title></circle>
-<circle cx="578.1" cy="314.9" r="5" fill="transparent"><title>Owners of adopting firms 2067: 8.5% of output</title></circle>
-<circle cx="590.3" cy="315.2" r="5" fill="transparent"><title>Owners of adopting firms 2068: 8.4% of output</title></circle>
-<circle cx="602.6" cy="315.5" r="5" fill="transparent"><title>Owners of adopting firms 2069: 8.3% of output</title></circle>
-<circle cx="614.8" cy="315.8" r="5" fill="transparent"><title>Owners of adopting firms 2070: 8.3% of output</title></circle>
-<circle cx="627.0" cy="316.1" r="5" fill="transparent"><title>Owners of adopting firms 2071: 8.2% of output</title></circle>
-<circle cx="639.3" cy="316.3" r="5" fill="transparent"><title>Owners of adopting firms 2072: 8.2% of output</title></circle>
-<circle cx="651.5" cy="316.6" r="5" fill="transparent"><title>Owners of adopting firms 2073: 8.1% of output</title></circle>
-<circle cx="663.8" cy="316.8" r="5" fill="transparent"><title>Owners of adopting firms 2074: 8.0% of output</title></circle>
-<circle cx="676.0" cy="317.1" r="5" fill="transparent"><title>Owners of adopting firms 2075: 8.0% of output</title></circle>
-<path d="M64.0,355.3 L76.2,354.9 L88.5,354.1 L100.7,352.4 L113.0,349.6 L125.2,345.4 L137.4,339.7 L149.7,332.4 L161.9,323.8 L174.2,314.3 L186.4,304.4 L198.6,294.6 L210.9,285.2 L223.1,276.7 L235.4,269.3 L247.6,263.1 L259.8,257.8 L272.1,253.5 L284.3,250.4 L296.6,248.3 L308.8,246.9 L321.0,246.2 L333.3,245.9 L345.5,246.1 L357.8,246.5 L370.0,247.1 L382.2,247.9 L394.5,248.7 L406.7,249.6 L419.0,250.5 L431.2,251.4 L443.4,252.4 L455.7,253.3 L467.9,254.2 L480.2,255.1 L492.4,255.9 L504.6,256.8 L516.9,257.6 L529.1,258.4 L541.4,259.1 L553.6,259.9 L565.8,260.6 L578.1,261.3 L590.3,262.0 L602.6,262.6 L614.8,263.3 L627.0,263.9 L639.3,264.5 L651.5,265.1 L663.8,265.7 L676.0,266.3" fill="none" stroke="#008300" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="259.8" cy="308.9" r="5" fill="transparent"><title>Owners of adopting firms 2041: 9.7% of output</title></circle>
+<circle cx="272.1" cy="307.4" r="5" fill="transparent"><title>Owners of adopting firms 2042: 10.0% of output</title></circle>
+<circle cx="284.3" cy="306.4" r="5" fill="transparent"><title>Owners of adopting firms 2043: 10.2% of output</title></circle>
+<circle cx="296.6" cy="305.8" r="5" fill="transparent"><title>Owners of adopting firms 2044: 10.4% of output</title></circle>
+<circle cx="308.8" cy="305.5" r="5" fill="transparent"><title>Owners of adopting firms 2045: 10.4% of output</title></circle>
+<circle cx="321.0" cy="305.4" r="5" fill="transparent"><title>Owners of adopting firms 2046: 10.4% of output</title></circle>
+<circle cx="333.3" cy="305.6" r="5" fill="transparent"><title>Owners of adopting firms 2047: 10.4% of output</title></circle>
+<circle cx="345.5" cy="305.8" r="5" fill="transparent"><title>Owners of adopting firms 2048: 10.4% of output</title></circle>
+<circle cx="357.8" cy="306.2" r="5" fill="transparent"><title>Owners of adopting firms 2049: 10.3% of output</title></circle>
+<circle cx="370.0" cy="306.6" r="5" fill="transparent"><title>Owners of adopting firms 2050: 10.2% of output</title></circle>
+<circle cx="382.2" cy="307.0" r="5" fill="transparent"><title>Owners of adopting firms 2051: 10.1% of output</title></circle>
+<circle cx="394.5" cy="307.5" r="5" fill="transparent"><title>Owners of adopting firms 2052: 10.0% of output</title></circle>
+<circle cx="406.7" cy="307.9" r="5" fill="transparent"><title>Owners of adopting firms 2053: 9.9% of output</title></circle>
+<circle cx="419.0" cy="308.4" r="5" fill="transparent"><title>Owners of adopting firms 2054: 9.8% of output</title></circle>
+<circle cx="431.2" cy="308.8" r="5" fill="transparent"><title>Owners of adopting firms 2055: 9.7% of output</title></circle>
+<circle cx="443.4" cy="309.3" r="5" fill="transparent"><title>Owners of adopting firms 2056: 9.6% of output</title></circle>
+<circle cx="455.7" cy="309.7" r="5" fill="transparent"><title>Owners of adopting firms 2057: 9.6% of output</title></circle>
+<circle cx="467.9" cy="310.1" r="5" fill="transparent"><title>Owners of adopting firms 2058: 9.5% of output</title></circle>
+<circle cx="480.2" cy="310.5" r="5" fill="transparent"><title>Owners of adopting firms 2059: 9.4% of output</title></circle>
+<circle cx="492.4" cy="310.8" r="5" fill="transparent"><title>Owners of adopting firms 2060: 9.3% of output</title></circle>
+<circle cx="504.6" cy="311.2" r="5" fill="transparent"><title>Owners of adopting firms 2061: 9.2% of output</title></circle>
+<circle cx="516.9" cy="311.5" r="5" fill="transparent"><title>Owners of adopting firms 2062: 9.2% of output</title></circle>
+<circle cx="529.1" cy="311.8" r="5" fill="transparent"><title>Owners of adopting firms 2063: 9.1% of output</title></circle>
+<circle cx="541.4" cy="312.1" r="5" fill="transparent"><title>Owners of adopting firms 2064: 9.0% of output</title></circle>
+<circle cx="553.6" cy="312.4" r="5" fill="transparent"><title>Owners of adopting firms 2065: 9.0% of output</title></circle>
+<circle cx="565.8" cy="312.7" r="5" fill="transparent"><title>Owners of adopting firms 2066: 8.9% of output</title></circle>
+<circle cx="578.1" cy="313.0" r="5" fill="transparent"><title>Owners of adopting firms 2067: 8.9% of output</title></circle>
+<circle cx="590.3" cy="313.2" r="5" fill="transparent"><title>Owners of adopting firms 2068: 8.8% of output</title></circle>
+<circle cx="602.6" cy="313.5" r="5" fill="transparent"><title>Owners of adopting firms 2069: 8.8% of output</title></circle>
+<circle cx="614.8" cy="313.7" r="5" fill="transparent"><title>Owners of adopting firms 2070: 8.7% of output</title></circle>
+<circle cx="627.0" cy="313.9" r="5" fill="transparent"><title>Owners of adopting firms 2071: 8.7% of output</title></circle>
+<circle cx="639.3" cy="314.2" r="5" fill="transparent"><title>Owners of adopting firms 2072: 8.6% of output</title></circle>
+<circle cx="651.5" cy="314.4" r="5" fill="transparent"><title>Owners of adopting firms 2073: 8.6% of output</title></circle>
+<circle cx="663.8" cy="314.6" r="5" fill="transparent"><title>Owners of adopting firms 2074: 8.5% of output</title></circle>
+<circle cx="676.0" cy="314.8" r="5" fill="transparent"><title>Owners of adopting firms 2075: 8.5% of output</title></circle>
+<path d="M64.0,355.3 L76.2,354.9 L88.5,354.1 L100.7,352.5 L113.0,349.7 L125.2,345.6 L137.4,339.9 L149.7,332.7 L161.9,324.2 L174.2,314.7 L186.4,304.9 L198.6,295.0 L210.9,285.6 L223.1,277.0 L235.4,269.4 L247.6,263.0 L259.8,257.5 L272.1,253.1 L284.3,249.7 L296.6,247.3 L308.8,245.7 L321.0,244.8 L333.3,244.3 L345.5,244.3 L357.8,244.5 L370.0,245.0 L382.2,245.5 L394.5,246.2 L406.7,247.0 L419.0,247.7 L431.2,248.5 L443.4,249.3 L455.7,250.1 L467.9,250.8 L480.2,251.6 L492.4,252.3 L504.6,253.0 L516.9,253.7 L529.1,254.4 L541.4,255.0 L553.6,255.6 L565.8,256.2 L578.1,256.8 L590.3,257.4 L602.6,257.9 L614.8,258.5 L627.0,259.0 L639.3,259.5 L651.5,260.0 L663.8,260.4 L676.0,260.9" fill="none" stroke="#008300" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="64.0" cy="355.3" r="5" fill="transparent"><title>Consumers 2025: 0.0% of output</title></circle>
 <circle cx="76.2" cy="354.9" r="5" fill="transparent"><title>Consumers 2026: 0.1% of output</title></circle>
-<circle cx="88.5" cy="354.1" r="5" fill="transparent"><title>Consumers 2027: 0.3% of output</title></circle>
-<circle cx="100.7" cy="352.4" r="5" fill="transparent"><title>Consumers 2028: 0.6% of output</title></circle>
-<circle cx="113.0" cy="349.6" r="5" fill="transparent"><title>Consumers 2029: 1.2% of output</title></circle>
-<circle cx="125.2" cy="345.4" r="5" fill="transparent"><title>Consumers 2030: 2.1% of output</title></circle>
-<circle cx="137.4" cy="339.7" r="5" fill="transparent"><title>Consumers 2031: 3.3% of output</title></circle>
-<circle cx="149.7" cy="332.4" r="5" fill="transparent"><title>Consumers 2032: 4.8% of output</title></circle>
-<circle cx="161.9" cy="323.8" r="5" fill="transparent"><title>Consumers 2033: 6.6% of output</title></circle>
-<circle cx="174.2" cy="314.3" r="5" fill="transparent"><title>Consumers 2034: 8.6% of output</title></circle>
-<circle cx="186.4" cy="304.4" r="5" fill="transparent"><title>Consumers 2035: 10.7% of output</title></circle>
-<circle cx="198.6" cy="294.6" r="5" fill="transparent"><title>Consumers 2036: 12.7% of output</title></circle>
-<circle cx="210.9" cy="285.2" r="5" fill="transparent"><title>Consumers 2037: 14.7% of output</title></circle>
-<circle cx="223.1" cy="276.7" r="5" fill="transparent"><title>Consumers 2038: 16.5% of output</title></circle>
-<circle cx="235.4" cy="269.3" r="5" fill="transparent"><title>Consumers 2039: 18.0% of output</title></circle>
-<circle cx="247.6" cy="263.1" r="5" fill="transparent"><title>Consumers 2040: 19.3% of output</title></circle>
-<circle cx="259.8" cy="257.8" r="5" fill="transparent"><title>Consumers 2041: 20.4% of output</title></circle>
-<circle cx="272.1" cy="253.5" r="5" fill="transparent"><title>Consumers 2042: 21.3% of output</title></circle>
-<circle cx="284.3" cy="250.4" r="5" fill="transparent"><title>Consumers 2043: 22.0% of output</title></circle>
-<circle cx="296.6" cy="248.3" r="5" fill="transparent"><title>Consumers 2044: 22.4% of output</title></circle>
-<circle cx="308.8" cy="246.9" r="5" fill="transparent"><title>Consumers 2045: 22.7% of output</title></circle>
-<circle cx="321.0" cy="246.2" r="5" fill="transparent"><title>Consumers 2046: 22.9% of output</title></circle>
-<circle cx="333.3" cy="245.9" r="5" fill="transparent"><title>Consumers 2047: 22.9% of output</title></circle>
-<circle cx="345.5" cy="246.1" r="5" fill="transparent"><title>Consumers 2048: 22.9% of output</title></circle>
-<circle cx="357.8" cy="246.5" r="5" fill="transparent"><title>Consumers 2049: 22.8% of output</title></circle>
-<circle cx="370.0" cy="247.1" r="5" fill="transparent"><title>Consumers 2050: 22.7% of output</title></circle>
-<circle cx="382.2" cy="247.9" r="5" fill="transparent"><title>Consumers 2051: 22.5% of output</title></circle>
-<circle cx="394.5" cy="248.7" r="5" fill="transparent"><title>Consumers 2052: 22.3% of output</title></circle>
-<circle cx="406.7" cy="249.6" r="5" fill="transparent"><title>Consumers 2053: 22.1% of output</title></circle>
-<circle cx="419.0" cy="250.5" r="5" fill="transparent"><title>Consumers 2054: 21.9% of output</title></circle>
-<circle cx="431.2" cy="251.4" r="5" fill="transparent"><title>Consumers 2055: 21.7% of output</title></circle>
-<circle cx="443.4" cy="252.4" r="5" fill="transparent"><title>Consumers 2056: 21.6% of output</title></circle>
-<circle cx="455.7" cy="253.3" r="5" fill="transparent"><title>Consumers 2057: 21.4% of output</title></circle>
-<circle cx="467.9" cy="254.2" r="5" fill="transparent"><title>Consumers 2058: 21.2% of output</title></circle>
-<circle cx="480.2" cy="255.1" r="5" fill="transparent"><title>Consumers 2059: 21.0% of output</title></circle>
-<circle cx="492.4" cy="255.9" r="5" fill="transparent"><title>Consumers 2060: 20.8% of output</title></circle>
-<circle cx="504.6" cy="256.8" r="5" fill="transparent"><title>Consumers 2061: 20.6% of output</title></circle>
-<circle cx="516.9" cy="257.6" r="5" fill="transparent"><title>Consumers 2062: 20.5% of output</title></circle>
-<circle cx="529.1" cy="258.4" r="5" fill="transparent"><title>Consumers 2063: 20.3% of output</title></circle>
-<circle cx="541.4" cy="259.1" r="5" fill="transparent"><title>Consumers 2064: 20.1% of output</title></circle>
-<circle cx="553.6" cy="259.9" r="5" fill="transparent"><title>Consumers 2065: 20.0% of output</title></circle>
-<circle cx="565.8" cy="260.6" r="5" fill="transparent"><title>Consumers 2066: 19.8% of output</title></circle>
-<circle cx="578.1" cy="261.3" r="5" fill="transparent"><title>Consumers 2067: 19.7% of output</title></circle>
-<circle cx="590.3" cy="262.0" r="5" fill="transparent"><title>Consumers 2068: 19.5% of output</title></circle>
-<circle cx="602.6" cy="262.6" r="5" fill="transparent"><title>Consumers 2069: 19.4% of output</title></circle>
-<circle cx="614.8" cy="263.3" r="5" fill="transparent"><title>Consumers 2070: 19.3% of output</title></circle>
-<circle cx="627.0" cy="263.9" r="5" fill="transparent"><title>Consumers 2071: 19.1% of output</title></circle>
-<circle cx="639.3" cy="264.5" r="5" fill="transparent"><title>Consumers 2072: 19.0% of output</title></circle>
-<circle cx="651.5" cy="265.1" r="5" fill="transparent"><title>Consumers 2073: 18.9% of output</title></circle>
-<circle cx="663.8" cy="265.7" r="5" fill="transparent"><title>Consumers 2074: 18.8% of output</title></circle>
-<circle cx="676.0" cy="266.3" r="5" fill="transparent"><title>Consumers 2075: 18.6% of output</title></circle>
+<circle cx="88.5" cy="354.1" r="5" fill="transparent"><title>Consumers 2027: 0.2% of output</title></circle>
+<circle cx="100.7" cy="352.5" r="5" fill="transparent"><title>Consumers 2028: 0.6% of output</title></circle>
+<circle cx="113.0" cy="349.7" r="5" fill="transparent"><title>Consumers 2029: 1.2% of output</title></circle>
+<circle cx="125.2" cy="345.6" r="5" fill="transparent"><title>Consumers 2030: 2.0% of output</title></circle>
+<circle cx="137.4" cy="339.9" r="5" fill="transparent"><title>Consumers 2031: 3.2% of output</title></circle>
+<circle cx="149.7" cy="332.7" r="5" fill="transparent"><title>Consumers 2032: 4.7% of output</title></circle>
+<circle cx="161.9" cy="324.2" r="5" fill="transparent"><title>Consumers 2033: 6.5% of output</title></circle>
+<circle cx="174.2" cy="314.7" r="5" fill="transparent"><title>Consumers 2034: 8.5% of output</title></circle>
+<circle cx="186.4" cy="304.9" r="5" fill="transparent"><title>Consumers 2035: 10.6% of output</title></circle>
+<circle cx="198.6" cy="295.0" r="5" fill="transparent"><title>Consumers 2036: 12.6% of output</title></circle>
+<circle cx="210.9" cy="285.6" r="5" fill="transparent"><title>Consumers 2037: 14.6% of output</title></circle>
+<circle cx="223.1" cy="277.0" r="5" fill="transparent"><title>Consumers 2038: 16.4% of output</title></circle>
+<circle cx="235.4" cy="269.4" r="5" fill="transparent"><title>Consumers 2039: 18.0% of output</title></circle>
+<circle cx="247.6" cy="263.0" r="5" fill="transparent"><title>Consumers 2040: 19.3% of output</title></circle>
+<circle cx="259.8" cy="257.5" r="5" fill="transparent"><title>Consumers 2041: 20.5% of output</title></circle>
+<circle cx="272.1" cy="253.1" r="5" fill="transparent"><title>Consumers 2042: 21.4% of output</title></circle>
+<circle cx="284.3" cy="249.7" r="5" fill="transparent"><title>Consumers 2043: 22.1% of output</title></circle>
+<circle cx="296.6" cy="247.3" r="5" fill="transparent"><title>Consumers 2044: 22.6% of output</title></circle>
+<circle cx="308.8" cy="245.7" r="5" fill="transparent"><title>Consumers 2045: 23.0% of output</title></circle>
+<circle cx="321.0" cy="244.8" r="5" fill="transparent"><title>Consumers 2046: 23.2% of output</title></circle>
+<circle cx="333.3" cy="244.3" r="5" fill="transparent"><title>Consumers 2047: 23.2% of output</title></circle>
+<circle cx="345.5" cy="244.3" r="5" fill="transparent"><title>Consumers 2048: 23.3% of output</title></circle>
+<circle cx="357.8" cy="244.5" r="5" fill="transparent"><title>Consumers 2049: 23.2% of output</title></circle>
+<circle cx="370.0" cy="245.0" r="5" fill="transparent"><title>Consumers 2050: 23.1% of output</title></circle>
+<circle cx="382.2" cy="245.5" r="5" fill="transparent"><title>Consumers 2051: 23.0% of output</title></circle>
+<circle cx="394.5" cy="246.2" r="5" fill="transparent"><title>Consumers 2052: 22.9% of output</title></circle>
+<circle cx="406.7" cy="247.0" r="5" fill="transparent"><title>Consumers 2053: 22.7% of output</title></circle>
+<circle cx="419.0" cy="247.7" r="5" fill="transparent"><title>Consumers 2054: 22.5% of output</title></circle>
+<circle cx="431.2" cy="248.5" r="5" fill="transparent"><title>Consumers 2055: 22.4% of output</title></circle>
+<circle cx="443.4" cy="249.3" r="5" fill="transparent"><title>Consumers 2056: 22.2% of output</title></circle>
+<circle cx="455.7" cy="250.1" r="5" fill="transparent"><title>Consumers 2057: 22.0% of output</title></circle>
+<circle cx="467.9" cy="250.8" r="5" fill="transparent"><title>Consumers 2058: 21.9% of output</title></circle>
+<circle cx="480.2" cy="251.6" r="5" fill="transparent"><title>Consumers 2059: 21.7% of output</title></circle>
+<circle cx="492.4" cy="252.3" r="5" fill="transparent"><title>Consumers 2060: 21.6% of output</title></circle>
+<circle cx="504.6" cy="253.0" r="5" fill="transparent"><title>Consumers 2061: 21.4% of output</title></circle>
+<circle cx="516.9" cy="253.7" r="5" fill="transparent"><title>Consumers 2062: 21.3% of output</title></circle>
+<circle cx="529.1" cy="254.4" r="5" fill="transparent"><title>Consumers 2063: 21.1% of output</title></circle>
+<circle cx="541.4" cy="255.0" r="5" fill="transparent"><title>Consumers 2064: 21.0% of output</title></circle>
+<circle cx="553.6" cy="255.6" r="5" fill="transparent"><title>Consumers 2065: 20.9% of output</title></circle>
+<circle cx="565.8" cy="256.2" r="5" fill="transparent"><title>Consumers 2066: 20.8% of output</title></circle>
+<circle cx="578.1" cy="256.8" r="5" fill="transparent"><title>Consumers 2067: 20.6% of output</title></circle>
+<circle cx="590.3" cy="257.4" r="5" fill="transparent"><title>Consumers 2068: 20.5% of output</title></circle>
+<circle cx="602.6" cy="257.9" r="5" fill="transparent"><title>Consumers 2069: 20.4% of output</title></circle>
+<circle cx="614.8" cy="258.5" r="5" fill="transparent"><title>Consumers 2070: 20.3% of output</title></circle>
+<circle cx="627.0" cy="259.0" r="5" fill="transparent"><title>Consumers 2071: 20.2% of output</title></circle>
+<circle cx="639.3" cy="259.5" r="5" fill="transparent"><title>Consumers 2072: 20.1% of output</title></circle>
+<circle cx="651.5" cy="260.0" r="5" fill="transparent"><title>Consumers 2073: 20.0% of output</title></circle>
+<circle cx="663.8" cy="260.4" r="5" fill="transparent"><title>Consumers 2074: 19.9% of output</title></circle>
+<circle cx="676.0" cy="260.9" r="5" fill="transparent"><title>Consumers 2075: 19.8% of output</title></circle>
 </svg>
