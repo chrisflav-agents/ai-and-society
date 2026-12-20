@@ -25,8 +25,12 @@ jobs:
       - name: Run all scenarios
         run: ./scripts/run-all.sh
 
+      - name: Check that the Python scripts compile
+        run: python3 -I -m py_compile scripts/fetch_data.py scripts/plot.py scripts/plot_value_chain.py
+          scripts/compare_outputs.py
+
       - name: Render figures
-        run: python3 -I scripts/plot.py results docs/figures
+        run: python3 -I scripts/plot.py results docs/figures docs/calibration
 
       - name: Run all value-chain scenarios
         run: ./scripts/run-value-chain.sh

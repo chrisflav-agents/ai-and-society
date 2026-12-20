@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, -apple-system, Segoe UI, Inter, sans-serif" role="img" aria-label="Back-test: college wage premium">
+<rect width="640" height="360" fill="#fcfcfb"/>
+<text x="64" y="20" font-size="15" font-weight="600" fill="#0b0b0b">Back-test: college wage premium</text>
+<text x="64" y="37" font-size="11.5" fill="#52514e">US; ratio of mean annual earnings; dashed: data</text>
+<line x1="64" x2="490" y1="311.3" y2="311.3" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="315.3" font-size="11" fill="#52514e" text-anchor="end">1</text>
+<line x1="64" x2="490" y1="206.0" y2="206.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="210.0" font-size="11" fill="#52514e" text-anchor="end">1.5</text>
+<line x1="64" x2="490" y1="100.8" y2="100.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="104.8" font-size="11" fill="#52514e" text-anchor="end">2</text>
+<text x="64.0" y="334" font-size="11" fill="#52514e" text-anchor="middle">1980</text>
+<text x="160.8" y="334" font-size="11" fill="#52514e" text-anchor="middle">1990</text>
+<text x="257.6" y="334" font-size="11" fill="#52514e" text-anchor="middle">2000</text>
+<text x="354.5" y="334" font-size="11" fill="#52514e" text-anchor="middle">2010</text>
+<text x="451.3" y="334" font-size="11" fill="#52514e" text-anchor="middle">2020</text>
+<line x1="64" x2="490" y1="316" y2="316" stroke="#52514e" stroke-width="1"/>
+<path d="M64.0,132.6 L73.7,131.5 L83.4,118.4 L93.0,115.0 L102.7,113.1 L112.4,104.4 L122.1,97.5 L131.8,110.6 L141.5,109.0 L151.1,97.0 L160.8,101.4 L170.5,100.7 L180.2,88.9 L189.9,62.2 L199.5,63.9 L209.2,89.9 L218.9,89.3 L228.6,87.4 L238.3,82.0 L248.0,72.3 L257.6,65.9 L267.3,72.1 L277.0,74.6 L286.7,77.5 L296.4,76.4 L306.0,73.9 L315.7,77.6 L325.4,86.0 L335.1,71.1 L344.8,69.3 L354.5,70.8 L364.1,70.5 L373.8,68.7 L383.5,75.9 L393.2,87.1 L402.9,78.8 L412.5,84.0 L422.2,88.9 L431.9,85.8 L441.6,82.1 L451.3,79.4 L461.0,82.5 L470.6,98.0 L480.3,94.7 L490.0,92.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="132.6" r="5" fill="transparent"><title>data 1980: 1.85</title></circle>
+<circle cx="73.7" cy="131.5" r="5" fill="transparent"><title>data 1981: 1.85</title></circle>
+<circle cx="83.4" cy="118.4" r="5" fill="transparent"><title>data 1982: 1.92</title></circle>
+<circle cx="93.0" cy="115.0" r="5" fill="transparent"><title>data 1983: 1.93</title></circle>
+<circle cx="102.7" cy="113.1" r="5" fill="transparent"><title>data 1984: 1.94</title></circle>
+<circle cx="112.4" cy="104.4" r="5" fill="transparent"><title>data 1985: 1.98</title></circle>
+<circle cx="122.1" cy="97.5" r="5" fill="transparent"><title>data 1986: 2.02</title></circle>
+<circle cx="131.8" cy="110.6" r="5" fill="transparent"><title>data 1987: 1.95</title></circle>
+<circle cx="141.5" cy="109.0" r="5" fill="transparent"><title>data 1988: 1.96</title></circle>
+<circle cx="151.1" cy="97.0" r="5" fill="transparent"><title>data 1989: 2.02</title></circle>
+<circle cx="160.8" cy="101.4" r="5" fill="transparent"><title>data 1990: 2</title></circle>
+<circle cx="170.5" cy="100.7" r="5" fill="transparent"><title>data 1991: 2</title></circle>
+<circle cx="180.2" cy="88.9" r="5" fill="transparent"><title>data 1992: 2.06</title></circle>
+<circle cx="189.9" cy="62.2" r="5" fill="transparent"><title>data 1993: 2.18</title></circle>
+<circle cx="199.5" cy="63.9" r="5" fill="transparent"><title>data 1994: 2.18</title></circle>
+<circle cx="209.2" cy="89.9" r="5" fill="transparent"><title>data 1995: 2.05</title></circle>
+<circle cx="218.9" cy="89.3" r="5" fill="transparent"><title>data 1996: 2.05</title></circle>
+<circle cx="228.6" cy="87.4" r="5" fill="transparent"><title>data 1997: 2.06</title></circle>
+<circle cx="238.3" cy="82.0" r="5" fill="transparent"><title>data 1998: 2.09</title></circle>
+<circle cx="248.0" cy="72.3" r="5" fill="transparent"><title>data 1999: 2.14</title></circle>
+<circle cx="257.6" cy="65.9" r="5" fill="transparent"><title>data 2000: 2.17</title></circle>
+<circle cx="267.3" cy="72.1" r="5" fill="transparent"><title>data 2001: 2.14</title></circle>
+<circle cx="277.0" cy="74.6" r="5" fill="transparent"><title>data 2002: 2.12</title></circle>
+<circle cx="286.7" cy="77.5" r="5" fill="transparent"><title>data 2003: 2.11</title></circle>
+<circle cx="296.4" cy="76.4" r="5" fill="transparent"><title>data 2004: 2.12</title></circle>
+<circle cx="306.0" cy="73.9" r="5" fill="transparent"><title>data 2005: 2.13</title></circle>
+<circle cx="315.7" cy="77.6" r="5" fill="transparent"><title>data 2006: 2.11</title></circle>
+<circle cx="325.4" cy="86.0" r="5" fill="transparent"><title>data 2007: 2.07</title></circle>
+<circle cx="335.1" cy="71.1" r="5" fill="transparent"><title>data 2008: 2.14</title></circle>
+<circle cx="344.8" cy="69.3" r="5" fill="transparent"><title>data 2009: 2.15</title></circle>
+<circle cx="354.5" cy="70.8" r="5" fill="transparent"><title>data 2010: 2.14</title></circle>
+<circle cx="364.1" cy="70.5" r="5" fill="transparent"><title>data 2011: 2.14</title></circle>
+<circle cx="373.8" cy="68.7" r="5" fill="transparent"><title>data 2012: 2.15</title></circle>
+<circle cx="383.5" cy="75.9" r="5" fill="transparent"><title>data 2013: 2.12</title></circle>
+<circle cx="393.2" cy="87.1" r="5" fill="transparent"><title>data 2014: 2.07</title></circle>
+<circle cx="402.9" cy="78.8" r="5" fill="transparent"><title>data 2015: 2.1</title></circle>
+<circle cx="412.5" cy="84.0" r="5" fill="transparent"><title>data 2016: 2.08</title></circle>
+<circle cx="422.2" cy="88.9" r="5" fill="transparent"><title>data 2017: 2.06</title></circle>
+<circle cx="431.9" cy="85.8" r="5" fill="transparent"><title>data 2018: 2.07</title></circle>
+<circle cx="441.6" cy="82.1" r="5" fill="transparent"><title>data 2019: 2.09</title></circle>
+<circle cx="451.3" cy="79.4" r="5" fill="transparent"><title>data 2020: 2.1</title></circle>
+<circle cx="461.0" cy="82.5" r="5" fill="transparent"><title>data 2021: 2.09</title></circle>
+<circle cx="470.6" cy="98.0" r="5" fill="transparent"><title>data 2022: 2.01</title></circle>
+<circle cx="480.3" cy="94.7" r="5" fill="transparent"><title>data 2023: 2.03</title></circle>
+<circle cx="490.0" cy="92.2" r="5" fill="transparent"><title>data 2024: 2.04</title></circle>
+<path d="M64.0,133.0 L73.7,148.1 L83.4,167.4 L93.0,183.6 L102.7,197.2 L112.4,208.8 L122.1,218.8 L131.8,227.5 L141.5,235.0 L151.1,241.6 L160.8,247.5 L170.5,252.7 L180.2,257.3 L189.9,261.4 L199.5,265.1 L209.2,268.4 L218.9,271.5 L228.6,274.2 L238.3,276.7 L248.0,279.0 L257.6,281.1 L267.3,283.0 L277.0,284.8 L286.7,286.4 L296.4,287.9 L306.0,289.3 L315.7,290.7 L325.4,291.9 L335.1,293.0 L344.8,294.0 L354.5,295.0 L364.1,295.9 L373.8,296.8 L383.5,297.6 L393.2,298.4 L402.9,299.1 L412.5,299.7 L422.2,300.4 L431.9,301.0 L441.6,301.5 L451.3,302.0 L461.0,302.5 L470.6,303.0 L480.3,303.4 L490.0,303.8" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="133.0" r="5" fill="transparent"><title>model 1980: 1.85</title></circle>
+<circle cx="73.7" cy="148.1" r="5" fill="transparent"><title>model 1981: 1.78</title></circle>
+<circle cx="83.4" cy="167.4" r="5" fill="transparent"><title>model 1982: 1.68</title></circle>
+<circle cx="93.0" cy="183.6" r="5" fill="transparent"><title>model 1983: 1.61</title></circle>
+<circle cx="102.7" cy="197.2" r="5" fill="transparent"><title>model 1984: 1.54</title></circle>
+<circle cx="112.4" cy="208.8" r="5" fill="transparent"><title>model 1985: 1.49</title></circle>
+<circle cx="122.1" cy="218.8" r="5" fill="transparent"><title>model 1986: 1.44</title></circle>
+<circle cx="131.8" cy="227.5" r="5" fill="transparent"><title>model 1987: 1.4</title></circle>
+<circle cx="141.5" cy="235.0" r="5" fill="transparent"><title>model 1988: 1.36</title></circle>
+<circle cx="151.1" cy="241.6" r="5" fill="transparent"><title>model 1989: 1.33</title></circle>
+<circle cx="160.8" cy="247.5" r="5" fill="transparent"><title>model 1990: 1.3</title></circle>
+<circle cx="170.5" cy="252.7" r="5" fill="transparent"><title>model 1991: 1.28</title></circle>
+<circle cx="180.2" cy="257.3" r="5" fill="transparent"><title>model 1992: 1.26</title></circle>
+<circle cx="189.9" cy="261.4" r="5" fill="transparent"><title>model 1993: 1.24</title></circle>
+<circle cx="199.5" cy="265.1" r="5" fill="transparent"><title>model 1994: 1.22</title></circle>
+<circle cx="209.2" cy="268.4" r="5" fill="transparent"><title>model 1995: 1.2</title></circle>
+<circle cx="218.9" cy="271.5" r="5" fill="transparent"><title>model 1996: 1.19</title></circle>
+<circle cx="228.6" cy="274.2" r="5" fill="transparent"><title>model 1997: 1.18</title></circle>
+<circle cx="238.3" cy="276.7" r="5" fill="transparent"><title>model 1998: 1.16</title></circle>
+<circle cx="248.0" cy="279.0" r="5" fill="transparent"><title>model 1999: 1.15</title></circle>
+<circle cx="257.6" cy="281.1" r="5" fill="transparent"><title>model 2000: 1.14</title></circle>
+<circle cx="267.3" cy="283.0" r="5" fill="transparent"><title>model 2001: 1.13</title></circle>
+<circle cx="277.0" cy="284.8" r="5" fill="transparent"><title>model 2002: 1.13</title></circle>
+<circle cx="286.7" cy="286.4" r="5" fill="transparent"><title>model 2003: 1.12</title></circle>
+<circle cx="296.4" cy="287.9" r="5" fill="transparent"><title>model 2004: 1.11</title></circle>
+<circle cx="306.0" cy="289.3" r="5" fill="transparent"><title>model 2005: 1.1</title></circle>
+<circle cx="315.7" cy="290.7" r="5" fill="transparent"><title>model 2006: 1.1</title></circle>
+<circle cx="325.4" cy="291.9" r="5" fill="transparent"><title>model 2007: 1.09</title></circle>
+<circle cx="335.1" cy="293.0" r="5" fill="transparent"><title>model 2008: 1.09</title></circle>
+<circle cx="344.8" cy="294.0" r="5" fill="transparent"><title>model 2009: 1.08</title></circle>
+<circle cx="354.5" cy="295.0" r="5" fill="transparent"><title>model 2010: 1.08</title></circle>
+<circle cx="364.1" cy="295.9" r="5" fill="transparent"><title>model 2011: 1.07</title></circle>
+<circle cx="373.8" cy="296.8" r="5" fill="transparent"><title>model 2012: 1.07</title></circle>
+<circle cx="383.5" cy="297.6" r="5" fill="transparent"><title>model 2013: 1.06</title></circle>
+<circle cx="393.2" cy="298.4" r="5" fill="transparent"><title>model 2014: 1.06</title></circle>
+<circle cx="402.9" cy="299.1" r="5" fill="transparent"><title>model 2015: 1.06</title></circle>
+<circle cx="412.5" cy="299.7" r="5" fill="transparent"><title>model 2016: 1.05</title></circle>
+<circle cx="422.2" cy="300.4" r="5" fill="transparent"><title>model 2017: 1.05</title></circle>
+<circle cx="431.9" cy="301.0" r="5" fill="transparent"><title>model 2018: 1.05</title></circle>
+<circle cx="441.6" cy="301.5" r="5" fill="transparent"><title>model 2019: 1.05</title></circle>
+<circle cx="451.3" cy="302.0" r="5" fill="transparent"><title>model 2020: 1.04</title></circle>
+<circle cx="461.0" cy="302.5" r="5" fill="transparent"><title>model 2021: 1.04</title></circle>
+<circle cx="470.6" cy="303.0" r="5" fill="transparent"><title>model 2022: 1.04</title></circle>
+<circle cx="480.3" cy="303.4" r="5" fill="transparent"><title>model 2023: 1.04</title></circle>
+<circle cx="490.0" cy="303.8" r="5" fill="transparent"><title>model 2024: 1.04</title></circle>
+<path d="M64.0,122.6 L73.7,126.6 L83.4,134.4 L93.0,140.6 L102.7,145.6 L112.4,149.6 L122.1,152.6 L131.8,154.9 L141.5,156.5 L151.1,157.5 L160.8,158.0 L170.5,158.1 L180.2,157.8 L189.9,157.1 L199.5,156.2 L209.2,154.9 L218.9,153.5 L228.6,151.8 L238.3,149.9 L248.0,147.9 L257.6,145.7 L267.3,143.3 L277.0,140.8 L286.7,138.2 L296.4,135.4 L306.0,132.5 L315.7,129.6 L325.4,126.5 L335.1,123.3 L344.8,120.0 L354.5,116.7 L364.1,113.2 L373.8,109.6 L383.5,106.0 L393.2,102.3 L402.9,98.4 L412.5,94.5 L422.2,90.5 L431.9,86.5 L441.6,82.3 L451.3,78.1 L461.0,73.7 L470.6,69.3 L480.3,64.8 L490.0,60.2" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="122.6" r="5" fill="transparent"><title>model + college trend 1980: 1.9</title></circle>
+<circle cx="73.7" cy="126.6" r="5" fill="transparent"><title>model + college trend 1981: 1.88</title></circle>
+<circle cx="83.4" cy="134.4" r="5" fill="transparent"><title>model + college trend 1982: 1.84</title></circle>
+<circle cx="93.0" cy="140.6" r="5" fill="transparent"><title>model + college trend 1983: 1.81</title></circle>
+<circle cx="102.7" cy="145.6" r="5" fill="transparent"><title>model + college trend 1984: 1.79</title></circle>
+<circle cx="112.4" cy="149.6" r="5" fill="transparent"><title>model + college trend 1985: 1.77</title></circle>
+<circle cx="122.1" cy="152.6" r="5" fill="transparent"><title>model + college trend 1986: 1.75</title></circle>
+<circle cx="131.8" cy="154.9" r="5" fill="transparent"><title>model + college trend 1987: 1.74</title></circle>
+<circle cx="141.5" cy="156.5" r="5" fill="transparent"><title>model + college trend 1988: 1.74</title></circle>
+<circle cx="151.1" cy="157.5" r="5" fill="transparent"><title>model + college trend 1989: 1.73</title></circle>
+<circle cx="160.8" cy="158.0" r="5" fill="transparent"><title>model + college trend 1990: 1.73</title></circle>
+<circle cx="170.5" cy="158.1" r="5" fill="transparent"><title>model + college trend 1991: 1.73</title></circle>
+<circle cx="180.2" cy="157.8" r="5" fill="transparent"><title>model + college trend 1992: 1.73</title></circle>
+<circle cx="189.9" cy="157.1" r="5" fill="transparent"><title>model + college trend 1993: 1.73</title></circle>
+<circle cx="199.5" cy="156.2" r="5" fill="transparent"><title>model + college trend 1994: 1.74</title></circle>
+<circle cx="209.2" cy="154.9" r="5" fill="transparent"><title>model + college trend 1995: 1.74</title></circle>
+<circle cx="218.9" cy="153.5" r="5" fill="transparent"><title>model + college trend 1996: 1.75</title></circle>
+<circle cx="228.6" cy="151.8" r="5" fill="transparent"><title>model + college trend 1997: 1.76</title></circle>
+<circle cx="238.3" cy="149.9" r="5" fill="transparent"><title>model + college trend 1998: 1.77</title></circle>
+<circle cx="248.0" cy="147.9" r="5" fill="transparent"><title>model + college trend 1999: 1.78</title></circle>
+<circle cx="257.6" cy="145.7" r="5" fill="transparent"><title>model + college trend 2000: 1.79</title></circle>
+<circle cx="267.3" cy="143.3" r="5" fill="transparent"><title>model + college trend 2001: 1.8</title></circle>
+<circle cx="277.0" cy="140.8" r="5" fill="transparent"><title>model + college trend 2002: 1.81</title></circle>
+<circle cx="286.7" cy="138.2" r="5" fill="transparent"><title>model + college trend 2003: 1.82</title></circle>
+<circle cx="296.4" cy="135.4" r="5" fill="transparent"><title>model + college trend 2004: 1.84</title></circle>
+<circle cx="306.0" cy="132.5" r="5" fill="transparent"><title>model + college trend 2005: 1.85</title></circle>
+<circle cx="315.7" cy="129.6" r="5" fill="transparent"><title>model + college trend 2006: 1.86</title></circle>
+<circle cx="325.4" cy="126.5" r="5" fill="transparent"><title>model + college trend 2007: 1.88</title></circle>
+<circle cx="335.1" cy="123.3" r="5" fill="transparent"><title>model + college trend 2008: 1.89</title></circle>
+<circle cx="344.8" cy="120.0" r="5" fill="transparent"><title>model + college trend 2009: 1.91</title></circle>
+<circle cx="354.5" cy="116.7" r="5" fill="transparent"><title>model + college trend 2010: 1.92</title></circle>
+<circle cx="364.1" cy="113.2" r="5" fill="transparent"><title>model + college trend 2011: 1.94</title></circle>
+<circle cx="373.8" cy="109.6" r="5" fill="transparent"><title>model + college trend 2012: 1.96</title></circle>
+<circle cx="383.5" cy="106.0" r="5" fill="transparent"><title>model + college trend 2013: 1.98</title></circle>
+<circle cx="393.2" cy="102.3" r="5" fill="transparent"><title>model + college trend 2014: 1.99</title></circle>
+<circle cx="402.9" cy="98.4" r="5" fill="transparent"><title>model + college trend 2015: 2.01</title></circle>
+<circle cx="412.5" cy="94.5" r="5" fill="transparent"><title>model + college trend 2016: 2.03</title></circle>
+<circle cx="422.2" cy="90.5" r="5" fill="transparent"><title>model + college trend 2017: 2.05</title></circle>
+<circle cx="431.9" cy="86.5" r="5" fill="transparent"><title>model + college trend 2018: 2.07</title></circle>
+<circle cx="441.6" cy="82.3" r="5" fill="transparent"><title>model + college trend 2019: 2.09</title></circle>
+<circle cx="451.3" cy="78.1" r="5" fill="transparent"><title>model + college trend 2020: 2.11</title></circle>
+<circle cx="461.0" cy="73.7" r="5" fill="transparent"><title>model + college trend 2021: 2.13</title></circle>
+<circle cx="470.6" cy="69.3" r="5" fill="transparent"><title>model + college trend 2022: 2.15</title></circle>
+<circle cx="480.3" cy="64.8" r="5" fill="transparent"><title>model + college trend 2023: 2.17</title></circle>
+<circle cx="490.0" cy="60.2" r="5" fill="transparent"><title>model + college trend 2024: 2.19</title></circle>
+<circle cx="490.0" cy="60.2" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="60.2" y2="60.2" stroke="#1baf7a" stroke-width="2" stroke-linecap="round"/>
+<text x="520" y="64.2" font-size="11.5" fill="#0b0b0b">model + college trend</text>
+<circle cx="490.0" cy="92.2" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="92.2" y2="92.2" stroke="#2a78d6" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="520" y="96.2" font-size="11.5" fill="#0b0b0b">data</text>
+<circle cx="490.0" cy="303.8" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="303.8" y2="303.8" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<text x="520" y="307.8" font-size="11.5" fill="#0b0b0b">model</text>
+</svg>

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "name": "baseline",
+  "description": "Provisional central scenario: AI capability follows a logistic path with midpoint 2040; moderate adoption speed; new labour-intensive tasks keep appearing at the pace of recent decades; current fiscal status quo, no new policies. All values are provisional until the model is calibrated to data.",
+  "params": {
+    "simulation": {
+      "startYear": 2025,
+      "years": 50,
+      "stepsPerYear": 4
+    },
+    "production": {
+      "capitalElasticity": 0.3,
+      "taskElasticity": 0.7,
+      "skillElasticity": 0.7,
+      "tfpGrowth": 0.003,
+      "wealthToOutput": 3.0
+    },
+    "capital": {
+      "depreciation": 0.05
+    },
+    "aiCapital": {
+      "depreciation": 0.15,
+      "priceDecline": 0.02
+    },
+    "capability": {
+      "midpointYear": 2040,
+      "steepness": 0.2
+    },
+    "adoption": {
+      "speed": 0.15,
+      "costSensitivity": 0.3
+    },
+    "savings": {
+      "rate": 0.25,
+      "returnSensitivity": 0.5,
+      "maxRate": 0.4
+    },
+    "population": {
+      "growth": 0.003,
+      "ownerShare": 0.01,
+      "ownerRelativeWealth": 33.0,
+      "retirementRate": 0.0
+    },
+    "labourMarket": {
+      "matchingElasticity": 0.5,
+      "bargainingPower": 0.5,
+      "jobFindingRate": 4.0,
+      "discountRate": 0.04,
+      "homeProduction": 0.15,
+      "displacementIntensity": 0.5,
+      "retrainingRate": 0.5,
+      "reallocationRate": 0.2
+    },
+    "groups": [
+      {
+        "name": "routine",
+        "laborForceShare": 0.55,
+        "entrantShare": 0.55,
+        "taskShare": 0.48,
+        "productivity": 1.0,
+        "productivityGrowth": 0.01,
+        "aiAugmentation": 0.1,
+        "separationRate": 0.35,
+        "initialAutomation": 0.15,
+        "maxAutomation": 0.45,
+        "newTaskRate": 0.004,
+        "relativeWealth": 0.4
+      },
+      {
+        "name": "nonroutine",
+        "laborForceShare": 0.45,
+        "entrantShare": 0.45,
+        "taskShare": 0.52,
+        "productivity": 1.0,
+        "productivityGrowth": 0.01,
+        "aiAugmentation": 0.15,
+        "separationRate": 0.2,
+        "initialAutomation": 0.05,
+        "maxAutomation": 0.4,
+        "newTaskRate": 0.006,
+        "relativeWealth": 1.0
+      }
+    ],
+    "fiscal": {
+      "laborTax": 0.3,
+      "capitalTax": 0.25,
+      "govConsumptionShare": 0.2,
+      "unemploymentReplacement": 0.4
+    },
+    "policy": {
+      "startYear": 2027,
+      "phaseInYears": 5,
+      "aiTax": 0.0,
+      "ubiShare": 0.0,
+      "retrainingBoost": 1.0,
+      "retrainingCost": 0.5,
+      "hoursReduction": 0.0
+    }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "extends": "fast-ai.json",
   "name": "fast-ai-retraining",
-  "description": "Fast AI with a retraining programme from 2027: unemployed workers move to the better-paid group three times as fast; the public pays half a mean annual wage per additional reallocated worker. Provisional.",
+  "description": "Fast AI with a retraining programme from 2027: unemployed workers move to the better-paid group three times as fast; the public pays half a mean annual wage per additional reallocated worker. On the calibrated baseline.",
   "params": {
     "policy": { "retrainingBoost": 3.0, "retrainingCost": 0.5 }
   }

@@ -1,0 +1,14 @@
+{
+  "extends": "baseline.json",
+  "name": "full-automation",
+  "description": "Limiting case, not a forecast: AI eventually performs every task, no new tasks are created, adoption is fast. The labour share tends to zero.",
+  "params": {
+    "simulation": { "years": 75 },
+    "capability": { "midpointYear": 2031, "steepness": 0.45 },
+    "adoption": { "speed": 0.30 },
+    "groups": [
+      { "maxAutomation": 1.0, "newTaskRate": 0.0 },
+      { "maxAutomation": 1.0, "newTaskRate": 0.0 }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+name: Calibration
+
+# Re-runs every calibration from the committed data (about half an hour) and checks that the
+# calibrated scenarios, the reports and the compared series are reproduced. Too slow for every
+# pull request: it runs on main, weekly, by hand, and on pull requests that change the
+# calibration inputs (data, calibration files, calibration code). Changes to the model itself
+# are caught on main and by the fast re-calibration check in `lake test`.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - "calibration/**"
+      - "data/**"
+      - "AiSociety/Calibration.lean"
+      - "AiSociety/Data.lean"
+      - "AiSociety/Optimize.lean"
+      - "scripts/calibrate-all.sh"
+      - "scripts/compare_outputs.py"
+      - ".github/workflows/calibration.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+# Read-only: nothing in the build needs a token that can write.
+# Actions are pinned by commit.
+permissions:
+  contents: read
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6 # v1.6.2
+        with:
+          test: false
+
+      - name: Keep the committed outputs
+        run: |
+          mkdir -p "$RUNNER_TEMP/committed"
+          cp -r scenarios docs/calibration "$RUNNER_TEMP/committed/"
+
+      - name: Calibrate
+        run: ./scripts/calibrate-all.sh
+
+      # Floating-point results can differ in the last bits between machines (libm, compiler), so
+      # the outputs are compared number by number with a relative tolerance of 0.1% instead of
+      # byte for byte; see scripts/compare_outputs.py.
+      - name: Check that the calibrated scenarios and reports are up to date
+        run: |
+          python3 -I scripts/compare_outputs.py \
+            "$RUNNER_TEMP/committed/scenarios" scenarios \
+            "$RUNNER_TEMP/committed/calibration" docs/calibration
+
+      - name: Show the byte-level differences (for information)
+        if: always()
+        run: git diff --stat scenarios docs/calibration

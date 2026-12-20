@@ -1,7 +1,7 @@
 {
   "extends": "baseline.json",
   "name": "new-tasks",
-  "description": "Baseline capability path with strong creation of new labour-intensive tasks (1.5% of the task space per year in both groups, roughly three times the baseline rate). Provisional.",
+  "description": "Baseline capability path with strong creation of new labour-intensive tasks (1.5% of the task space per year in both groups, roughly three times the baseline rate). On the calibrated baseline.",
   "params": {
     "groups": [
       { "newTaskRate": 0.015 },

@@ -17,58 +17,58 @@
 <text x="376.4" y="334" font-size="11" fill="#52514e" text-anchor="middle">2080</text>
 <text x="490.0" y="334" font-size="11" fill="#52514e" text-anchor="middle">2100</text>
 <line x1="64" x2="490" y1="316" y2="316" stroke="#52514e" stroke-width="1"/>
-<path d="M64.0,153.4 L69.7,153.9 L75.4,155.4 L81.0,158.2 L86.7,162.5 L92.4,168.9 L98.1,177.6 L103.8,189.5 L109.4,204.0 L115.1,220.0 L120.8,236.3 L126.5,251.6 L132.2,264.8 L137.8,276.3 L143.5,285.3 L149.2,291.9 L154.9,296.7 L160.6,300.2 L166.2,302.6 L171.9,304.5 L177.6,306.0 L183.3,307.2 L189.0,308.2 L194.6,309.1 L200.3,310.0 L206.0,310.7 L211.7,311.4 L217.4,311.9 L223.0,312.5 L228.7,313.0 L234.4,313.4 L240.1,313.8 L245.8,314.1 L251.4,314.4 L257.1,314.6 L262.8,314.8 L268.5,315.0 L274.2,315.2 L279.8,315.3 L285.5,315.4 L291.2,315.5 L296.9,315.6 L302.6,315.7 L308.2,315.8 L313.9,315.8 L319.6,315.8 L325.3,315.9 L331.0,315.9 L336.6,315.9 L342.3,315.9 L348.0,315.9 L353.7,316.0 L359.4,316.0 L365.0,316.0 L370.7,316.0 L376.4,316.0 L382.1,316.0 L387.8,316.0 L393.4,316.0 L399.1,316.0 L404.8,316.0 L410.5,316.0 L416.2,316.0 L421.8,316.0 L427.5,316.0 L433.2,316.0 L438.9,316.0 L444.6,316.0 L450.2,316.0 L455.9,316.0 L461.6,316.0 L467.3,316.0 L473.0,316.0 L478.6,316.0 L484.3,316.0 L490.0,316.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="64.0" cy="153.4" r="5" fill="transparent"><title>labour share 2025: 64%</title></circle>
-<circle cx="69.7" cy="153.9" r="5" fill="transparent"><title>labour share 2026: 64%</title></circle>
-<circle cx="75.4" cy="155.4" r="5" fill="transparent"><title>labour share 2027: 63%</title></circle>
-<circle cx="81.0" cy="158.2" r="5" fill="transparent"><title>labour share 2028: 62%</title></circle>
-<circle cx="86.7" cy="162.5" r="5" fill="transparent"><title>labour share 2029: 60%</title></circle>
-<circle cx="92.4" cy="168.9" r="5" fill="transparent"><title>labour share 2030: 58%</title></circle>
-<circle cx="98.1" cy="177.6" r="5" fill="transparent"><title>labour share 2031: 54%</title></circle>
-<circle cx="103.8" cy="189.5" r="5" fill="transparent"><title>labour share 2032: 50%</title></circle>
-<circle cx="109.4" cy="204.0" r="5" fill="transparent"><title>labour share 2033: 44%</title></circle>
-<circle cx="115.1" cy="220.0" r="5" fill="transparent"><title>labour share 2034: 38%</title></circle>
-<circle cx="120.8" cy="236.3" r="5" fill="transparent"><title>labour share 2035: 31%</title></circle>
-<circle cx="126.5" cy="251.6" r="5" fill="transparent"><title>labour share 2036: 25%</title></circle>
-<circle cx="132.2" cy="264.8" r="5" fill="transparent"><title>labour share 2037: 20%</title></circle>
-<circle cx="137.8" cy="276.3" r="5" fill="transparent"><title>labour share 2038: 16%</title></circle>
-<circle cx="143.5" cy="285.3" r="5" fill="transparent"><title>labour share 2039: 12%</title></circle>
-<circle cx="149.2" cy="291.9" r="5" fill="transparent"><title>labour share 2040: 9%</title></circle>
-<circle cx="154.9" cy="296.7" r="5" fill="transparent"><title>labour share 2041: 8%</title></circle>
-<circle cx="160.6" cy="300.2" r="5" fill="transparent"><title>labour share 2042: 6%</title></circle>
-<circle cx="166.2" cy="302.6" r="5" fill="transparent"><title>labour share 2043: 5%</title></circle>
-<circle cx="171.9" cy="304.5" r="5" fill="transparent"><title>labour share 2044: 5%</title></circle>
-<circle cx="177.6" cy="306.0" r="5" fill="transparent"><title>labour share 2045: 4%</title></circle>
-<circle cx="183.3" cy="307.2" r="5" fill="transparent"><title>labour share 2046: 3%</title></circle>
-<circle cx="189.0" cy="308.2" r="5" fill="transparent"><title>labour share 2047: 3%</title></circle>
-<circle cx="194.6" cy="309.1" r="5" fill="transparent"><title>labour share 2048: 3%</title></circle>
-<circle cx="200.3" cy="310.0" r="5" fill="transparent"><title>labour share 2049: 2%</title></circle>
-<circle cx="206.0" cy="310.7" r="5" fill="transparent"><title>labour share 2050: 2%</title></circle>
-<circle cx="211.7" cy="311.4" r="5" fill="transparent"><title>labour share 2051: 2%</title></circle>
-<circle cx="217.4" cy="311.9" r="5" fill="transparent"><title>labour share 2052: 2%</title></circle>
-<circle cx="223.0" cy="312.5" r="5" fill="transparent"><title>labour share 2053: 1%</title></circle>
-<circle cx="228.7" cy="313.0" r="5" fill="transparent"><title>labour share 2054: 1%</title></circle>
-<circle cx="234.4" cy="313.4" r="5" fill="transparent"><title>labour share 2055: 1%</title></circle>
-<circle cx="240.1" cy="313.8" r="5" fill="transparent"><title>labour share 2056: 1%</title></circle>
-<circle cx="245.8" cy="314.1" r="5" fill="transparent"><title>labour share 2057: 1%</title></circle>
-<circle cx="251.4" cy="314.4" r="5" fill="transparent"><title>labour share 2058: 1%</title></circle>
-<circle cx="257.1" cy="314.6" r="5" fill="transparent"><title>labour share 2059: 1%</title></circle>
-<circle cx="262.8" cy="314.8" r="5" fill="transparent"><title>labour share 2060: 0%</title></circle>
-<circle cx="268.5" cy="315.0" r="5" fill="transparent"><title>labour share 2061: 0%</title></circle>
-<circle cx="274.2" cy="315.2" r="5" fill="transparent"><title>labour share 2062: 0%</title></circle>
-<circle cx="279.8" cy="315.3" r="5" fill="transparent"><title>labour share 2063: 0%</title></circle>
-<circle cx="285.5" cy="315.4" r="5" fill="transparent"><title>labour share 2064: 0%</title></circle>
-<circle cx="291.2" cy="315.5" r="5" fill="transparent"><title>labour share 2065: 0%</title></circle>
-<circle cx="296.9" cy="315.6" r="5" fill="transparent"><title>labour share 2066: 0%</title></circle>
-<circle cx="302.6" cy="315.7" r="5" fill="transparent"><title>labour share 2067: 0%</title></circle>
-<circle cx="308.2" cy="315.8" r="5" fill="transparent"><title>labour share 2068: 0%</title></circle>
-<circle cx="313.9" cy="315.8" r="5" fill="transparent"><title>labour share 2069: 0%</title></circle>
-<circle cx="319.6" cy="315.8" r="5" fill="transparent"><title>labour share 2070: 0%</title></circle>
-<circle cx="325.3" cy="315.9" r="5" fill="transparent"><title>labour share 2071: 0%</title></circle>
-<circle cx="331.0" cy="315.9" r="5" fill="transparent"><title>labour share 2072: 0%</title></circle>
-<circle cx="336.6" cy="315.9" r="5" fill="transparent"><title>labour share 2073: 0%</title></circle>
-<circle cx="342.3" cy="315.9" r="5" fill="transparent"><title>labour share 2074: 0%</title></circle>
-<circle cx="348.0" cy="315.9" r="5" fill="transparent"><title>labour share 2075: 0%</title></circle>
+<path d="M64.0,165.8 L69.7,166.2 L75.4,167.6 L81.0,170.3 L86.7,174.4 L92.4,180.4 L98.1,188.4 L103.8,198.5 L109.4,211.0 L115.1,225.3 L120.8,240.1 L126.5,254.2 L132.2,266.8 L137.8,277.4 L143.5,286.6 L149.2,293.7 L154.9,298.9 L160.6,302.5 L166.2,305.1 L171.9,306.8 L177.6,308.2 L183.3,309.2 L189.0,310.0 L194.6,310.8 L200.3,311.5 L206.0,312.1 L211.7,312.6 L217.4,313.1 L223.0,313.6 L228.7,314.0 L234.4,314.3 L240.1,314.6 L245.8,314.9 L251.4,315.1 L257.1,315.3 L262.8,315.4 L268.5,315.5 L274.2,315.6 L279.8,315.7 L285.5,315.8 L291.2,315.8 L296.9,315.9 L302.6,315.9 L308.2,315.9 L313.9,315.9 L319.6,316.0 L325.3,316.0 L331.0,316.0 L336.6,316.0 L342.3,316.0 L348.0,316.0 L353.7,316.0 L359.4,316.0 L365.0,316.0 L370.7,316.0 L376.4,316.0 L382.1,316.0 L387.8,316.0 L393.4,316.0 L399.1,316.0 L404.8,316.0 L410.5,316.0 L416.2,316.0 L421.8,316.0 L427.5,316.0 L433.2,316.0 L438.9,316.0 L444.6,316.0 L450.2,316.0 L455.9,316.0 L461.6,316.0 L467.3,316.0 L473.0,316.0 L478.6,316.0 L484.3,316.0 L490.0,316.0" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="165.8" r="5" fill="transparent"><title>labour share 2025: 59%</title></circle>
+<circle cx="69.7" cy="166.2" r="5" fill="transparent"><title>labour share 2026: 59%</title></circle>
+<circle cx="75.4" cy="167.6" r="5" fill="transparent"><title>labour share 2027: 58%</title></circle>
+<circle cx="81.0" cy="170.3" r="5" fill="transparent"><title>labour share 2028: 57%</title></circle>
+<circle cx="86.7" cy="174.4" r="5" fill="transparent"><title>labour share 2029: 55%</title></circle>
+<circle cx="92.4" cy="180.4" r="5" fill="transparent"><title>labour share 2030: 53%</title></circle>
+<circle cx="98.1" cy="188.4" r="5" fill="transparent"><title>labour share 2031: 50%</title></circle>
+<circle cx="103.8" cy="198.5" r="5" fill="transparent"><title>labour share 2032: 46%</title></circle>
+<circle cx="109.4" cy="211.0" r="5" fill="transparent"><title>labour share 2033: 41%</title></circle>
+<circle cx="115.1" cy="225.3" r="5" fill="transparent"><title>labour share 2034: 36%</title></circle>
+<circle cx="120.8" cy="240.1" r="5" fill="transparent"><title>labour share 2035: 30%</title></circle>
+<circle cx="126.5" cy="254.2" r="5" fill="transparent"><title>labour share 2036: 24%</title></circle>
+<circle cx="132.2" cy="266.8" r="5" fill="transparent"><title>labour share 2037: 19%</title></circle>
+<circle cx="137.8" cy="277.4" r="5" fill="transparent"><title>labour share 2038: 15%</title></circle>
+<circle cx="143.5" cy="286.6" r="5" fill="transparent"><title>labour share 2039: 12%</title></circle>
+<circle cx="149.2" cy="293.7" r="5" fill="transparent"><title>labour share 2040: 9%</title></circle>
+<circle cx="154.9" cy="298.9" r="5" fill="transparent"><title>labour share 2041: 7%</title></circle>
+<circle cx="160.6" cy="302.5" r="5" fill="transparent"><title>labour share 2042: 5%</title></circle>
+<circle cx="166.2" cy="305.1" r="5" fill="transparent"><title>labour share 2043: 4%</title></circle>
+<circle cx="171.9" cy="306.8" r="5" fill="transparent"><title>labour share 2044: 4%</title></circle>
+<circle cx="177.6" cy="308.2" r="5" fill="transparent"><title>labour share 2045: 3%</title></circle>
+<circle cx="183.3" cy="309.2" r="5" fill="transparent"><title>labour share 2046: 3%</title></circle>
+<circle cx="189.0" cy="310.0" r="5" fill="transparent"><title>labour share 2047: 2%</title></circle>
+<circle cx="194.6" cy="310.8" r="5" fill="transparent"><title>labour share 2048: 2%</title></circle>
+<circle cx="200.3" cy="311.5" r="5" fill="transparent"><title>labour share 2049: 2%</title></circle>
+<circle cx="206.0" cy="312.1" r="5" fill="transparent"><title>labour share 2050: 2%</title></circle>
+<circle cx="211.7" cy="312.6" r="5" fill="transparent"><title>labour share 2051: 1%</title></circle>
+<circle cx="217.4" cy="313.1" r="5" fill="transparent"><title>labour share 2052: 1%</title></circle>
+<circle cx="223.0" cy="313.6" r="5" fill="transparent"><title>labour share 2053: 1%</title></circle>
+<circle cx="228.7" cy="314.0" r="5" fill="transparent"><title>labour share 2054: 1%</title></circle>
+<circle cx="234.4" cy="314.3" r="5" fill="transparent"><title>labour share 2055: 1%</title></circle>
+<circle cx="240.1" cy="314.6" r="5" fill="transparent"><title>labour share 2056: 1%</title></circle>
+<circle cx="245.8" cy="314.9" r="5" fill="transparent"><title>labour share 2057: 0%</title></circle>
+<circle cx="251.4" cy="315.1" r="5" fill="transparent"><title>labour share 2058: 0%</title></circle>
+<circle cx="257.1" cy="315.3" r="5" fill="transparent"><title>labour share 2059: 0%</title></circle>
+<circle cx="262.8" cy="315.4" r="5" fill="transparent"><title>labour share 2060: 0%</title></circle>
+<circle cx="268.5" cy="315.5" r="5" fill="transparent"><title>labour share 2061: 0%</title></circle>
+<circle cx="274.2" cy="315.6" r="5" fill="transparent"><title>labour share 2062: 0%</title></circle>
+<circle cx="279.8" cy="315.7" r="5" fill="transparent"><title>labour share 2063: 0%</title></circle>
+<circle cx="285.5" cy="315.8" r="5" fill="transparent"><title>labour share 2064: 0%</title></circle>
+<circle cx="291.2" cy="315.8" r="5" fill="transparent"><title>labour share 2065: 0%</title></circle>
+<circle cx="296.9" cy="315.9" r="5" fill="transparent"><title>labour share 2066: 0%</title></circle>
+<circle cx="302.6" cy="315.9" r="5" fill="transparent"><title>labour share 2067: 0%</title></circle>
+<circle cx="308.2" cy="315.9" r="5" fill="transparent"><title>labour share 2068: 0%</title></circle>
+<circle cx="313.9" cy="315.9" r="5" fill="transparent"><title>labour share 2069: 0%</title></circle>
+<circle cx="319.6" cy="316.0" r="5" fill="transparent"><title>labour share 2070: 0%</title></circle>
+<circle cx="325.3" cy="316.0" r="5" fill="transparent"><title>labour share 2071: 0%</title></circle>
+<circle cx="331.0" cy="316.0" r="5" fill="transparent"><title>labour share 2072: 0%</title></circle>
+<circle cx="336.6" cy="316.0" r="5" fill="transparent"><title>labour share 2073: 0%</title></circle>
+<circle cx="342.3" cy="316.0" r="5" fill="transparent"><title>labour share 2074: 0%</title></circle>
+<circle cx="348.0" cy="316.0" r="5" fill="transparent"><title>labour share 2075: 0%</title></circle>
 <circle cx="353.7" cy="316.0" r="5" fill="transparent"><title>labour share 2076: 0%</title></circle>
 <circle cx="359.4" cy="316.0" r="5" fill="transparent"><title>labour share 2077: 0%</title></circle>
 <circle cx="365.0" cy="316.0" r="5" fill="transparent"><title>labour share 2078: 0%</title></circle>
@@ -94,134 +94,134 @@
 <circle cx="478.6" cy="316.0" r="5" fill="transparent"><title>labour share 2098: 0%</title></circle>
 <circle cx="484.3" cy="316.0" r="5" fill="transparent"><title>labour share 2099: 0%</title></circle>
 <circle cx="490.0" cy="316.0" r="5" fill="transparent"><title>labour share 2100: 0%</title></circle>
-<path d="M64.0,305.1 L69.7,304.5 L75.4,303.0 L81.0,300.1 L86.7,295.7 L92.4,289.1 L98.1,280.1 L103.8,267.9 L109.4,252.9 L115.1,236.3 L120.8,219.5 L126.5,203.8 L132.2,190.2 L137.8,178.3 L143.5,169.0 L149.2,162.1 L154.9,157.2 L160.6,153.7 L166.2,151.1 L171.9,149.2 L177.6,147.7 L183.3,146.4 L189.0,145.4 L194.6,144.4 L200.3,143.6 L206.0,142.8 L211.7,142.1 L217.4,141.5 L223.0,141.0 L228.7,140.5 L234.4,140.0 L240.1,139.7 L245.8,139.3 L251.4,139.0 L257.1,138.8 L262.8,138.5 L268.5,138.3 L274.2,138.2 L279.8,138.0 L285.5,137.9 L291.2,137.8 L296.9,137.7 L302.6,137.7 L308.2,137.6 L313.9,137.5 L319.6,137.5 L325.3,137.5 L331.0,137.4 L336.6,137.4 L342.3,137.4 L348.0,137.4 L353.7,137.4 L359.4,137.4 L365.0,137.4 L370.7,137.4 L376.4,137.3 L382.1,137.3 L387.8,137.3 L393.4,137.3 L399.1,137.3 L404.8,137.3 L410.5,137.3 L416.2,137.3 L421.8,137.3 L427.5,137.3 L433.2,137.3 L438.9,137.3 L444.6,137.3 L450.2,137.3 L455.9,137.3 L461.6,137.3 L467.3,137.3 L473.0,137.3 L478.6,137.3 L484.3,137.3 L490.0,137.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="64.0" cy="305.1" r="5" fill="transparent"><title>AI capital share 2025: 4%</title></circle>
-<circle cx="69.7" cy="304.5" r="5" fill="transparent"><title>AI capital share 2026: 4%</title></circle>
-<circle cx="75.4" cy="303.0" r="5" fill="transparent"><title>AI capital share 2027: 5%</title></circle>
-<circle cx="81.0" cy="300.1" r="5" fill="transparent"><title>AI capital share 2028: 6%</title></circle>
-<circle cx="86.7" cy="295.7" r="5" fill="transparent"><title>AI capital share 2029: 8%</title></circle>
-<circle cx="92.4" cy="289.1" r="5" fill="transparent"><title>AI capital share 2030: 11%</title></circle>
-<circle cx="98.1" cy="280.1" r="5" fill="transparent"><title>AI capital share 2031: 14%</title></circle>
-<circle cx="103.8" cy="267.9" r="5" fill="transparent"><title>AI capital share 2032: 19%</title></circle>
-<circle cx="109.4" cy="252.9" r="5" fill="transparent"><title>AI capital share 2033: 25%</title></circle>
-<circle cx="115.1" cy="236.3" r="5" fill="transparent"><title>AI capital share 2034: 31%</title></circle>
-<circle cx="120.8" cy="219.5" r="5" fill="transparent"><title>AI capital share 2035: 38%</title></circle>
-<circle cx="126.5" cy="203.8" r="5" fill="transparent"><title>AI capital share 2036: 44%</title></circle>
-<circle cx="132.2" cy="190.2" r="5" fill="transparent"><title>AI capital share 2037: 49%</title></circle>
-<circle cx="137.8" cy="178.3" r="5" fill="transparent"><title>AI capital share 2038: 54%</title></circle>
-<circle cx="143.5" cy="169.0" r="5" fill="transparent"><title>AI capital share 2039: 58%</title></circle>
-<circle cx="149.2" cy="162.1" r="5" fill="transparent"><title>AI capital share 2040: 60%</title></circle>
-<circle cx="154.9" cy="157.2" r="5" fill="transparent"><title>AI capital share 2041: 62%</title></circle>
-<circle cx="160.6" cy="153.7" r="5" fill="transparent"><title>AI capital share 2042: 64%</title></circle>
-<circle cx="166.2" cy="151.1" r="5" fill="transparent"><title>AI capital share 2043: 65%</title></circle>
-<circle cx="171.9" cy="149.2" r="5" fill="transparent"><title>AI capital share 2044: 65%</title></circle>
-<circle cx="177.6" cy="147.7" r="5" fill="transparent"><title>AI capital share 2045: 66%</title></circle>
-<circle cx="183.3" cy="146.4" r="5" fill="transparent"><title>AI capital share 2046: 66%</title></circle>
-<circle cx="189.0" cy="145.4" r="5" fill="transparent"><title>AI capital share 2047: 67%</title></circle>
-<circle cx="194.6" cy="144.4" r="5" fill="transparent"><title>AI capital share 2048: 67%</title></circle>
-<circle cx="200.3" cy="143.6" r="5" fill="transparent"><title>AI capital share 2049: 68%</title></circle>
-<circle cx="206.0" cy="142.8" r="5" fill="transparent"><title>AI capital share 2050: 68%</title></circle>
-<circle cx="211.7" cy="142.1" r="5" fill="transparent"><title>AI capital share 2051: 68%</title></circle>
-<circle cx="217.4" cy="141.5" r="5" fill="transparent"><title>AI capital share 2052: 68%</title></circle>
-<circle cx="223.0" cy="141.0" r="5" fill="transparent"><title>AI capital share 2053: 69%</title></circle>
-<circle cx="228.7" cy="140.5" r="5" fill="transparent"><title>AI capital share 2054: 69%</title></circle>
-<circle cx="234.4" cy="140.0" r="5" fill="transparent"><title>AI capital share 2055: 69%</title></circle>
-<circle cx="240.1" cy="139.7" r="5" fill="transparent"><title>AI capital share 2056: 69%</title></circle>
-<circle cx="245.8" cy="139.3" r="5" fill="transparent"><title>AI capital share 2057: 69%</title></circle>
-<circle cx="251.4" cy="139.0" r="5" fill="transparent"><title>AI capital share 2058: 69%</title></circle>
-<circle cx="257.1" cy="138.8" r="5" fill="transparent"><title>AI capital share 2059: 69%</title></circle>
-<circle cx="262.8" cy="138.5" r="5" fill="transparent"><title>AI capital share 2060: 70%</title></circle>
-<circle cx="268.5" cy="138.3" r="5" fill="transparent"><title>AI capital share 2061: 70%</title></circle>
-<circle cx="274.2" cy="138.2" r="5" fill="transparent"><title>AI capital share 2062: 70%</title></circle>
-<circle cx="279.8" cy="138.0" r="5" fill="transparent"><title>AI capital share 2063: 70%</title></circle>
-<circle cx="285.5" cy="137.9" r="5" fill="transparent"><title>AI capital share 2064: 70%</title></circle>
-<circle cx="291.2" cy="137.8" r="5" fill="transparent"><title>AI capital share 2065: 70%</title></circle>
-<circle cx="296.9" cy="137.7" r="5" fill="transparent"><title>AI capital share 2066: 70%</title></circle>
-<circle cx="302.6" cy="137.7" r="5" fill="transparent"><title>AI capital share 2067: 70%</title></circle>
-<circle cx="308.2" cy="137.6" r="5" fill="transparent"><title>AI capital share 2068: 70%</title></circle>
-<circle cx="313.9" cy="137.5" r="5" fill="transparent"><title>AI capital share 2069: 70%</title></circle>
-<circle cx="319.6" cy="137.5" r="5" fill="transparent"><title>AI capital share 2070: 70%</title></circle>
-<circle cx="325.3" cy="137.5" r="5" fill="transparent"><title>AI capital share 2071: 70%</title></circle>
-<circle cx="331.0" cy="137.4" r="5" fill="transparent"><title>AI capital share 2072: 70%</title></circle>
-<circle cx="336.6" cy="137.4" r="5" fill="transparent"><title>AI capital share 2073: 70%</title></circle>
-<circle cx="342.3" cy="137.4" r="5" fill="transparent"><title>AI capital share 2074: 70%</title></circle>
-<circle cx="348.0" cy="137.4" r="5" fill="transparent"><title>AI capital share 2075: 70%</title></circle>
-<circle cx="353.7" cy="137.4" r="5" fill="transparent"><title>AI capital share 2076: 70%</title></circle>
-<circle cx="359.4" cy="137.4" r="5" fill="transparent"><title>AI capital share 2077: 70%</title></circle>
-<circle cx="365.0" cy="137.4" r="5" fill="transparent"><title>AI capital share 2078: 70%</title></circle>
-<circle cx="370.7" cy="137.4" r="5" fill="transparent"><title>AI capital share 2079: 70%</title></circle>
-<circle cx="376.4" cy="137.3" r="5" fill="transparent"><title>AI capital share 2080: 70%</title></circle>
-<circle cx="382.1" cy="137.3" r="5" fill="transparent"><title>AI capital share 2081: 70%</title></circle>
-<circle cx="387.8" cy="137.3" r="5" fill="transparent"><title>AI capital share 2082: 70%</title></circle>
-<circle cx="393.4" cy="137.3" r="5" fill="transparent"><title>AI capital share 2083: 70%</title></circle>
-<circle cx="399.1" cy="137.3" r="5" fill="transparent"><title>AI capital share 2084: 70%</title></circle>
-<circle cx="404.8" cy="137.3" r="5" fill="transparent"><title>AI capital share 2085: 70%</title></circle>
-<circle cx="410.5" cy="137.3" r="5" fill="transparent"><title>AI capital share 2086: 70%</title></circle>
-<circle cx="416.2" cy="137.3" r="5" fill="transparent"><title>AI capital share 2087: 70%</title></circle>
-<circle cx="421.8" cy="137.3" r="5" fill="transparent"><title>AI capital share 2088: 70%</title></circle>
-<circle cx="427.5" cy="137.3" r="5" fill="transparent"><title>AI capital share 2089: 70%</title></circle>
-<circle cx="433.2" cy="137.3" r="5" fill="transparent"><title>AI capital share 2090: 70%</title></circle>
-<circle cx="438.9" cy="137.3" r="5" fill="transparent"><title>AI capital share 2091: 70%</title></circle>
-<circle cx="444.6" cy="137.3" r="5" fill="transparent"><title>AI capital share 2092: 70%</title></circle>
-<circle cx="450.2" cy="137.3" r="5" fill="transparent"><title>AI capital share 2093: 70%</title></circle>
-<circle cx="455.9" cy="137.3" r="5" fill="transparent"><title>AI capital share 2094: 70%</title></circle>
-<circle cx="461.6" cy="137.3" r="5" fill="transparent"><title>AI capital share 2095: 70%</title></circle>
-<circle cx="467.3" cy="137.3" r="5" fill="transparent"><title>AI capital share 2096: 70%</title></circle>
-<circle cx="473.0" cy="137.3" r="5" fill="transparent"><title>AI capital share 2097: 70%</title></circle>
-<circle cx="478.6" cy="137.3" r="5" fill="transparent"><title>AI capital share 2098: 70%</title></circle>
-<circle cx="484.3" cy="137.3" r="5" fill="transparent"><title>AI capital share 2099: 70%</title></circle>
-<circle cx="490.0" cy="137.3" r="5" fill="transparent"><title>AI capital share 2100: 70%</title></circle>
-<path d="M64.0,277.7 L69.7,276.5 L75.4,273.2 L81.0,267.4 L86.7,258.5 L92.4,246.2 L98.1,230.6 L103.8,212.1 L109.4,192.1 L115.1,171.7 L120.8,152.5 L126.5,135.3 L132.2,120.9 L137.8,109.4 L143.5,100.6 L149.2,94.0 L154.9,89.0 L160.6,85.1 L166.2,82.1 L171.9,79.5 L177.6,77.3 L183.3,75.4 L189.0,73.7 L194.6,72.1 L200.3,70.8 L206.0,69.5 L211.7,68.4 L217.4,67.4 L223.0,66.5 L228.7,65.7 L234.4,65.0 L240.1,64.3 L245.8,63.8 L251.4,63.3 L257.1,62.9 L262.8,62.6 L268.5,62.3 L274.2,62.0 L279.8,61.8 L285.5,61.6 L291.2,61.5 L296.9,61.3 L302.6,61.2 L308.2,61.1 L313.9,61.1 L319.6,61.0 L325.3,61.0 L331.0,60.9 L336.6,60.9 L342.3,60.9 L348.0,60.8 L353.7,60.8 L359.4,60.8 L365.0,60.8 L370.7,60.8 L376.4,60.8 L382.1,60.8 L387.8,60.8 L393.4,60.8 L399.1,60.8 L404.8,60.8 L410.5,60.8 L416.2,60.8 L421.8,60.8 L427.5,60.8 L433.2,60.8 L438.9,60.8 L444.6,60.8 L450.2,60.8 L455.9,60.8 L461.6,60.8 L467.3,60.8 L473.0,60.8 L478.6,60.8 L484.3,60.8 L490.0,60.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="64.0" cy="277.7" r="5" fill="transparent"><title>automated (routine) 2025: 15%</title></circle>
-<circle cx="69.7" cy="276.5" r="5" fill="transparent"><title>automated (routine) 2026: 15%</title></circle>
-<circle cx="75.4" cy="273.2" r="5" fill="transparent"><title>automated (routine) 2027: 17%</title></circle>
-<circle cx="81.0" cy="267.4" r="5" fill="transparent"><title>automated (routine) 2028: 19%</title></circle>
-<circle cx="86.7" cy="258.5" r="5" fill="transparent"><title>automated (routine) 2029: 23%</title></circle>
-<circle cx="92.4" cy="246.2" r="5" fill="transparent"><title>automated (routine) 2030: 27%</title></circle>
-<circle cx="98.1" cy="230.6" r="5" fill="transparent"><title>automated (routine) 2031: 33%</title></circle>
-<circle cx="103.8" cy="212.1" r="5" fill="transparent"><title>automated (routine) 2032: 41%</title></circle>
-<circle cx="109.4" cy="192.1" r="5" fill="transparent"><title>automated (routine) 2033: 49%</title></circle>
-<circle cx="115.1" cy="171.7" r="5" fill="transparent"><title>automated (routine) 2034: 57%</title></circle>
-<circle cx="120.8" cy="152.5" r="5" fill="transparent"><title>automated (routine) 2035: 64%</title></circle>
-<circle cx="126.5" cy="135.3" r="5" fill="transparent"><title>automated (routine) 2036: 71%</title></circle>
-<circle cx="132.2" cy="120.9" r="5" fill="transparent"><title>automated (routine) 2037: 76%</title></circle>
-<circle cx="137.8" cy="109.4" r="5" fill="transparent"><title>automated (routine) 2038: 81%</title></circle>
-<circle cx="143.5" cy="100.6" r="5" fill="transparent"><title>automated (routine) 2039: 84%</title></circle>
-<circle cx="149.2" cy="94.0" r="5" fill="transparent"><title>automated (routine) 2040: 87%</title></circle>
-<circle cx="154.9" cy="89.0" r="5" fill="transparent"><title>automated (routine) 2041: 89%</title></circle>
-<circle cx="160.6" cy="85.1" r="5" fill="transparent"><title>automated (routine) 2042: 90%</title></circle>
-<circle cx="166.2" cy="82.1" r="5" fill="transparent"><title>automated (routine) 2043: 92%</title></circle>
-<circle cx="171.9" cy="79.5" r="5" fill="transparent"><title>automated (routine) 2044: 93%</title></circle>
-<circle cx="177.6" cy="77.3" r="5" fill="transparent"><title>automated (routine) 2045: 94%</title></circle>
-<circle cx="183.3" cy="75.4" r="5" fill="transparent"><title>automated (routine) 2046: 94%</title></circle>
-<circle cx="189.0" cy="73.7" r="5" fill="transparent"><title>automated (routine) 2047: 95%</title></circle>
+<path d="M64.0,304.3 L69.7,303.9 L75.4,302.4 L81.0,299.7 L86.7,295.5 L92.4,289.4 L98.1,281.3 L103.8,271.1 L109.4,258.3 L115.1,243.7 L120.8,228.7 L126.5,214.3 L132.2,201.6 L137.8,190.8 L143.5,181.5 L149.2,174.2 L154.9,169.0 L160.6,165.3 L166.2,162.7 L171.9,160.9 L177.6,159.5 L183.3,158.5 L189.0,157.6 L194.6,156.9 L200.3,156.2 L206.0,155.6 L211.7,155.0 L217.4,154.5 L223.0,154.0 L228.7,153.6 L234.4,153.3 L240.1,153.0 L245.8,152.7 L251.4,152.5 L257.1,152.3 L262.8,152.2 L268.5,152.0 L274.2,151.9 L279.8,151.9 L285.5,151.8 L291.2,151.7 L296.9,151.7 L302.6,151.7 L308.2,151.6 L313.9,151.6 L319.6,151.6 L325.3,151.6 L331.0,151.6 L336.6,151.6 L342.3,151.6 L348.0,151.6 L353.7,151.6 L359.4,151.6 L365.0,151.6 L370.7,151.6 L376.4,151.6 L382.1,151.6 L387.8,151.6 L393.4,151.6 L399.1,151.6 L404.8,151.6 L410.5,151.6 L416.2,151.6 L421.8,151.6 L427.5,151.6 L433.2,151.6 L438.9,151.6 L444.6,151.6 L450.2,151.6 L455.9,151.6 L461.6,151.6 L467.3,151.6 L473.0,151.6 L478.6,151.6 L484.3,151.6 L490.0,151.6" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="304.3" r="5" fill="transparent"><title>AI capital share 2025: 5%</title></circle>
+<circle cx="69.7" cy="303.9" r="5" fill="transparent"><title>AI capital share 2026: 5%</title></circle>
+<circle cx="75.4" cy="302.4" r="5" fill="transparent"><title>AI capital share 2027: 5%</title></circle>
+<circle cx="81.0" cy="299.7" r="5" fill="transparent"><title>AI capital share 2028: 6%</title></circle>
+<circle cx="86.7" cy="295.5" r="5" fill="transparent"><title>AI capital share 2029: 8%</title></circle>
+<circle cx="92.4" cy="289.4" r="5" fill="transparent"><title>AI capital share 2030: 10%</title></circle>
+<circle cx="98.1" cy="281.3" r="5" fill="transparent"><title>AI capital share 2031: 14%</title></circle>
+<circle cx="103.8" cy="271.1" r="5" fill="transparent"><title>AI capital share 2032: 18%</title></circle>
+<circle cx="109.4" cy="258.3" r="5" fill="transparent"><title>AI capital share 2033: 23%</title></circle>
+<circle cx="115.1" cy="243.7" r="5" fill="transparent"><title>AI capital share 2034: 28%</title></circle>
+<circle cx="120.8" cy="228.7" r="5" fill="transparent"><title>AI capital share 2035: 34%</title></circle>
+<circle cx="126.5" cy="214.3" r="5" fill="transparent"><title>AI capital share 2036: 40%</title></circle>
+<circle cx="132.2" cy="201.6" r="5" fill="transparent"><title>AI capital share 2037: 45%</title></circle>
+<circle cx="137.8" cy="190.8" r="5" fill="transparent"><title>AI capital share 2038: 49%</title></circle>
+<circle cx="143.5" cy="181.5" r="5" fill="transparent"><title>AI capital share 2039: 53%</title></circle>
+<circle cx="149.2" cy="174.2" r="5" fill="transparent"><title>AI capital share 2040: 56%</title></circle>
+<circle cx="154.9" cy="169.0" r="5" fill="transparent"><title>AI capital share 2041: 58%</title></circle>
+<circle cx="160.6" cy="165.3" r="5" fill="transparent"><title>AI capital share 2042: 59%</title></circle>
+<circle cx="166.2" cy="162.7" r="5" fill="transparent"><title>AI capital share 2043: 60%</title></circle>
+<circle cx="171.9" cy="160.9" r="5" fill="transparent"><title>AI capital share 2044: 61%</title></circle>
+<circle cx="177.6" cy="159.5" r="5" fill="transparent"><title>AI capital share 2045: 61%</title></circle>
+<circle cx="183.3" cy="158.5" r="5" fill="transparent"><title>AI capital share 2046: 62%</title></circle>
+<circle cx="189.0" cy="157.6" r="5" fill="transparent"><title>AI capital share 2047: 62%</title></circle>
+<circle cx="194.6" cy="156.9" r="5" fill="transparent"><title>AI capital share 2048: 62%</title></circle>
+<circle cx="200.3" cy="156.2" r="5" fill="transparent"><title>AI capital share 2049: 63%</title></circle>
+<circle cx="206.0" cy="155.6" r="5" fill="transparent"><title>AI capital share 2050: 63%</title></circle>
+<circle cx="211.7" cy="155.0" r="5" fill="transparent"><title>AI capital share 2051: 63%</title></circle>
+<circle cx="217.4" cy="154.5" r="5" fill="transparent"><title>AI capital share 2052: 63%</title></circle>
+<circle cx="223.0" cy="154.0" r="5" fill="transparent"><title>AI capital share 2053: 63%</title></circle>
+<circle cx="228.7" cy="153.6" r="5" fill="transparent"><title>AI capital share 2054: 64%</title></circle>
+<circle cx="234.4" cy="153.3" r="5" fill="transparent"><title>AI capital share 2055: 64%</title></circle>
+<circle cx="240.1" cy="153.0" r="5" fill="transparent"><title>AI capital share 2056: 64%</title></circle>
+<circle cx="245.8" cy="152.7" r="5" fill="transparent"><title>AI capital share 2057: 64%</title></circle>
+<circle cx="251.4" cy="152.5" r="5" fill="transparent"><title>AI capital share 2058: 64%</title></circle>
+<circle cx="257.1" cy="152.3" r="5" fill="transparent"><title>AI capital share 2059: 64%</title></circle>
+<circle cx="262.8" cy="152.2" r="5" fill="transparent"><title>AI capital share 2060: 64%</title></circle>
+<circle cx="268.5" cy="152.0" r="5" fill="transparent"><title>AI capital share 2061: 64%</title></circle>
+<circle cx="274.2" cy="151.9" r="5" fill="transparent"><title>AI capital share 2062: 64%</title></circle>
+<circle cx="279.8" cy="151.9" r="5" fill="transparent"><title>AI capital share 2063: 64%</title></circle>
+<circle cx="285.5" cy="151.8" r="5" fill="transparent"><title>AI capital share 2064: 64%</title></circle>
+<circle cx="291.2" cy="151.7" r="5" fill="transparent"><title>AI capital share 2065: 64%</title></circle>
+<circle cx="296.9" cy="151.7" r="5" fill="transparent"><title>AI capital share 2066: 64%</title></circle>
+<circle cx="302.6" cy="151.7" r="5" fill="transparent"><title>AI capital share 2067: 64%</title></circle>
+<circle cx="308.2" cy="151.6" r="5" fill="transparent"><title>AI capital share 2068: 64%</title></circle>
+<circle cx="313.9" cy="151.6" r="5" fill="transparent"><title>AI capital share 2069: 64%</title></circle>
+<circle cx="319.6" cy="151.6" r="5" fill="transparent"><title>AI capital share 2070: 64%</title></circle>
+<circle cx="325.3" cy="151.6" r="5" fill="transparent"><title>AI capital share 2071: 64%</title></circle>
+<circle cx="331.0" cy="151.6" r="5" fill="transparent"><title>AI capital share 2072: 64%</title></circle>
+<circle cx="336.6" cy="151.6" r="5" fill="transparent"><title>AI capital share 2073: 64%</title></circle>
+<circle cx="342.3" cy="151.6" r="5" fill="transparent"><title>AI capital share 2074: 64%</title></circle>
+<circle cx="348.0" cy="151.6" r="5" fill="transparent"><title>AI capital share 2075: 64%</title></circle>
+<circle cx="353.7" cy="151.6" r="5" fill="transparent"><title>AI capital share 2076: 64%</title></circle>
+<circle cx="359.4" cy="151.6" r="5" fill="transparent"><title>AI capital share 2077: 64%</title></circle>
+<circle cx="365.0" cy="151.6" r="5" fill="transparent"><title>AI capital share 2078: 64%</title></circle>
+<circle cx="370.7" cy="151.6" r="5" fill="transparent"><title>AI capital share 2079: 64%</title></circle>
+<circle cx="376.4" cy="151.6" r="5" fill="transparent"><title>AI capital share 2080: 64%</title></circle>
+<circle cx="382.1" cy="151.6" r="5" fill="transparent"><title>AI capital share 2081: 64%</title></circle>
+<circle cx="387.8" cy="151.6" r="5" fill="transparent"><title>AI capital share 2082: 64%</title></circle>
+<circle cx="393.4" cy="151.6" r="5" fill="transparent"><title>AI capital share 2083: 64%</title></circle>
+<circle cx="399.1" cy="151.6" r="5" fill="transparent"><title>AI capital share 2084: 64%</title></circle>
+<circle cx="404.8" cy="151.6" r="5" fill="transparent"><title>AI capital share 2085: 64%</title></circle>
+<circle cx="410.5" cy="151.6" r="5" fill="transparent"><title>AI capital share 2086: 64%</title></circle>
+<circle cx="416.2" cy="151.6" r="5" fill="transparent"><title>AI capital share 2087: 64%</title></circle>
+<circle cx="421.8" cy="151.6" r="5" fill="transparent"><title>AI capital share 2088: 64%</title></circle>
+<circle cx="427.5" cy="151.6" r="5" fill="transparent"><title>AI capital share 2089: 64%</title></circle>
+<circle cx="433.2" cy="151.6" r="5" fill="transparent"><title>AI capital share 2090: 64%</title></circle>
+<circle cx="438.9" cy="151.6" r="5" fill="transparent"><title>AI capital share 2091: 64%</title></circle>
+<circle cx="444.6" cy="151.6" r="5" fill="transparent"><title>AI capital share 2092: 64%</title></circle>
+<circle cx="450.2" cy="151.6" r="5" fill="transparent"><title>AI capital share 2093: 64%</title></circle>
+<circle cx="455.9" cy="151.6" r="5" fill="transparent"><title>AI capital share 2094: 64%</title></circle>
+<circle cx="461.6" cy="151.6" r="5" fill="transparent"><title>AI capital share 2095: 64%</title></circle>
+<circle cx="467.3" cy="151.6" r="5" fill="transparent"><title>AI capital share 2096: 64%</title></circle>
+<circle cx="473.0" cy="151.6" r="5" fill="transparent"><title>AI capital share 2097: 64%</title></circle>
+<circle cx="478.6" cy="151.6" r="5" fill="transparent"><title>AI capital share 2098: 64%</title></circle>
+<circle cx="484.3" cy="151.6" r="5" fill="transparent"><title>AI capital share 2099: 64%</title></circle>
+<circle cx="490.0" cy="151.6" r="5" fill="transparent"><title>AI capital share 2100: 64%</title></circle>
+<path d="M64.0,270.7 L69.7,269.6 L75.4,266.5 L81.0,261.1 L86.7,252.7 L92.4,241.0 L98.1,226.0 L103.8,208.2 L109.4,188.8 L115.1,169.1 L120.8,150.4 L126.5,133.6 L132.2,119.2 L137.8,107.5 L143.5,98.4 L149.2,91.7 L154.9,86.8 L160.6,83.3 L166.2,80.7 L171.9,78.6 L177.6,76.8 L183.3,75.1 L189.0,73.6 L194.6,72.1 L200.3,70.8 L206.0,69.4 L211.7,68.2 L217.4,67.1 L223.0,66.1 L228.7,65.2 L234.4,64.4 L240.1,63.7 L245.8,63.1 L251.4,62.7 L257.1,62.3 L262.8,61.9 L268.5,61.7 L274.2,61.5 L279.8,61.3 L285.5,61.2 L291.2,61.1 L296.9,61.0 L302.6,60.9 L308.2,60.9 L313.9,60.9 L319.6,60.8 L325.3,60.8 L331.0,60.8 L336.6,60.8 L342.3,60.8 L348.0,60.8 L353.7,60.8 L359.4,60.8 L365.0,60.8 L370.7,60.8 L376.4,60.8 L382.1,60.8 L387.8,60.8 L393.4,60.8 L399.1,60.8 L404.8,60.8 L410.5,60.8 L416.2,60.8 L421.8,60.8 L427.5,60.8 L433.2,60.8 L438.9,60.8 L444.6,60.8 L450.2,60.8 L455.9,60.8 L461.6,60.8 L467.3,60.8 L473.0,60.8 L478.6,60.8 L484.3,60.8 L490.0,60.8" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="270.7" r="5" fill="transparent"><title>automated (routine) 2025: 18%</title></circle>
+<circle cx="69.7" cy="269.6" r="5" fill="transparent"><title>automated (routine) 2026: 18%</title></circle>
+<circle cx="75.4" cy="266.5" r="5" fill="transparent"><title>automated (routine) 2027: 19%</title></circle>
+<circle cx="81.0" cy="261.1" r="5" fill="transparent"><title>automated (routine) 2028: 22%</title></circle>
+<circle cx="86.7" cy="252.7" r="5" fill="transparent"><title>automated (routine) 2029: 25%</title></circle>
+<circle cx="92.4" cy="241.0" r="5" fill="transparent"><title>automated (routine) 2030: 29%</title></circle>
+<circle cx="98.1" cy="226.0" r="5" fill="transparent"><title>automated (routine) 2031: 35%</title></circle>
+<circle cx="103.8" cy="208.2" r="5" fill="transparent"><title>automated (routine) 2032: 42%</title></circle>
+<circle cx="109.4" cy="188.8" r="5" fill="transparent"><title>automated (routine) 2033: 50%</title></circle>
+<circle cx="115.1" cy="169.1" r="5" fill="transparent"><title>automated (routine) 2034: 58%</title></circle>
+<circle cx="120.8" cy="150.4" r="5" fill="transparent"><title>automated (routine) 2035: 65%</title></circle>
+<circle cx="126.5" cy="133.6" r="5" fill="transparent"><title>automated (routine) 2036: 71%</title></circle>
+<circle cx="132.2" cy="119.2" r="5" fill="transparent"><title>automated (routine) 2037: 77%</title></circle>
+<circle cx="137.8" cy="107.5" r="5" fill="transparent"><title>automated (routine) 2038: 82%</title></circle>
+<circle cx="143.5" cy="98.4" r="5" fill="transparent"><title>automated (routine) 2039: 85%</title></circle>
+<circle cx="149.2" cy="91.7" r="5" fill="transparent"><title>automated (routine) 2040: 88%</title></circle>
+<circle cx="154.9" cy="86.8" r="5" fill="transparent"><title>automated (routine) 2041: 90%</title></circle>
+<circle cx="160.6" cy="83.3" r="5" fill="transparent"><title>automated (routine) 2042: 91%</title></circle>
+<circle cx="166.2" cy="80.7" r="5" fill="transparent"><title>automated (routine) 2043: 92%</title></circle>
+<circle cx="171.9" cy="78.6" r="5" fill="transparent"><title>automated (routine) 2044: 93%</title></circle>
+<circle cx="177.6" cy="76.8" r="5" fill="transparent"><title>automated (routine) 2045: 94%</title></circle>
+<circle cx="183.3" cy="75.1" r="5" fill="transparent"><title>automated (routine) 2046: 94%</title></circle>
+<circle cx="189.0" cy="73.6" r="5" fill="transparent"><title>automated (routine) 2047: 95%</title></circle>
 <circle cx="194.6" cy="72.1" r="5" fill="transparent"><title>automated (routine) 2048: 96%</title></circle>
 <circle cx="200.3" cy="70.8" r="5" fill="transparent"><title>automated (routine) 2049: 96%</title></circle>
-<circle cx="206.0" cy="69.5" r="5" fill="transparent"><title>automated (routine) 2050: 97%</title></circle>
-<circle cx="211.7" cy="68.4" r="5" fill="transparent"><title>automated (routine) 2051: 97%</title></circle>
-<circle cx="217.4" cy="67.4" r="5" fill="transparent"><title>automated (routine) 2052: 97%</title></circle>
-<circle cx="223.0" cy="66.5" r="5" fill="transparent"><title>automated (routine) 2053: 98%</title></circle>
-<circle cx="228.7" cy="65.7" r="5" fill="transparent"><title>automated (routine) 2054: 98%</title></circle>
-<circle cx="234.4" cy="65.0" r="5" fill="transparent"><title>automated (routine) 2055: 98%</title></circle>
-<circle cx="240.1" cy="64.3" r="5" fill="transparent"><title>automated (routine) 2056: 99%</title></circle>
-<circle cx="245.8" cy="63.8" r="5" fill="transparent"><title>automated (routine) 2057: 99%</title></circle>
-<circle cx="251.4" cy="63.3" r="5" fill="transparent"><title>automated (routine) 2058: 99%</title></circle>
-<circle cx="257.1" cy="62.9" r="5" fill="transparent"><title>automated (routine) 2059: 99%</title></circle>
-<circle cx="262.8" cy="62.6" r="5" fill="transparent"><title>automated (routine) 2060: 99%</title></circle>
-<circle cx="268.5" cy="62.3" r="5" fill="transparent"><title>automated (routine) 2061: 99%</title></circle>
-<circle cx="274.2" cy="62.0" r="5" fill="transparent"><title>automated (routine) 2062: 100%</title></circle>
-<circle cx="279.8" cy="61.8" r="5" fill="transparent"><title>automated (routine) 2063: 100%</title></circle>
-<circle cx="285.5" cy="61.6" r="5" fill="transparent"><title>automated (routine) 2064: 100%</title></circle>
-<circle cx="291.2" cy="61.5" r="5" fill="transparent"><title>automated (routine) 2065: 100%</title></circle>
-<circle cx="296.9" cy="61.3" r="5" fill="transparent"><title>automated (routine) 2066: 100%</title></circle>
-<circle cx="302.6" cy="61.2" r="5" fill="transparent"><title>automated (routine) 2067: 100%</title></circle>
-<circle cx="308.2" cy="61.1" r="5" fill="transparent"><title>automated (routine) 2068: 100%</title></circle>
-<circle cx="313.9" cy="61.1" r="5" fill="transparent"><title>automated (routine) 2069: 100%</title></circle>
-<circle cx="319.6" cy="61.0" r="5" fill="transparent"><title>automated (routine) 2070: 100%</title></circle>
-<circle cx="325.3" cy="61.0" r="5" fill="transparent"><title>automated (routine) 2071: 100%</title></circle>
-<circle cx="331.0" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2072: 100%</title></circle>
-<circle cx="336.6" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2073: 100%</title></circle>
-<circle cx="342.3" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2074: 100%</title></circle>
+<circle cx="206.0" cy="69.4" r="5" fill="transparent"><title>automated (routine) 2050: 97%</title></circle>
+<circle cx="211.7" cy="68.2" r="5" fill="transparent"><title>automated (routine) 2051: 97%</title></circle>
+<circle cx="217.4" cy="67.1" r="5" fill="transparent"><title>automated (routine) 2052: 98%</title></circle>
+<circle cx="223.0" cy="66.1" r="5" fill="transparent"><title>automated (routine) 2053: 98%</title></circle>
+<circle cx="228.7" cy="65.2" r="5" fill="transparent"><title>automated (routine) 2054: 98%</title></circle>
+<circle cx="234.4" cy="64.4" r="5" fill="transparent"><title>automated (routine) 2055: 99%</title></circle>
+<circle cx="240.1" cy="63.7" r="5" fill="transparent"><title>automated (routine) 2056: 99%</title></circle>
+<circle cx="245.8" cy="63.1" r="5" fill="transparent"><title>automated (routine) 2057: 99%</title></circle>
+<circle cx="251.4" cy="62.7" r="5" fill="transparent"><title>automated (routine) 2058: 99%</title></circle>
+<circle cx="257.1" cy="62.3" r="5" fill="transparent"><title>automated (routine) 2059: 99%</title></circle>
+<circle cx="262.8" cy="61.9" r="5" fill="transparent"><title>automated (routine) 2060: 100%</title></circle>
+<circle cx="268.5" cy="61.7" r="5" fill="transparent"><title>automated (routine) 2061: 100%</title></circle>
+<circle cx="274.2" cy="61.5" r="5" fill="transparent"><title>automated (routine) 2062: 100%</title></circle>
+<circle cx="279.8" cy="61.3" r="5" fill="transparent"><title>automated (routine) 2063: 100%</title></circle>
+<circle cx="285.5" cy="61.2" r="5" fill="transparent"><title>automated (routine) 2064: 100%</title></circle>
+<circle cx="291.2" cy="61.1" r="5" fill="transparent"><title>automated (routine) 2065: 100%</title></circle>
+<circle cx="296.9" cy="61.0" r="5" fill="transparent"><title>automated (routine) 2066: 100%</title></circle>
+<circle cx="302.6" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2067: 100%</title></circle>
+<circle cx="308.2" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2068: 100%</title></circle>
+<circle cx="313.9" cy="60.9" r="5" fill="transparent"><title>automated (routine) 2069: 100%</title></circle>
+<circle cx="319.6" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2070: 100%</title></circle>
+<circle cx="325.3" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2071: 100%</title></circle>
+<circle cx="331.0" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2072: 100%</title></circle>
+<circle cx="336.6" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2073: 100%</title></circle>
+<circle cx="342.3" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2074: 100%</title></circle>
 <circle cx="348.0" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2075: 100%</title></circle>
 <circle cx="353.7" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2076: 100%</title></circle>
 <circle cx="359.4" cy="60.8" r="5" fill="transparent"><title>automated (routine) 2077: 100%</title></circle>
@@ -251,9 +251,9 @@
 <circle cx="490.0" cy="60.8" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
 <line x1="500" x2="514" y1="60.8" y2="60.8" stroke="#1baf7a" stroke-width="2" stroke-linecap="round"/>
 <text x="520" y="64.8" font-size="11.5" fill="#0b0b0b">automated (routine)</text>
-<circle cx="490.0" cy="137.3" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
-<line x1="500" x2="514" y1="137.3" y2="137.3" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
-<text x="520" y="141.3" font-size="11.5" fill="#0b0b0b">AI capital share</text>
+<circle cx="490.0" cy="151.6" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="151.6" y2="151.6" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<text x="520" y="155.6" font-size="11.5" fill="#0b0b0b">AI capital share</text>
 <circle cx="490.0" cy="316.0" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
 <line x1="500" x2="514" y1="316.0" y2="316.0" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/>
 <text x="520" y="320.0" font-size="11.5" fill="#0b0b0b">labour share</text>

@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="system-ui, -apple-system, Segoe UI, Inter, sans-serif" role="img" aria-label="Back-test: change of the labour share since 1980">
+<rect width="640" height="360" fill="#fcfcfb"/>
+<text x="64" y="20" font-size="15" font-weight="600" fill="#0b0b0b">Back-test: change of the labour share since 1980</text>
+<text x="64" y="37" font-size="11.5" fill="#52514e">US; dashed: data; model from 1980 with the observed ICT price and stock</text>
+<line x1="64" x2="490" y1="308.2" y2="308.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="312.2" font-size="11" fill="#52514e" text-anchor="end">-0.15</text>
+<line x1="64" x2="490" y1="233.5" y2="233.5" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="237.5" font-size="11" fill="#52514e" text-anchor="end">-0.1</text>
+<line x1="64" x2="490" y1="158.8" y2="158.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="162.8" font-size="11" fill="#52514e" text-anchor="end">-0.05</text>
+<line x1="64" x2="490" y1="84.1" y2="84.1" stroke="#e4e3df" stroke-width="1"/>
+<text x="56" y="88.1" font-size="11" fill="#52514e" text-anchor="end">-0</text>
+<text x="64.0" y="334" font-size="11" fill="#52514e" text-anchor="middle">1980</text>
+<text x="160.8" y="334" font-size="11" fill="#52514e" text-anchor="middle">1990</text>
+<text x="257.6" y="334" font-size="11" fill="#52514e" text-anchor="middle">2000</text>
+<text x="354.5" y="334" font-size="11" fill="#52514e" text-anchor="middle">2010</text>
+<text x="451.3" y="334" font-size="11" fill="#52514e" text-anchor="middle">2020</text>
+<line x1="64" x2="490" y1="316" y2="316" stroke="#52514e" stroke-width="1"/>
+<path d="M64.0,84.1 L73.7,99.2 L83.4,95.4 L93.0,114.7 L102.7,117.5 L112.4,117.0 L122.1,108.9 L131.8,96.6 L141.5,89.6 L151.1,102.7 L160.8,97.7 L170.5,97.9 L180.2,90.5 L189.9,99.2 L199.5,108.6 L209.2,109.4 L218.9,109.8 L228.6,106.1 L238.3,86.1 L248.0,81.7 L257.6,64.9 L267.3,60.2 L277.0,75.5 L286.7,88.2 L296.4,95.1 L306.0,112.1 L315.7,112.2 L325.4,115.9 L335.1,118.2 L344.8,135.7 L354.5,142.1 L364.1,135.1 L373.8,134.2 L383.5,139.5 L393.2,138.0 L402.9,134.1 L412.5,136.6 L422.2,133.4 L431.9,134.5 L441.6,132.7 L451.3,112.0 L461.0,129.6 L470.6,156.0 L480.3,167.8" fill="none" stroke="#2a78d6" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="84.1" r="5" fill="transparent"><title>PWT 1980: 0</title></circle>
+<circle cx="73.7" cy="99.2" r="5" fill="transparent"><title>PWT 1981: -0.0101</title></circle>
+<circle cx="83.4" cy="95.4" r="5" fill="transparent"><title>PWT 1982: -0.00761</title></circle>
+<circle cx="93.0" cy="114.7" r="5" fill="transparent"><title>PWT 1983: -0.0205</title></circle>
+<circle cx="102.7" cy="117.5" r="5" fill="transparent"><title>PWT 1984: -0.0224</title></circle>
+<circle cx="112.4" cy="117.0" r="5" fill="transparent"><title>PWT 1985: -0.022</title></circle>
+<circle cx="122.1" cy="108.9" r="5" fill="transparent"><title>PWT 1986: -0.0166</title></circle>
+<circle cx="131.8" cy="96.6" r="5" fill="transparent"><title>PWT 1987: -0.00838</title></circle>
+<circle cx="141.5" cy="89.6" r="5" fill="transparent"><title>PWT 1988: -0.00368</title></circle>
+<circle cx="151.1" cy="102.7" r="5" fill="transparent"><title>PWT 1989: -0.0125</title></circle>
+<circle cx="160.8" cy="97.7" r="5" fill="transparent"><title>PWT 1990: -0.00915</title></circle>
+<circle cx="170.5" cy="97.9" r="5" fill="transparent"><title>PWT 1991: -0.00925</title></circle>
+<circle cx="180.2" cy="90.5" r="5" fill="transparent"><title>PWT 1992: -0.0043</title></circle>
+<circle cx="189.9" cy="99.2" r="5" fill="transparent"><title>PWT 1993: -0.0102</title></circle>
+<circle cx="199.5" cy="108.6" r="5" fill="transparent"><title>PWT 1994: -0.0164</title></circle>
+<circle cx="209.2" cy="109.4" r="5" fill="transparent"><title>PWT 1995: -0.017</title></circle>
+<circle cx="218.9" cy="109.8" r="5" fill="transparent"><title>PWT 1996: -0.0172</title></circle>
+<circle cx="228.6" cy="106.1" r="5" fill="transparent"><title>PWT 1997: -0.0147</title></circle>
+<circle cx="238.3" cy="86.1" r="5" fill="transparent"><title>PWT 1998: -0.00133</title></circle>
+<circle cx="248.0" cy="81.7" r="5" fill="transparent"><title>PWT 1999: 0.0016</title></circle>
+<circle cx="257.6" cy="64.9" r="5" fill="transparent"><title>PWT 2000: 0.0128</title></circle>
+<circle cx="267.3" cy="60.2" r="5" fill="transparent"><title>PWT 2001: 0.016</title></circle>
+<circle cx="277.0" cy="75.5" r="5" fill="transparent"><title>PWT 2002: 0.00576</title></circle>
+<circle cx="286.7" cy="88.2" r="5" fill="transparent"><title>PWT 2003: -0.00276</title></circle>
+<circle cx="296.4" cy="95.1" r="5" fill="transparent"><title>PWT 2004: -0.00738</title></circle>
+<circle cx="306.0" cy="112.1" r="5" fill="transparent"><title>PWT 2005: -0.0188</title></circle>
+<circle cx="315.7" cy="112.2" r="5" fill="transparent"><title>PWT 2006: -0.0188</title></circle>
+<circle cx="325.4" cy="115.9" r="5" fill="transparent"><title>PWT 2007: -0.0213</title></circle>
+<circle cx="335.1" cy="118.2" r="5" fill="transparent"><title>PWT 2008: -0.0229</title></circle>
+<circle cx="344.8" cy="135.7" r="5" fill="transparent"><title>PWT 2009: -0.0345</title></circle>
+<circle cx="354.5" cy="142.1" r="5" fill="transparent"><title>PWT 2010: -0.0388</title></circle>
+<circle cx="364.1" cy="135.1" r="5" fill="transparent"><title>PWT 2011: -0.0342</title></circle>
+<circle cx="373.8" cy="134.2" r="5" fill="transparent"><title>PWT 2012: -0.0335</title></circle>
+<circle cx="383.5" cy="139.5" r="5" fill="transparent"><title>PWT 2013: -0.0371</title></circle>
+<circle cx="393.2" cy="138.0" r="5" fill="transparent"><title>PWT 2014: -0.0361</title></circle>
+<circle cx="402.9" cy="134.1" r="5" fill="transparent"><title>PWT 2015: -0.0335</title></circle>
+<circle cx="412.5" cy="136.6" r="5" fill="transparent"><title>PWT 2016: -0.0352</title></circle>
+<circle cx="422.2" cy="133.4" r="5" fill="transparent"><title>PWT 2017: -0.033</title></circle>
+<circle cx="431.9" cy="134.5" r="5" fill="transparent"><title>PWT 2018: -0.0338</title></circle>
+<circle cx="441.6" cy="132.7" r="5" fill="transparent"><title>PWT 2019: -0.0325</title></circle>
+<circle cx="451.3" cy="112.0" r="5" fill="transparent"><title>PWT 2020: -0.0187</title></circle>
+<circle cx="461.0" cy="129.6" r="5" fill="transparent"><title>PWT 2021: -0.0305</title></circle>
+<circle cx="470.6" cy="156.0" r="5" fill="transparent"><title>PWT 2022: -0.0482</title></circle>
+<circle cx="480.3" cy="167.8" r="5" fill="transparent"><title>PWT 2023: -0.056</title></circle>
+<path d="M64.0,84.1 L73.7,105.7 L83.4,77.5 L93.0,123.0 L102.7,134.4 L112.4,134.1 L122.1,115.3 L131.8,95.8 L141.5,90.3 L151.1,114.5 L160.8,103.0 L170.5,103.7 L180.2,103.7 L189.9,121.9 L199.5,145.0 L209.2,150.8 L218.9,151.6 L228.6,149.0 L238.3,119.6 L248.0,119.6 L257.6,91.0 L267.3,89.6 L277.0,130.8 L286.7,150.5 L296.4,162.4 L306.0,190.6 L315.7,191.9 L325.4,184.3 L335.1,180.8 L344.8,225.6 L354.5,262.8 L364.1,259.4 L373.8,263.5 L383.5,275.8 L393.2,274.4 L402.9,258.7 L412.5,263.0 L422.2,255.3 L431.9,257.7 L441.6,255.1 L451.3,219.9 L461.0,246.7 L470.6,283.6 L480.3,303.8 L490.0,295.6" fill="none" stroke="#eda100" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="84.1" r="5" fill="transparent"><title>BLS nonfarm (log) 1980: 0</title></circle>
+<circle cx="73.7" cy="105.7" r="5" fill="transparent"><title>BLS nonfarm (log) 1981: -0.0145</title></circle>
+<circle cx="83.4" cy="77.5" r="5" fill="transparent"><title>BLS nonfarm (log) 1982: 0.00438</title></circle>
+<circle cx="93.0" cy="123.0" r="5" fill="transparent"><title>BLS nonfarm (log) 1983: -0.0261</title></circle>
+<circle cx="102.7" cy="134.4" r="5" fill="transparent"><title>BLS nonfarm (log) 1984: -0.0337</title></circle>
+<circle cx="112.4" cy="134.1" r="5" fill="transparent"><title>BLS nonfarm (log) 1985: -0.0334</title></circle>
+<circle cx="122.1" cy="115.3" r="5" fill="transparent"><title>BLS nonfarm (log) 1986: -0.0209</title></circle>
+<circle cx="131.8" cy="95.8" r="5" fill="transparent"><title>BLS nonfarm (log) 1987: -0.00784</title></circle>
+<circle cx="141.5" cy="90.3" r="5" fill="transparent"><title>BLS nonfarm (log) 1988: -0.00419</title></circle>
+<circle cx="151.1" cy="114.5" r="5" fill="transparent"><title>BLS nonfarm (log) 1989: -0.0204</title></circle>
+<circle cx="160.8" cy="103.0" r="5" fill="transparent"><title>BLS nonfarm (log) 1990: -0.0127</title></circle>
+<circle cx="170.5" cy="103.7" r="5" fill="transparent"><title>BLS nonfarm (log) 1991: -0.0131</title></circle>
+<circle cx="180.2" cy="103.7" r="5" fill="transparent"><title>BLS nonfarm (log) 1992: -0.0132</title></circle>
+<circle cx="189.9" cy="121.9" r="5" fill="transparent"><title>BLS nonfarm (log) 1993: -0.0253</title></circle>
+<circle cx="199.5" cy="145.0" r="5" fill="transparent"><title>BLS nonfarm (log) 1994: -0.0408</title></circle>
+<circle cx="209.2" cy="150.8" r="5" fill="transparent"><title>BLS nonfarm (log) 1995: -0.0447</title></circle>
+<circle cx="218.9" cy="151.6" r="5" fill="transparent"><title>BLS nonfarm (log) 1996: -0.0452</title></circle>
+<circle cx="228.6" cy="149.0" r="5" fill="transparent"><title>BLS nonfarm (log) 1997: -0.0434</title></circle>
+<circle cx="238.3" cy="119.6" r="5" fill="transparent"><title>BLS nonfarm (log) 1998: -0.0238</title></circle>
+<circle cx="248.0" cy="119.6" r="5" fill="transparent"><title>BLS nonfarm (log) 1999: -0.0238</title></circle>
+<circle cx="257.6" cy="91.0" r="5" fill="transparent"><title>BLS nonfarm (log) 2000: -0.00462</title></circle>
+<circle cx="267.3" cy="89.6" r="5" fill="transparent"><title>BLS nonfarm (log) 2001: -0.00369</title></circle>
+<circle cx="277.0" cy="130.8" r="5" fill="transparent"><title>BLS nonfarm (log) 2002: -0.0312</title></circle>
+<circle cx="286.7" cy="150.5" r="5" fill="transparent"><title>BLS nonfarm (log) 2003: -0.0445</title></circle>
+<circle cx="296.4" cy="162.4" r="5" fill="transparent"><title>BLS nonfarm (log) 2004: -0.0524</title></circle>
+<circle cx="306.0" cy="190.6" r="5" fill="transparent"><title>BLS nonfarm (log) 2005: -0.0713</title></circle>
+<circle cx="315.7" cy="191.9" r="5" fill="transparent"><title>BLS nonfarm (log) 2006: -0.0722</title></circle>
+<circle cx="325.4" cy="184.3" r="5" fill="transparent"><title>BLS nonfarm (log) 2007: -0.0671</title></circle>
+<circle cx="335.1" cy="180.8" r="5" fill="transparent"><title>BLS nonfarm (log) 2008: -0.0647</title></circle>
+<circle cx="344.8" cy="225.6" r="5" fill="transparent"><title>BLS nonfarm (log) 2009: -0.0947</title></circle>
+<circle cx="354.5" cy="262.8" r="5" fill="transparent"><title>BLS nonfarm (log) 2010: -0.12</title></circle>
+<circle cx="364.1" cy="259.4" r="5" fill="transparent"><title>BLS nonfarm (log) 2011: -0.117</title></circle>
+<circle cx="373.8" cy="263.5" r="5" fill="transparent"><title>BLS nonfarm (log) 2012: -0.12</title></circle>
+<circle cx="383.5" cy="275.8" r="5" fill="transparent"><title>BLS nonfarm (log) 2013: -0.128</title></circle>
+<circle cx="393.2" cy="274.4" r="5" fill="transparent"><title>BLS nonfarm (log) 2014: -0.127</title></circle>
+<circle cx="402.9" cy="258.7" r="5" fill="transparent"><title>BLS nonfarm (log) 2015: -0.117</title></circle>
+<circle cx="412.5" cy="263.0" r="5" fill="transparent"><title>BLS nonfarm (log) 2016: -0.12</title></circle>
+<circle cx="422.2" cy="255.3" r="5" fill="transparent"><title>BLS nonfarm (log) 2017: -0.115</title></circle>
+<circle cx="431.9" cy="257.7" r="5" fill="transparent"><title>BLS nonfarm (log) 2018: -0.116</title></circle>
+<circle cx="441.6" cy="255.1" r="5" fill="transparent"><title>BLS nonfarm (log) 2019: -0.114</title></circle>
+<circle cx="451.3" cy="219.9" r="5" fill="transparent"><title>BLS nonfarm (log) 2020: -0.0909</title></circle>
+<circle cx="461.0" cy="246.7" r="5" fill="transparent"><title>BLS nonfarm (log) 2021: -0.109</title></circle>
+<circle cx="470.6" cy="283.6" r="5" fill="transparent"><title>BLS nonfarm (log) 2022: -0.134</title></circle>
+<circle cx="480.3" cy="303.8" r="5" fill="transparent"><title>BLS nonfarm (log) 2023: -0.147</title></circle>
+<circle cx="490.0" cy="295.6" r="5" fill="transparent"><title>BLS nonfarm (log) 2024: -0.142</title></circle>
+<path d="M64.0,84.1 L73.7,83.5 L83.4,83.4 L93.0,83.8 L102.7,84.4 L112.4,85.3 L122.1,86.4 L131.8,87.6 L141.5,88.9 L151.1,90.2 L160.8,91.6 L170.5,92.8 L180.2,94.0 L189.9,95.1 L199.5,96.2 L209.2,97.1 L218.9,97.9 L228.6,98.6 L238.3,99.2 L248.0,99.7 L257.6,100.0 L267.3,100.3 L277.0,100.4 L286.7,100.5 L296.4,100.4 L306.0,100.3 L315.7,100.1 L325.4,99.8 L335.1,99.5 L344.8,99.1 L354.5,98.6 L364.1,98.1 L373.8,97.6 L383.5,97.0 L393.2,96.4 L402.9,95.7 L412.5,95.1 L422.2,94.4 L431.9,93.7 L441.6,92.9 L451.3,92.2 L461.0,91.5 L470.6,90.7 L480.3,90.0 L490.0,89.2" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="84.1" r="5" fill="transparent"><title>model 1980: 0</title></circle>
+<circle cx="73.7" cy="83.5" r="5" fill="transparent"><title>model 1981: 0.000379</title></circle>
+<circle cx="83.4" cy="83.4" r="5" fill="transparent"><title>model 1982: 0.000435</title></circle>
+<circle cx="93.0" cy="83.8" r="5" fill="transparent"><title>model 1983: 0.000211</title></circle>
+<circle cx="102.7" cy="84.4" r="5" fill="transparent"><title>model 1984: -0.000232</title></circle>
+<circle cx="112.4" cy="85.3" r="5" fill="transparent"><title>model 1985: -0.000844</title></circle>
+<circle cx="122.1" cy="86.4" r="5" fill="transparent"><title>model 1986: -0.00158</title></circle>
+<circle cx="131.8" cy="87.6" r="5" fill="transparent"><title>model 1987: -0.00239</title></circle>
+<circle cx="141.5" cy="88.9" r="5" fill="transparent"><title>model 1988: -0.00325</title></circle>
+<circle cx="151.1" cy="90.2" r="5" fill="transparent"><title>model 1989: -0.00413</title></circle>
+<circle cx="160.8" cy="91.6" r="5" fill="transparent"><title>model 1990: -0.00501</title></circle>
+<circle cx="170.5" cy="92.8" r="5" fill="transparent"><title>model 1991: -0.00585</title></circle>
+<circle cx="180.2" cy="94.0" r="5" fill="transparent"><title>model 1992: -0.00666</title></circle>
+<circle cx="189.9" cy="95.1" r="5" fill="transparent"><title>model 1993: -0.00741</title></circle>
+<circle cx="199.5" cy="96.2" r="5" fill="transparent"><title>model 1994: -0.0081</title></circle>
+<circle cx="209.2" cy="97.1" r="5" fill="transparent"><title>model 1995: -0.00871</title></circle>
+<circle cx="218.9" cy="97.9" r="5" fill="transparent"><title>model 1996: -0.00926</title></circle>
+<circle cx="228.6" cy="98.6" r="5" fill="transparent"><title>model 1997: -0.00972</title></circle>
+<circle cx="238.3" cy="99.2" r="5" fill="transparent"><title>model 1998: -0.0101</title></circle>
+<circle cx="248.0" cy="99.7" r="5" fill="transparent"><title>model 1999: -0.0104</title></circle>
+<circle cx="257.6" cy="100.0" r="5" fill="transparent"><title>model 2000: -0.0107</title></circle>
+<circle cx="267.3" cy="100.3" r="5" fill="transparent"><title>model 2001: -0.0108</title></circle>
+<circle cx="277.0" cy="100.4" r="5" fill="transparent"><title>model 2002: -0.0109</title></circle>
+<circle cx="286.7" cy="100.5" r="5" fill="transparent"><title>model 2003: -0.011</title></circle>
+<circle cx="296.4" cy="100.4" r="5" fill="transparent"><title>model 2004: -0.0109</title></circle>
+<circle cx="306.0" cy="100.3" r="5" fill="transparent"><title>model 2005: -0.0109</title></circle>
+<circle cx="315.7" cy="100.1" r="5" fill="transparent"><title>model 2006: -0.0107</title></circle>
+<circle cx="325.4" cy="99.8" r="5" fill="transparent"><title>model 2007: -0.0106</title></circle>
+<circle cx="335.1" cy="99.5" r="5" fill="transparent"><title>model 2008: -0.0103</title></circle>
+<circle cx="344.8" cy="99.1" r="5" fill="transparent"><title>model 2009: -0.0101</title></circle>
+<circle cx="354.5" cy="98.6" r="5" fill="transparent"><title>model 2010: -0.00975</title></circle>
+<circle cx="364.1" cy="98.1" r="5" fill="transparent"><title>model 2011: -0.00942</title></circle>
+<circle cx="373.8" cy="97.6" r="5" fill="transparent"><title>model 2012: -0.00905</title></circle>
+<circle cx="383.5" cy="97.0" r="5" fill="transparent"><title>model 2013: -0.00866</title></circle>
+<circle cx="393.2" cy="96.4" r="5" fill="transparent"><title>model 2014: -0.00825</title></circle>
+<circle cx="402.9" cy="95.7" r="5" fill="transparent"><title>model 2015: -0.00782</title></circle>
+<circle cx="412.5" cy="95.1" r="5" fill="transparent"><title>model 2016: -0.00737</title></circle>
+<circle cx="422.2" cy="94.4" r="5" fill="transparent"><title>model 2017: -0.0069</title></circle>
+<circle cx="431.9" cy="93.7" r="5" fill="transparent"><title>model 2018: -0.00643</title></circle>
+<circle cx="441.6" cy="92.9" r="5" fill="transparent"><title>model 2019: -0.00594</title></circle>
+<circle cx="451.3" cy="92.2" r="5" fill="transparent"><title>model 2020: -0.00545</title></circle>
+<circle cx="461.0" cy="91.5" r="5" fill="transparent"><title>model 2021: -0.00495</title></circle>
+<circle cx="470.6" cy="90.7" r="5" fill="transparent"><title>model 2022: -0.00445</title></circle>
+<circle cx="480.3" cy="90.0" r="5" fill="transparent"><title>model 2023: -0.00394</title></circle>
+<circle cx="490.0" cy="89.2" r="5" fill="transparent"><title>model 2024: -0.00343</title></circle>
+<path d="M64.0,84.1 L73.7,83.5 L83.4,83.4 L93.0,83.7 L102.7,84.3 L112.4,85.2 L122.1,86.2 L131.8,87.4 L141.5,88.7 L151.1,90.0 L160.8,91.3 L170.5,92.6 L180.2,93.8 L189.9,95.0 L199.5,96.1 L209.2,97.1 L218.9,98.0 L228.6,98.8 L238.3,99.4 L248.0,100.0 L257.6,100.5 L267.3,100.8 L277.0,101.0 L286.7,101.2 L296.4,101.2 L306.0,101.2 L315.7,101.0 L325.4,100.8 L335.1,100.5 L344.8,100.2 L354.5,99.7 L364.1,99.3 L373.8,98.7 L383.5,98.2 L393.2,97.6 L402.9,96.9 L412.5,96.2 L422.2,95.5 L431.9,94.8 L441.6,94.0 L451.3,93.3 L461.0,92.5 L470.6,91.7 L480.3,90.9 L490.0,90.0" fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="64.0" cy="84.1" r="5" fill="transparent"><title>model + college trend 1980: 0</title></circle>
+<circle cx="73.7" cy="83.5" r="5" fill="transparent"><title>model + college trend 1981: 0.000381</title></circle>
+<circle cx="83.4" cy="83.4" r="5" fill="transparent"><title>model + college trend 1982: 0.000455</title></circle>
+<circle cx="93.0" cy="83.7" r="5" fill="transparent"><title>model + college trend 1983: 0.000259</title></circle>
+<circle cx="102.7" cy="84.3" r="5" fill="transparent"><title>model + college trend 1984: -0.000154</title></circle>
+<circle cx="112.4" cy="85.2" r="5" fill="transparent"><title>model + college trend 1985: -0.000737</title></circle>
+<circle cx="122.1" cy="86.2" r="5" fill="transparent"><title>model + college trend 1986: -0.00144</title></circle>
+<circle cx="131.8" cy="87.4" r="5" fill="transparent"><title>model + college trend 1987: -0.00224</title></circle>
+<circle cx="141.5" cy="88.7" r="5" fill="transparent"><title>model + college trend 1988: -0.00309</title></circle>
+<circle cx="151.1" cy="90.0" r="5" fill="transparent"><title>model + college trend 1989: -0.00397</title></circle>
+<circle cx="160.8" cy="91.3" r="5" fill="transparent"><title>model + college trend 1990: -0.00485</title></circle>
+<circle cx="170.5" cy="92.6" r="5" fill="transparent"><title>model + college trend 1991: -0.00571</title></circle>
+<circle cx="180.2" cy="93.8" r="5" fill="transparent"><title>model + college trend 1992: -0.00654</title></circle>
+<circle cx="189.9" cy="95.0" r="5" fill="transparent"><title>model + college trend 1993: -0.00733</title></circle>
+<circle cx="199.5" cy="96.1" r="5" fill="transparent"><title>model + college trend 1994: -0.00806</title></circle>
+<circle cx="209.2" cy="97.1" r="5" fill="transparent"><title>model + college trend 1995: -0.00872</title></circle>
+<circle cx="218.9" cy="98.0" r="5" fill="transparent"><title>model + college trend 1996: -0.00932</title></circle>
+<circle cx="228.6" cy="98.8" r="5" fill="transparent"><title>model + college trend 1997: -0.00984</title></circle>
+<circle cx="238.3" cy="99.4" r="5" fill="transparent"><title>model + college trend 1998: -0.0103</title></circle>
+<circle cx="248.0" cy="100.0" r="5" fill="transparent"><title>model + college trend 1999: -0.0107</title></circle>
+<circle cx="257.6" cy="100.5" r="5" fill="transparent"><title>model + college trend 2000: -0.011</title></circle>
+<circle cx="267.3" cy="100.8" r="5" fill="transparent"><title>model + college trend 2001: -0.0112</title></circle>
+<circle cx="277.0" cy="101.0" r="5" fill="transparent"><title>model + college trend 2002: -0.0114</title></circle>
+<circle cx="286.7" cy="101.2" r="5" fill="transparent"><title>model + college trend 2003: -0.0114</title></circle>
+<circle cx="296.4" cy="101.2" r="5" fill="transparent"><title>model + college trend 2004: -0.0115</title></circle>
+<circle cx="306.0" cy="101.2" r="5" fill="transparent"><title>model + college trend 2005: -0.0114</title></circle>
+<circle cx="315.7" cy="101.0" r="5" fill="transparent"><title>model + college trend 2006: -0.0113</title></circle>
+<circle cx="325.4" cy="100.8" r="5" fill="transparent"><title>model + college trend 2007: -0.0112</title></circle>
+<circle cx="335.1" cy="100.5" r="5" fill="transparent"><title>model + college trend 2008: -0.011</title></circle>
+<circle cx="344.8" cy="100.2" r="5" fill="transparent"><title>model + college trend 2009: -0.0108</title></circle>
+<circle cx="354.5" cy="99.7" r="5" fill="transparent"><title>model + college trend 2010: -0.0105</title></circle>
+<circle cx="364.1" cy="99.3" r="5" fill="transparent"><title>model + college trend 2011: -0.0102</title></circle>
+<circle cx="373.8" cy="98.7" r="5" fill="transparent"><title>model + college trend 2012: -0.00982</title></circle>
+<circle cx="383.5" cy="98.2" r="5" fill="transparent"><title>model + college trend 2013: -0.00943</title></circle>
+<circle cx="393.2" cy="97.6" r="5" fill="transparent"><title>model + college trend 2014: -0.00902</title></circle>
+<circle cx="402.9" cy="96.9" r="5" fill="transparent"><title>model + college trend 2015: -0.00859</title></circle>
+<circle cx="412.5" cy="96.2" r="5" fill="transparent"><title>model + college trend 2016: -0.00813</title></circle>
+<circle cx="422.2" cy="95.5" r="5" fill="transparent"><title>model + college trend 2017: -0.00766</title></circle>
+<circle cx="431.9" cy="94.8" r="5" fill="transparent"><title>model + college trend 2018: -0.00717</title></circle>
+<circle cx="441.6" cy="94.0" r="5" fill="transparent"><title>model + college trend 2019: -0.00666</title></circle>
+<circle cx="451.3" cy="93.3" r="5" fill="transparent"><title>model + college trend 2020: -0.00615</title></circle>
+<circle cx="461.0" cy="92.5" r="5" fill="transparent"><title>model + college trend 2021: -0.00562</title></circle>
+<circle cx="470.6" cy="91.7" r="5" fill="transparent"><title>model + college trend 2022: -0.00508</title></circle>
+<circle cx="480.3" cy="90.9" r="5" fill="transparent"><title>model + college trend 2023: -0.00454</title></circle>
+<circle cx="490.0" cy="90.0" r="5" fill="transparent"><title>model + college trend 2024: -0.004</title></circle>
+<circle cx="490.0" cy="89.2" r="4" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="89.2" y2="89.2" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/>
+<text x="520" y="93.2" font-size="11.5" fill="#0b0b0b">model</text>
+<circle cx="490.0" cy="90.0" r="4" fill="#1baf7a" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="103.2" y2="103.2" stroke="#1baf7a" stroke-width="2" stroke-linecap="round"/>
+<text x="520" y="107.2" font-size="11.5" fill="#0b0b0b">model + college trend</text>
+<circle cx="480.3" cy="167.8" r="4" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="167.8" y2="167.8" stroke="#2a78d6" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="520" y="171.8" font-size="11.5" fill="#0b0b0b">PWT</text>
+<circle cx="490.0" cy="295.6" r="4" fill="#eda100" stroke="#fcfcfb" stroke-width="2"/>
+<line x1="500" x2="514" y1="295.6" y2="295.6" stroke="#eda100" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+<text x="520" y="299.6" font-size="11.5" fill="#0b0b0b">BLS nonfarm (log)</text>
+</svg>

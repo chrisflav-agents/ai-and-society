@@ -7,6 +7,11 @@ def usage : String := "usage:
       simulate a scenario; without --out the JSON results go to stdout
   ai-society resolve <scenario.json>
       print the scenario with 'extends' resolved and all parameters filled in
+  ai-society calibrate <calibration.json> [--report <report.md>] [--compare <series.csv>]
+      [--no-write]
+      calibrate the parameters to data (see docs/calibration.md) and write the calibrated
+      scenario named in the calibration file (unless --no-write), a Markdown report and the
+      simulated and observed series of the comparisons
   ai-society value-chain <value-chain-scenario.json> [--out <results.json>] [--csv <results.csv>]
       split the AI surplus of a scenario between workers, the AI value chain, the owners of
       adopting firms and consumers"
@@ -23,6 +28,30 @@ partial def parseRunFlags (args : List String) (out csv : Option String) :
   | "--out" :: path :: rest => parseRunFlags rest (some path) csv
   | "--csv" :: path :: rest => parseRunFlags rest out (some path)
   | arg :: _ => .error s!"unexpected argument '{arg}'"
+
+structure CalibrateFlags where
+  report : Option String := none
+  compare : Option String := none
+  write : Bool := true
+
+partial def parseCalibrateFlags (args : List String) (f : CalibrateFlags) :
+    Except String CalibrateFlags :=
+  match args with
+  | [] => .ok f
+  | "--report" :: path :: rest => parseCalibrateFlags rest { f with report := some path }
+  | "--compare" :: path :: rest => parseCalibrateFlags rest { f with compare := some path }
+  | "--no-write" :: rest => parseCalibrateFlags rest { f with write := false }
+  | arg :: _ => .error s!"unexpected argument '{arg}'"
+
+def calibrate (path : String) (flags : CalibrateFlags) : IO Unit := do
+  let spec ← Calibration.loadSpec path
+  let r ← Calibration.runCalibration spec (fun msg => IO.eprintln msg)
+  if flags.write then
+    if let some (out, _, _) := spec.outputScenario then
+      writeFile (spec.dir / out) ((Calibration.scenarioJson r).pretty ++ "\n")
+      IO.eprintln s!"wrote {spec.dir / out}"
+  if let some rp := flags.report then writeFile rp (Calibration.report r)
+  if let some cp := flags.compare then writeFile cp (Calibration.comparisonCsv r)
 
 def main (args : List String) : IO UInt32 := do
   try
@@ -42,6 +71,11 @@ def main (args : List String) : IO UInt32 := do
       | some o => writeFile o json
       | none => IO.print json
       if let some c := csv then writeFile c (toCsv res)
+      return 0
+    | "calibrate" :: path :: rest =>
+      match parseCalibrateFlags rest {} with
+      | .ok flags => calibrate path flags
+      | .error e => throw <| IO.userError e
       return 0
     | "value-chain" :: path :: rest =>
       let (out, csv) ← match parseRunFlags rest none none with

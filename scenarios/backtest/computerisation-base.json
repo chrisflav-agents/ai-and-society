@@ -1,0 +1,14 @@
+{
+  "extends": "../baseline.json",
+  "name": "computerisation-base",
+  "description": "Starting point of the computerisation back-test (United States, 1980–2024): the calibrated baseline moved to 1980, with AI capital read as ICT capital (computers, communication equipment, software) and the capability path read as the spread of computerisable tasks. The values set here are overwritten by calibration/us-1980-backtest.json; the calibrated scenario is computerisation.json.",
+  "params": {
+    "simulation": { "startYear": 1980, "years": 44 },
+    "capability": { "midpointYear": 1995, "steepness": 0.15 },
+    "population": { "retirementRate": 0.025 },
+    "groups": [
+      { "maxAutomation": 0.5 },
+      { "maxAutomation": 0.1667 }
+    ]
+  }
+}

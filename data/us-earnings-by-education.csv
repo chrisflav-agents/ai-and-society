@@ -1,0 +1,66 @@
+# title: US mean annual earnings by education, 1975 onwards
+# source: US Census Bureau, CPS Historical Time Series, Table A-3: Mean Earnings of Workers 18 Years and Over, by Educational Attainment (Total, Both Sexes); https://www2.census.gov/programs-surveys/demo/tables/educational-attainment/time-series/cps-historical-time-series/hst_attain03.xlsx
+# source: BLS CPI-U (CUUR0000SA0) as deflator; BLS weekly earnings LEU0252917300 and LEU0252918500 (via DBnomics) for the median ratio
+# licence: BLS, BEA and Census data are works of the US federal government (public domain, 17 U.S.C. 105)
+# notes: college = bachelor's degree + advanced degree; non-college = no high school diploma + high school graduate + some college/associate degree; means are earners-weighted; earnings include differences in hours and weeks worked; the CPS income questions were redesigned in 2013 and the population controls changed in 2000, 2011 and 2021
+# raw: census-hst_attain03.xlsx retrieved 2026-12-20 sha256 ee0419d65d34eb4f5ab6165d46841b09e79fe6acacdbe82854b96a2f9fc20237
+# raw: bls-CUUR0000SA0.json retrieved 2026-12-20 sha256 9f52ce2d817e65ad83347822d890716317184c460d60ba2fa1f5ea983a51c002
+# raw: bls-LEU0252917300.json retrieved 2026-12-20 sha256 c9d884b300508ece2372379e9d74dac69bce605fd470a49f5ac6263479f81ba9
+# raw: bls-LEU0252918500.json retrieved 2026-12-20 sha256 d985e61d0568abb3314c4f2a4c5fddec03d2776c4e8009cb01cae283c1b9206c
+# column year: calendar year of earnings
+# column college_share_of_earners: share of workers with earnings who hold a bachelor's degree or higher
+# column mean_earnings_noncollege: mean annual earnings, non-college, 2017 dollars (CPI-U)
+# column mean_earnings_college: mean annual earnings, college, 2017 dollars (CPI-U)
+# column college_premium_mean: ratio of college to non-college mean earnings
+# column college_premium_median_weekly: ratio of median usual weekly earnings, bachelor's and higher vs. high school graduates (full-time, 25+)
+year,college_share_of_earners,mean_earnings_noncollege,mean_earnings_college,college_premium_mean,college_premium_median_weekly
+1975,0.165705,33950.7,64119,1.88859,
+1976,0.170273,34373.3,64702.2,1.88234,
+1977,0.171346,34692.9,65617.2,1.89138,
+1978,0.178669,35285.1,65183.8,1.84734,
+1979,0.183819,34516,63423.2,1.8375,
+1980,0.185079,32556.7,60187.6,1.8487,
+1981,0.193423,31522.5,58448.5,1.85418,
+1982,0.206894,30641,58720.9,1.91642,
+1983,0.211208,31117.4,60131.8,1.93242,
+1984,0.212049,31627.7,61414,1.94178,
+1985,0.214523,32339.3,64126.9,1.98294,
+1986,0.218982,33203.1,66924.4,2.01561,
+1987,0.223495,33815.9,66055,1.95337,
+1988,0.2306,34036.5,66744.6,1.96097,
+1989,0.23261,34233.4,69080.8,2.01794,
+1990,0.233779,33152.6,66204.3,1.99696,
+1991,0.234504,32551.9,65123.2,2.0006,
+1992,0.238893,32132.3,66078.4,2.05645,
+1993,0.24292,32517.3,71001.4,2.1835,
+1994,0.250722,33022,71838.1,2.17546,
+1995,0.25356,34020.4,69810.3,2.05201,
+1996,0.25456,34622.7,71144.2,2.05485,
+1997,0.260953,35283.1,72807.9,2.06353,
+1998,0.266929,36030.1,75280.9,2.08939,
+1999,0.269749,36451.9,77848.2,2.13564,
+2000,0.275007,37205.1,80573.3,2.16565,1.76299
+2001,0.281965,37536.9,80199.3,2.13655,1.76727
+2002,0.285387,37457.5,79578.3,2.1245,1.75923
+2003,0.291019,37304.9,78747.3,2.11091,1.74041
+2004,0.291825,37100.3,78496.5,2.11579,1.7222
+2005,0.294396,37296.7,79363.2,2.12789,1.73831
+2006,0.302901,37682.9,79516.9,2.11016,1.74601
+2007,0.310987,37309.9,77242.1,2.07029,1.77594
+2008,0.313674,35702.9,76452.6,2.14135,1.8038
+2009,0.320804,35448,76203,2.14971,1.81108
+2010,0.329181,35090.8,75180.7,2.14246,1.82416
+2011,0.333901,35270.8,75615.3,2.14385,1.80219
+2012,0.339865,34979,75289.3,2.15242,1.7875
+2013,0.344058,35095.1,74342.2,2.11831,1.83301
+2014,0.349642,35948.5,74246.6,2.06536,1.78959
+2015,0.357298,37074.3,78019.9,2.10442,1.81469
+2016,0.363149,38066.6,79181.3,2.08007,1.81966
+2017,0.37487,38347.3,78861.9,2.05652,1.7974
+2018,0.383521,38483.2,79709.2,2.07127,1.80555
+2019,0.396567,39201.9,81896,2.08908,1.83255
+2020,0.401859,38289.4,80474.5,2.10174,1.8147
+2021,0.401985,39689.1,82821.3,2.08675,1.79555
+2022,0.407286,39722.5,79980.2,2.01347,1.81298
+2023,0.406977,39177.4,79499.3,2.02922,1.79054
+2024,0.410874,39876.2,81386,2.04097,1.80909
