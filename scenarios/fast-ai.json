@@ -1,11 +1,11 @@
 {
   "extends": "baseline.json",
   "name": "fast-ai",
-  "description": "Fast AI: capability reaches half its ceiling in 2031 and rises steeply; AI can eventually perform most tasks in both groups (75% routine, 70% non-routine); firms adopt twice as fast; AI capital gets cheaper faster. No policy response. Provisional.",
+  "description": "Fast AI on the calibrated baseline: capability reaches half its ceiling in 2031 and rises steeply; AI can eventually perform most tasks in both groups (75% routine, 70% non-routine); firms adopt about three times as fast as the median past technology; the price of AI capital falls 10% a year instead of the 4% measured for ICT in 2010–2024. No policy response.",
   "params": {
     "capability": { "midpointYear": 2031, "steepness": 0.45 },
     "adoption": { "speed": 0.30 },
-    "aiCapital": { "priceDecline": 0.05 },
+    "aiCapital": { "priceDecline": 0.10 },
     "groups": [
       { "maxAutomation": 0.75 },
       { "maxAutomation": 0.70 }

@@ -6,7 +6,7 @@ Standard library only. Reads results/<scenario>.json (written by
 
     lake build ai-society
     for f in scenarios/*.json; do ...; done   # see scripts/run-all.sh
-    python3 scripts/plot.py results docs/figures
+    python3 scripts/plot.py results docs/figures docs/calibration
 """
 
 import json
@@ -52,8 +52,9 @@ def fmt(v, pct):
     return f"{v:g}"
 
 
-def chart(path, title, subtitle, series, pct=False, log=False, y0=None):
-    """series: list of (label, [(year, value)])."""
+def chart(path, title, subtitle, series, pct=False, log=False, y0=None, dashed=()):
+    """series: list of (label, [(year, value)]); labels in `dashed` are drawn dashed (observed
+    data, as opposed to model output)."""
     xs = [x for _, pts in series for x, _ in pts]
     ys = [y for _, pts in series for _, y in pts]
     x_lo, x_hi = min(xs), max(xs)
@@ -101,7 +102,8 @@ def chart(path, title, subtitle, series, pct=False, log=False, y0=None):
     for i, (label, pts) in enumerate(series):
         color = SERIES[i]
         d = " ".join(f"{'M' if k == 0 else 'L'}{px(x):.1f},{py(y):.1f}" for k, (x, y) in enumerate(pts))
-        out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+        dash = ' stroke-dasharray="5 4"' if label in dashed else ""
+        out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{dash} stroke-linejoin="round" stroke-linecap="round"/>')
         for x, y in pts:
             out.append(
                 f'<circle cx="{px(x):.1f}" cy="{py(y):.1f}" r="5" fill="transparent">'
@@ -114,8 +116,9 @@ def chart(path, title, subtitle, series, pct=False, log=False, y0=None):
             ends[k][0] = ends[k - 1][0] + 14
     for y, label, color, (x_end, y_end) in ends:
         out.append(f'<circle cx="{px(x_end):.1f}" cy="{py(y_end):.1f}" r="4" fill="{color}" stroke="{SURFACE}" stroke-width="2"/>')
+        dash = ' stroke-dasharray="4 3"' if label in dashed else ""
         out.append(f'<line x1="{LEFT + pw + 10}" x2="{LEFT + pw + 24}" y1="{y:.1f}" y2="{y:.1f}" '
-                   f'stroke="{color}" stroke-width="2" stroke-linecap="round"/>')
+                   f'stroke="{color}" stroke-width="2"{dash} stroke-linecap="round"/>')
         out.append(f'<text x="{LEFT + pw + 30}" y="{y + 4:.1f}" font-size="11.5" fill="{TEXT}">{escape(label)}</text>')
     out.append("</svg>")
     Path(path).write_text("\n".join(out) + "\n")
@@ -133,13 +136,58 @@ def series(results, key, group=None, label=None):
     return (label or results["scenario"], pts)
 
 
-def main(results_dir, fig_dir):
+def compare_series(csv_path):
+    """{series name: (model points, data points)} from a comparison CSV of `ai-society
+    calibrate`."""
+    out = {}
+    lines = Path(csv_path).read_text().splitlines()[1:]
+    for line in lines:
+        name, year, model, data = line.rsplit(",", 3)
+        m, d = out.setdefault(name, ([], []))
+        m.append((float(year), float(model)))
+        if data:
+            d.append((float(year), float(data)))
+    return out
+
+
+def backtest_charts(cal_dir, fig_dir):
+    base = Path(cal_dir) / "us-1980-backtest-series.csv"
+    sbtc = Path(cal_dir) / "us-1980-backtest-sbtc-series.csv"
+    if not base.exists() or not sbtc.exists():
+        return
+    A, B = compare_series(base), compare_series(sbtc)
+    fig = Path(fig_dir)
+    note = "US 1980–2024; dashed: data; model runs from 1980 with the observed ICT price and stock"
+    m1, m2 = "model", "model + college trend"
+
+    def trio(name, data_label="data"):
+        return [(data_label, A[name][1]), (m1, A[name][0]), (m2, B[name][0])]
+
+    ls = [("PWT", A["labour share (PWT)"][1]),
+          ("BLS nonfarm (log)", A["labour share (BLS nonfarm business)"][1]),
+          (m1, A["labour share (PWT)"][0]), (m2, B["labour share (PWT)"][0])]
+    chart(fig / "backtest-labor-share.svg", "Back-test: change of the labour share since 1980",
+          note, ls, dashed=("PWT", "BLS nonfarm (log)"))
+    chart(fig / "backtest-premium.svg", "Back-test: college wage premium",
+          note + "; ratio of mean earnings", trio("college wage premium"), dashed=("data",))
+    chart(fig / "backtest-wage-noncollege.svg",
+          "Back-test: real wage of non-college workers (log change since 1980)",
+          note, trio("real wage, non-college"), dashed=("data",))
+    chart(fig / "backtest-wage-college.svg",
+          "Back-test: real wage of college workers (log change since 1980)",
+          note, trio("real wage, college"), dashed=("data",))
+    chart(fig / "backtest-unemployment.svg", "Back-test: unemployment rate",
+          note + "; the model has no business cycle", trio("unemployment rate"), pct=True, y0=0,
+          dashed=("data",))
+
+
+def main(results_dir, fig_dir, cal_dir=None):
     Path(fig_dir).mkdir(parents=True, exist_ok=True)
     tech = ["baseline", "fast-ai", "slow-adoption", "new-tasks"]
     pol = ["fast-ai", "fast-ai-retraining", "fast-ai-ai-tax-ubi", "fast-ai-working-time"]
     T = {n: load(results_dir, n) for n in tech}
     P = {n: load(results_dir, n) for n in pol}
-    note = "Provisional parameters (not yet calibrated)"
+    note = "Calibrated to US data (calibration/us-2025.json)"
     fig = Path(fig_dir)
     chart(fig / "automation-routine.svg", "Automated share of routine tasks",
           note, [series(T[n], "automation", 0) for n in tech], pct=True, y0=0)
@@ -163,8 +211,21 @@ def main(results_dir, fig_dir):
           [series(full, "laborShare", label="labour share"),
            series(full, "aiCapitalShare", label="AI capital share"),
            series(full, "automation", 0, label="automated (routine)")], pct=True, y0=0)
+    prov = Path(results_dir) / "provisional"
+    if prov.exists():
+        PB, PF = load(prov, "baseline"), load(prov, "fast-ai")
+        chart(fig / "calibrated-vs-provisional.svg", "Labour share: calibrated vs. provisional parameters",
+              "Baseline and fast AI; dashed: provisional parameters of the first version",
+              [series(T["baseline"], "laborShare", label="baseline"),
+               series(T["fast-ai"], "laborShare", label="fast AI"),
+               series(PB, "laborShare", label="baseline (prov.)"),
+               series(PF, "laborShare", label="fast AI (prov.)")], pct=True,
+              dashed=("baseline (prov.)", "fast AI (prov.)"))
+    if cal_dir:
+        backtest_charts(cal_dir, fig_dir)
 
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "results",
-         sys.argv[2] if len(sys.argv) > 2 else "docs/figures")
+         sys.argv[2] if len(sys.argv) > 2 else "docs/figures",
+         sys.argv[3] if len(sys.argv) > 3 else "docs/calibration")

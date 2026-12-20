@@ -600,7 +600,8 @@ it occurs in the `extends` chain) is replaced by the JSON `base`. -/
 partial def resolveWith (path basePath : System.FilePath) (base : Json) (depth : Nat := 0) :
     IO Json := do
   if depth > 16 then throw <| IO.userError s!"{path}: 'extends' nested too deeply"
-  if (← IO.FS.realPath path) == basePath then return base
+  if path == basePath then return base
+  if (← path.pathExists) && (← IO.FS.realPath path) == basePath then return base
   let j ← match Json.parse (← IO.FS.readFile path) with
     | .ok j => pure j
     | .error e => throw <| IO.userError s!"{path}: invalid JSON: {e}"
@@ -618,7 +619,8 @@ partial def resolveWith (path basePath : System.FilePath) (base : Json) (depth :
 def scenarioOutputs (tables : Tables) (spec : Spec) (calibrated : Json) :
     IO (Array (Array Float)) := do
   let some (outPath, _, _) := spec.outputScenario | return #[]
-  let basePath ← IO.FS.realPath (spec.dir / outPath)
+  let outFile := spec.dir / outPath
+  let basePath ← if ← outFile.pathExists then IO.FS.realPath outFile else pure outFile
   spec.sensitivityScenarios.mapM fun (path : String) => do
     let j ← resolveWith (spec.dir / path) basePath calibrated
     let res : Except String (Array Float) := do
@@ -894,7 +896,7 @@ def report (r : Result) : String := Id.run do
   if !r.outputs.isEmpty then
     L := L.push "## Scenario outputs"
     L := L.push ""
-    L := L.push "Calibrated values with the delta-method standard error that comes from the estimated parameters only (it ignores the uncertainty of the parameters set from data or the literature, which the sensitivity table covers), next to the provisional parameters."
+    L := L.push "Calibrated values with the delta-method standard error that comes from the estimated parameters only (it ignores the uncertainty of the parameters set from data or the literature, which the sensitivity table covers), next to the values of the base scenario before calibration."
     L := L.push ""
     L := L.push (mdRow (["Scenario"] ++ spec.outputs.toList.map (·.name)))
     L := L.push (mdRow (["---"] ++ spec.outputs.toList.map fun _ => "---:"))
@@ -902,7 +904,7 @@ def report (r : Result) : String := Id.run do
       let nm := (spec.sensitivityScenarios[s]!.splitOn "/").getLast!.replace ".json" ""
       L := L.push (mdRow ([s!"{nm}"] ++ (List.range spec.outputs.size).map fun o =>
         s!"{fmtA r.outputs[s]![o]!} ± {fmtA r.outputSe[s]![o]!}"))
-      L := L.push (mdRow ([s!"{nm} (provisional)"] ++ (List.range spec.outputs.size).map fun o =>
+      L := L.push (mdRow ([s!"{nm} (base scenario, before calibration)"] ++ (List.range spec.outputs.size).map fun o =>
         fmtA r.outputsProvisional[s]![o]!))
     L := L.push ""
   if !r.sensitivity.isEmpty && !r.outputs.isEmpty then

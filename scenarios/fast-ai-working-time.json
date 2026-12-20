@@ -1,7 +1,7 @@
 {
   "extends": "fast-ai.json",
   "name": "fast-ai-working-time",
-  "description": "Fast AI with a 10% reduction in hours per worker, phased in over 2027-2032. Provisional.",
+  "description": "Fast AI with a 10% reduction in hours per worker, phased in over 2027-2032. On the calibrated baseline.",
   "params": {
     "policy": { "hoursReduction": 0.10 }
   }
