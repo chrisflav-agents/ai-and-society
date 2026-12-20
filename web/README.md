@@ -131,3 +131,7 @@ GitHub Actions*. Until then the deploy job fails; the build and tests still run.
 * Responsive layout; light and dark mode follow the system setting.
 * No cookies, no analytics, no third-party requests. Settings live in the URL fragment,
   which browsers do not send to the server.
+* A Content-Security-Policy `<meta>` tag (GitHub Pages cannot send headers) allows only
+  same-origin scripts, styles and requests; `'wasm-unsafe-eval'` lets the model compile.
+* If the model cannot load (missing or broken files, or no answer within 60 seconds), the page
+  says so instead of waiting forever.

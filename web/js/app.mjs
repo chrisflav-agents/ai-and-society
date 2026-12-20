@@ -23,20 +23,47 @@ const fmt = {
 // ---------------------------------------------------------------------------------------------
 // Model worker
 
+const INIT_TIMEOUT_MS = 60_000;
 const worker = new Worker(new URL("./worker.mjs", import.meta.url), { type: "module" });
 const pending = new Map();
 let nextId = 0;
+let initFailure = null;
+let markReady, markFailed;
+// Settles once the worker has loaded the model, or rejects if it fails or takes too long, so no
+// request is left waiting for a model that will never answer.
+const ready = new Promise((resolve, reject) => { markReady = resolve; markFailed = reject; });
+ready.catch(() => {});
+const initTimer = setTimeout(
+  () => failWorker(`it did not start within ${INIT_TIMEOUT_MS / 1000} seconds`), INIT_TIMEOUT_MS);
+function failWorker(reason) {
+  if (initFailure) return;
+  initFailure = new Error(`The model failed to load: ${reason}`);
+  clearTimeout(initTimer);
+  markFailed(initFailure);
+  for (const p of pending.values()) p.reject(initFailure);
+  pending.clear();
+  worker.terminate();
+  setStatus(initFailure.message, true);
+}
 worker.onmessage = ({ data }) => {
+  if (data.ready) { clearTimeout(initTimer); markReady(); return; }
+  if (data.initError !== undefined) { failWorker(data.initError); return; }
   const p = pending.get(data.id);
+  if (!p) return;
   pending.delete(data.id);
   if (data.error) p.reject(new Error(data.error)); else p.resolve(data.response);
 };
-worker.onerror = (e) => setStatus(`The model failed to load: ${e.message}`, true);
-const runModel = (request) => new Promise((resolve, reject) => {
-  const id = nextId++;
-  pending.set(id, { resolve, reject });
-  worker.postMessage({ id, request });
-});
+worker.onerror = (e) => { e.preventDefault(); failWorker(e.message || "the worker script could not be loaded"); };
+worker.onmessageerror = () => failWorker("a message from the worker could not be read");
+const runModel = async (request) => {
+  await ready;
+  return new Promise((resolve, reject) => {
+    if (initFailure) { reject(initFailure); return; }
+    const id = nextId++;
+    pending.set(id, { resolve, reject });
+    worker.postMessage({ id, request });
+  });
+};
 
 // ---------------------------------------------------------------------------------------------
 // State
@@ -145,7 +172,7 @@ async function runYours() {
     setStatus(`Your scenario: ${p.label}${isModified() ? ", modified" : ""}. Computed in your browser.`);
     render();
   } catch (e) {
-    setStatus(`These settings are not a valid scenario: ${e.message}`, true);
+    setStatus(e === initFailure ? e.message : `These settings are not a valid scenario: ${e.message}`, true);
   } finally {
     running = false;
     $("results").classList.remove("busy");
@@ -321,7 +348,7 @@ async function runBacktest() {
       });
     }
   } catch (e) {
-    status.textContent = `The back-test failed with these values: ${e.message}`;
+    status.textContent = e === initFailure ? e.message : `The back-test failed with these values: ${e.message}`;
   } finally {
     backtestRunning = false;
     if (backtestAgain) { backtestAgain = false; runBacktest(); }
@@ -371,4 +398,4 @@ async function main() {
   runBacktest();
 }
 
-main().catch((e) => setStatus(`The explorer failed to start: ${e.message}`, true));
+main().catch((e) => setStatus(e === initFailure ? e.message : `The explorer failed to start: ${e.message}`, true));
