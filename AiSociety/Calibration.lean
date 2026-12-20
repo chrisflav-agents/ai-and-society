@@ -18,7 +18,7 @@ A calibration is described by a JSON file (see `calibration/*.json` and `docs/ca
   range the estimated parameters are re-calibrated and the scenarios re-run;
 * `compare`: simulated and observed series to set side by side (used by the back-tests).
 
-Parameters are addressed by JSON paths into the scenario (`groups[1].taskShare`); one
+Parameters are addressed by JSON paths into the scenario's `params` (`groups[1].taskShare`); one
 calibrated quantity may set several paths as `offset + factor · θ` (for example
 `laborForceShare` of both groups, or both groups' productivity growth).
 
@@ -155,15 +155,18 @@ inductive Stat where
   | growth (fromY toY : Float)
   /-- `x(to) / x(from)`. -/
   | ratio (fromY toY : Float)
+  /-- Largest / smallest value over `[from, to]`. -/
+  | max (fromY toY : Float)
+  | min (fromY toY : Float)
   /-- A quantile across the groups in `groupColumn` of their logistic diffusion slopes. -/
   | diffusion (groupColumn : String) (startYear : Float) (q : Float)
   deriving Repr, Inhabited
 
-/-- A target or input value: a literal, or a statistic of a series. `window` averages each
-point value over `year ± window`. -/
+/-- A target or input value: a literal, or a statistic of a series times `multiply`. `window`
+averages each point value over `year ± window`. -/
 inductive ValueSpec where
   | literal (x : Float)
-  | stat (series : SeriesSpec) (stat : Stat) (window : Float)
+  | stat (series : SeriesSpec) (stat : Stat) (window : Float) (multiply : Float)
   deriving Repr, Inhabited
 
 /-- One calibrated quantity and the scenario paths it sets: `path := offset + factor · θ`. -/
@@ -294,6 +297,8 @@ def decodeStat (j : Json) : Except String Stat := do
   | "change" => pure (.change (← floatReq j "from") (← floatReq j "to"))
   | "growth" => pure (.growth (← floatReq j "from") (← floatReq j "to"))
   | "ratio" => pure (.ratio (← floatReq j "from") (← floatReq j "to"))
+  | "max" => pure (.max (← floatReq j "from") (← floatReq j "to"))
+  | "min" => pure (.min (← floatReq j "from") (← floatReq j "to"))
   | "diffusion" => pure (.diffusion (strD j "groupColumn" "technology")
       (floatD j "startYear" 0) (floatD j "quantile" 0.5))
   | s => throw s!"unknown stat '{s}'"
@@ -304,7 +309,8 @@ def decodeValue (j : Json) : Except String ValueSpec := do
   | _ =>
     match j.getObjVal? "value" with
     | .ok (.num n) => pure (.literal n.toFloat)
-    | _ => pure (.stat (← decodeSeries j) (← decodeStat j) (floatD j "window" 0))
+    | _ => pure (.stat (← decodeSeries j) (← decodeStat j) (floatD j "window" 0)
+        (floatD j "multiply" 1))
 
 def decodeTargets (j : Json) : Except String (Array Target) := do
   match j.getObjValAs? String "path" with
@@ -349,10 +355,33 @@ def decodeSpec (path : System.FilePath) (j : Json) : Except String Spec := do
            sensitivityScenarios := (arrD sens "scenarios").filterMap (·.getStr?.toOption),
            outputs, compare }
 
-def loadSpec (path : System.FilePath) : IO Spec := do
+/-- Read a calibration file, resolving `extends`: the parent is loaded first; the child's lists
+(`assigned`, `estimated`, `moments`, `compare`) are appended to the parent's, its other keys
+are merged into the parent's (objects key by key) or replace them. -/
+partial def loadSpecJson (path : System.FilePath) (depth : Nat := 0) : IO Json := do
+  if depth > 8 then throw <| IO.userError s!"{path}: 'extends' nested too deeply"
   let j ← match Json.parse (← IO.FS.readFile path) with
     | .ok j => pure j
     | .error e => throw <| IO.userError s!"{path}: {e}"
+  match j.getObjValAs? String "extends", j with
+  | .ok parent, .obj own =>
+    -- paths inside the parent are relative to the parent's directory; both live in the same
+    -- directory here
+    let pj ← loadSpecJson (parentDir path / parent) (depth + 1)
+    let .obj po := pj | throw <| IO.userError s!"{parent}: not an object"
+    let merged := own.foldl (init := po) fun acc k v =>
+      if k == "extends" then acc else
+      match acc.get? k, v with
+      | some (.arr a), .arr b =>
+        if ["assigned", "estimated", "moments", "compare"].contains k then acc.insert k (.arr (a ++ b))
+        else acc.insert k v
+      | some (.obj a), .obj _ => acc.insert k (mergeJson (.obj a) v)
+      | _, _ => acc.insert k v
+    return .obj merged
+  | _, _ => return j
+
+def loadSpec (path : System.FilePath) : IO Spec := do
+  let j ← loadSpecJson path
   match decodeSpec path j with
   | .ok s => pure s
   | .error e => throw <| IO.userError s!"{path}: {e}"
@@ -396,6 +425,12 @@ def evalStat (s : Series) (stat : Stat) (window : Float) : Except String Float :
   | .change a b => pure ((← pointValue s b window) - (← pointValue s a window))
   | .growth a b => pure (Float.log ((← pointValue s b window) / (← pointValue s a window)) / (b - a))
   | .ratio a b => pure ((← pointValue s b window) / (← pointValue s a window))
+  | .max a b =>
+    let xs := s.window a b
+    if xs.isEmpty then throw "no observations for max" else pure (xs.foldl Max.max (-1e300))
+  | .min a b =>
+    let xs := s.window a b
+    if xs.isEmpty then throw "no observations for min" else pure (xs.foldl Min.min 1e300)
   | .diffusion _ _ _ => throw "diffusion statistic needs a grouped data series"
 
 def diffusionSlopes (tables : Tables) (s : SeriesSpec) (groupColumn : String) (startYear : Float) :
@@ -416,10 +451,11 @@ def diffusionSlopes (tables : Tables) (s : SeriesSpec) (groupColumn : String) (s
 
 def evalValue (tables : Tables) (records : Array YearRecord) : ValueSpec → Except String Float
   | .literal x => pure x
-  | .stat s (.diffusion gc y0 q) _ => do
+  | .stat s (.diffusion gc y0 q) _ mult => do
     let ks := (← diffusionSlopes tables s gc y0).map (·.2)
-    pure (s.scale * quantile ks q)
-  | .stat s stat window => do evalStat (← evalSeries tables records s) stat window
+    pure (mult * s.scale * quantile ks q)
+  | .stat s stat window mult => do
+    pure (mult * (← evalStat (← evalSeries tables records s) stat window))
 
 partial def addSeriesFiles (out : Array String) (s : SeriesSpec) : Array String :=
   let out := match s.source with
@@ -434,7 +470,7 @@ def dataFiles (spec : Spec) : Array String := Id.run do
   let mut out : Array String := #[]
   let addValue (out : Array String) : ValueSpec → Array String
     | .literal _ => out
-    | .stat s _ _ => addSeriesFiles out s
+    | .stat s _ _ _ => addSeriesFiles out s
   for a in spec.assigned do out := addValue out a.value
   for m in spec.moments do out := addValue (addValue out m.model) m.data
   for s in spec.sensitivity do out := addValue (addValue out s.low) s.high
@@ -450,7 +486,7 @@ def loadTables (spec : Spec) : IO Tables :=
 
 def applyTargets (j : Json) (targets : Array Target) (θ : Float) : Except String Json :=
   targets.foldlM (m := Except String) (init := j) fun (j : Json) (t : Target) => do
-    setPath j (← parsePath t.path) (jsonFloat (t.offset + t.factor * θ))
+    setPath j (.key "params" :: (← parsePath t.path)) (jsonFloat (t.offset + t.factor * θ))
 
 def applyAll (j : Json) (ts : Array (Array Target)) (θ : Vec) : Except String Json :=
   (Array.range ts.size).foldlM (m := Except String) (init := j) fun (j : Json) (i : Nat) =>
@@ -462,7 +498,7 @@ def scenarioOf (j : Json) : Except String Scenario := decodeScenario j
 /-- Value of the first path of a calibrated quantity, inverted through `offset + factor · θ`. -/
 def currentValue (j : Json) (targets : Array Target) : Except String Float := do
   let t := targets[0]!
-  let v ← getFloat j t.path
+  let v ← getFloat j ("params." ++ t.path)
   return (v - t.offset) / t.factor
 
 def withYears (j : Json) (years : Option Nat) : Except String Json :=
@@ -731,7 +767,7 @@ def runCalibration (spec : Spec) (log : String → IO Unit := fun _ => pure ()) 
   let comparisons ← ex (spec.compare.mapM fun c => do pure (c, ← compareRows tables recs c))
   let mut diffusion := #[]
   for a in spec.assigned do
-    if let .stat s (.diffusion gc y0 _) _ := a.value then
+    if let .stat s (.diffusion gc y0 _) _ _ := a.value then
       diffusion := ← ex (diffusionSlopes tables s gc y0)
   return { spec, fit, provisionalAssigned := provA, provisionalEstimated := provE,
            outputs := outs, outputSe := outSe, outputsProvisional := outsProv,
@@ -760,7 +796,7 @@ def fitStats (rows : Array (Float × Float × Float)) : Float × Float × Nat :=
 
 def valueSource : ValueSpec → String
   | .literal x => s!"literature value {fmtA x}"
-  | .stat s st w =>
+  | .stat s st w mult =>
     let src := match s.source with
       | .data f c filt =>
         let fs := filt.map (fun (k, v) => s!"{k}={v}")
@@ -772,6 +808,7 @@ def valueSource : ValueSpec → String
         | .model f g => src ++ s!" / model `{f}`" ++ (match g with | some i => s!"[{i}]" | none => "")
       | none => src
     let src := if s.scale != 1 then s!"{fmtA s.scale} × " ++ src else src
+    let src := if mult != 1 then s!"{fmtA mult} × " ++ src else src
     let win := if w > 0 then s!", ±{fmt w 0}-year average" else ""
     let st := match st with
       | .value y => s!"value in {fmt y 0}{win}"
@@ -785,6 +822,8 @@ def valueSource : ValueSpec → String
       | .change a b => s!"change {fmt a 0}–{fmt b 0}{win}"
       | .growth a b => s!"log growth rate {fmt a 0}–{fmt b 0}{win}"
       | .ratio a b => s!"ratio {fmt b 0}/{fmt a 0}{win}"
+      | .max a b => s!"maximum {fmt a 0}–{fmt b 0}"
+      | .min a b => s!"minimum {fmt a 0}–{fmt b 0}"
       | .diffusion _ y0 q => s!"quantile {fmt q 2} of logistic diffusion slopes (technologies from {fmt y0 0})"
     s!"{src}, {st}"
 
@@ -852,7 +891,7 @@ def report (r : Result) : String := Id.run do
     L := L.push ""
     L := L.push s!"{r.diffusion.size} technologies; quartiles of `k`: {fmt (quantile ks 0.25) 3}, {fmt (quantile ks 0.5) 3}, {fmt (quantile ks 0.75) 3}."
     L := L.push ""
-  if !spec.outputs.isEmpty && !spec.sensitivityScenarios.isEmpty then
+  if !r.outputs.isEmpty then
     L := L.push "## Scenario outputs"
     L := L.push ""
     L := L.push "Calibrated values with the delta-method standard error that comes from the estimated parameters only (it ignores the uncertainty of the parameters set from data or the literature, which the sensitivity table covers), next to the provisional parameters."
@@ -866,7 +905,7 @@ def report (r : Result) : String := Id.run do
       L := L.push (mdRow ([s!"{nm} (provisional)"] ++ (List.range spec.outputs.size).map fun o =>
         fmtA r.outputsProvisional[s]![o]!))
     L := L.push ""
-  if !r.sensitivity.isEmpty then
+  if !r.sensitivity.isEmpty && !r.outputs.isEmpty then
     L := L.push "## Sensitivity"
     L := L.push ""
     L := L.push ("Each row moves one parameter to the low and the high end of its range, re-calibrates the estimated parameters to the same moments, and re-runs the scenarios. Entries are `low / high` outputs; the fit column gives the objective after re-calibration (calibrated: " ++ fmtA fit.objective ++ ").")

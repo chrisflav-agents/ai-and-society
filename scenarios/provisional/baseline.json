@@ -11,6 +11,7 @@
     "production": {
       "capitalElasticity": 0.3,
       "taskElasticity": 0.7,
+      "skillElasticity": 0.7,
       "tfpGrowth": 0.003,
       "wealthToOutput": 3.0
     },

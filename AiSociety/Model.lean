@@ -85,26 +85,38 @@ structure Production' where
   mpl : Array Float
   deriving Repr, Inhabited
 
-/-- (P1–P5) Output and marginal products for given capital stocks, employment and automation. -/
+/-- (P1–P5) Output and marginal products for given capital stocks, employment and automation.
+The task aggregate is nested (P2): the labour-performed tasks of all groups form a bundle `B`
+with elasticity `σ_L` between groups, and `B` and the AI-performed tasks are combined with
+elasticity `σ`. -/
 def produce (p : Params) (x : Exogenous) (K C : Float) (employed automated : Array Float) :
     Production' :=
   let β := p.production.capitalElasticity
   let σ := p.production.taskElasticity
+  let σL := p.production.skillElasticity
   let n := p.groups.size
   -- (P3) task shares, (P4) effective inputs
   let sC := (List.range n).foldl (fun acc i => acc + automated[i]! * p.groups[i]!.taskShare) (0 : Float)
+  let sL := 1 - sC
   let aiFactor : Factor := { share := sC, input := max C 1e-12 }
   let laborFactors : Array Factor := (Array.range n).map fun i =>
     { share := (1.0 - automated[i]!) * p.groups[i]!.taskShare,
       input := max (x.hours * x.laborProductivity[i]! * employed[i]!) 1e-12 }
-  let X := taskAggregate σ (#[aiFactor] ++ laborFactors)
+  -- (P2) labour bundle: `B = S_L · M`, `M` the CES power mean of `x_g / S_g` with weights
+  -- `S_g / S_L`, so that `B` enters the outer aggregate like a factor with share `S_L`
+  let inner : Array Factor := laborFactors.map fun f =>
+    { share := if sL > 0 then f.share / sL else 0, input := if sL > 0 then f.input / sL else 0 }
+  let M := taskAggregate σL inner
+  let bundle : Factor := { share := sL, input := max (sL * M) 1e-12 }
+  let X := taskAggregate σ #[aiFactor, bundle]
   let Y := output β x.tfp K X
   let common := (1 - β) * Y / X
+  let dXdB := taskMarginal σ X bundle
   { output := Y, taskAggregate := X,
     mpk := β * Y / K,
     mpc := common * taskMarginal σ X aiFactor,
     mpl := (Array.range n).map fun i =>
-      common * taskMarginal σ X laborFactors[i]! * x.hours * x.laborProductivity[i]! }
+      common * dXdB * taskMarginal σL M inner[i]! * x.hours * x.laborProductivity[i]! }
 
 /-- (K1) Split of wealth `W` into traditional capital and AI capital (in efficiency units) that
 equalises the after-tax net returns `(1 − τ_K)(MPK − δ_K) = (1 − τ_K)(1 − τ_C)(MPC / p_C − δ_C − g_p)`
@@ -172,7 +184,10 @@ def initialState (p : Params) : Calibration × State := Id.run do
   let mut W := p.production.wealthToOutput
   for _ in [0:200] do
     let (K, C) := splitWealth p x W employed automated
-    W := p.production.wealthToOutput * (produce p x K C employed automated).output
+    let W' := p.production.wealthToOutput * (produce p x K C employed automated).output
+    let done := (W' - W).abs ≤ 1e-15 * W
+    W := W'
+    if done then break
   let (K, C) := splitWealth p x W employed automated
   let prod := produce p x K C employed automated
   let groups := (Array.range n).map fun i =>

@@ -27,8 +27,12 @@ structure Simulation where
 structure Production where
   /-- `β`: output elasticity of traditional capital. -/
   capitalElasticity : Float
-  /-- `σ`: elasticity of substitution between tasks. -/
+  /-- `σ`: elasticity of substitution between AI-performed tasks and the bundle of
+  labour-performed tasks. -/
   taskElasticity : Float
+  /-- `σ_L`: elasticity of substitution between the tasks of different skill groups within the
+  labour bundle (P2). With `σ_L = σ` the aggregate is a single CES over all tasks. -/
+  skillElasticity : Float
   /-- `g_Z`: growth rate of total factor productivity. -/
   tfpGrowth : Float
   /-- `Ω`: initial ratio of wealth (K + p_C C) to annual output. -/
@@ -204,6 +208,8 @@ def Params.validate (p : Params) : List String := Id.run do
   errs := check (0 < p.production.capitalElasticity && p.production.capitalElasticity < 1)
     "production.capitalElasticity must lie in (0, 1)" errs
   errs := check (p.production.taskElasticity > 0) "production.taskElasticity must be positive" errs
+  errs := check (p.production.skillElasticity > 0) "production.skillElasticity must be positive"
+    errs
   errs := check (p.production.wealthToOutput > 0) "production.wealthToOutput must be positive" errs
   errs := check (0 < p.labourMarket.bargainingPower && p.labourMarket.bargainingPower < 1)
     "labourMarket.bargainingPower must lie in (0, 1)" errs

@@ -73,6 +73,7 @@
           "required": [
             "capitalElasticity",
             "taskElasticity",
+            "skillElasticity",
             "tfpGrowth",
             "wealthToOutput"
           ],
@@ -85,7 +86,12 @@
             },
             "taskElasticity": {
               "type": "number",
-              "description": "σ: elasticity of substitution between tasks (P2).",
+              "description": "σ: elasticity of substitution between AI-performed tasks and the bundle of labour-performed tasks (P2).",
+              "exclusiveMinimum": 0
+            },
+            "skillElasticity": {
+              "type": "number",
+              "description": "σ_L: elasticity of substitution between the tasks of different skill groups within the labour bundle (P2); σ_L = σ gives a single CES over all tasks.",
               "exclusiveMinimum": 0
             },
             "tfpGrowth": {

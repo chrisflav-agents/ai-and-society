@@ -563,8 +563,9 @@ def process_pwt(manifest, args):
         ky = get["rnna"] / get["rgdpna"] if get["rnna"] and get["rgdpna"] else None
         kyc = get["cn"] / get["cgdpo"] if get["cn"] and get["cgdpo"] else None
         gpc = get["rgdpna"] / get["pop"] if get["rgdpna"] and get["pop"] else None
+        gpw = get["rgdpna"] / get["emp"] if get["rgdpna"] and get["emp"] else None
         out.append([v[col["countrycode"]], int(v[col["year"]]), get["labsh"], get["delta"], ky,
-                    kyc, get["csh_i"], gpc, get["pop"], get["emp"], get["avh"], get["hc"],
+                    kyc, get["csh_i"], gpc, gpw, get["pop"], get["emp"], get["avh"], get["hc"],
                     get["irr"]])
     write_csv(
         "pwt-11.csv",
@@ -582,6 +583,8 @@ def process_pwt(manifest, args):
          ("investment_share", "csh_i: share of gross capital formation at current PPPs"),
          ("gdp_per_capita_real", "rgdpna / pop: real GDP per person, constant national prices "
                                  "(millions of 2021 USD per million people)"),
+         ("gdp_per_worker_real", "rgdpna / emp: real GDP per person engaged, constant national "
+                                 "prices"),
          ("pop", "population, millions"), ("emp", "persons engaged, millions"),
          ("avh", "average annual hours worked by persons engaged"),
          ("hc", "human capital index"),
