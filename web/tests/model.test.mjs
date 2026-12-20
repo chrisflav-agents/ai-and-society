@@ -75,10 +75,19 @@ test("URL state round-trips and is sanitised", () => {
   const hash = encodeState("baseline", "central", values, own);
   assert.equal(hash, "preset=baseline&chain=central&midpoint=2033&ubi=0.1&demand=linear");
   assert.deepEqual(decodeState(`#${hash}`), {
-    preset: "baseline", chain: "central", values: { midpoint: 2033, ubi: 0.1, demand: "linear" },
+    preset: "baseline", chain: "central", values: { midpoint: 2033, ubi: 0.1, demand: "linear" }, scales: {},
   });
   const d = decodeState("#midpoint=1e9&ubi=abc&demand=quadratic&evil=1");
   assert.deepEqual(d.values, { midpoint: 2070 });
+});
+
+test("chosen chart scales round-trip in the URL and are sanitised", () => {
+  const own = readControls(baseline, chain("central"), baseline);
+  const hash = encodeState("baseline", "central", own, own, { wages: "log", gdp: "linear", bad: "cubic" });
+  assert.equal(hash, "preset=baseline&chain=central&scale-wages=log&scale-gdp=linear");
+  assert.deepEqual(decodeState(`#${hash}`).scales, { wages: "log", gdp: "linear" });
+  assert.deepEqual(decodeState("#scale-wages=cubic&scale-=log&scale-g%3Cx=log").scales, {});
+  assert.deepEqual(decodeState("#preset=baseline").scales, {});
 });
 
 test("clamping snaps to the slider grid", () => {
