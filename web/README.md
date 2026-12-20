@@ -78,6 +78,40 @@ python3 -m http.server -d _site           # open http://localhost:8000
 
 The page must be served over HTTP (module workers and `fetch` do not work from `file://`).
 
+### Pinned downloads
+
+`scripts/fetch-wasm-deps.sh` checks everything it downloads before it is used. On a mismatch
+it deletes what it fetched and stops, so a build never runs with an unverified toolchain.
+
+| Download | Check | How the pin was obtained |
+|---|---|---|
+| emsdk (git) | `git rev-parse HEAD` = `EMSDK_COMMIT` | an emsdk commit whose `emscripten-releases-tags.json` knows 7.0.5 |
+| `node-v24.19.0-linux-x64.tar.xz` | sha256 in `EMSDK_ARCHIVES` | `sha256sum` of the download; equal to the value in nodejs.org's `v24.19.0/SHASUMS256.txt` |
+| `<release>-wasm-binaries.tar.xz` (clang, binaryen, emscripten) | sha256 in `EMSDK_ARCHIVES` | `sha256sum` of the download (Google publishes no checksums); the same value on two separate downloads, and the unpacked tree builds a `model.wasm` that matches the native CLI byte for byte (`web/tests`) |
+| Lean source tarball at `LEAN_TAG` | sha256 `LEAN_SHA256` | `sha256sum` of `github.com/leanprover/lean4/archive/refs/tags/<tag>.tar.gz`; the same value on two separate downloads |
+| libuv (git, tag `LIBUV_TAG`) | `git rev-parse HEAD` = `LIBUV_COMMIT` | `git ls-remote https://github.com/libuv/libuv 'v1.53.0^{}'` |
+
+emsdk itself verifies nothing, so the script downloads the two archives first, checks them,
+and runs `emsdk install` with `EMSDK_KEEP_DOWNLOADS=1`, which makes emsdk unpack those files
+instead of fetching its own copies. Afterwards it fails if `emsdk/downloads/` contains any
+file other than the pinned archives, and checks their hashes again.
+
+**Updating a pin.** The script refuses to run when `lean-toolchain` names a different tag
+than `LEAN_TAG`. To move to a new Lean toolchain, Emscripten version or libuv tag:
+
+1. Lean: set `LEAN_TAG`, then `curl -sSfL https://github.com/leanprover/lean4/archive/refs/tags/<tag>.tar.gz | sha256sum`
+   into `LEAN_SHA256`.
+2. libuv: set `LIBUV_TAG` and put the commit from `git ls-remote https://github.com/libuv/libuv '<tag>^{}'`
+   into `LIBUV_COMMIT`.
+3. Emscripten: set `EMSDK_COMMIT` to the emsdk commit for the release and `EMSCRIPTEN_VERSION`.
+   Run `EMSDK_KEEP_DOWNLOADS=1 ./emsdk install <version>` in a scratch clone of that commit;
+   its output lists the URLs it downloads. Put the file names, URL paths and `sha256sum` of
+   the files in `emsdk/downloads/` into `EMSDK_ARCHIVES` (check node against nodejs.org's
+   `SHASUMS256.txt`).
+4. Run the script into an empty directory, build the site and run `node --test web/tests`.
+
+Changing the script changes the CI cache key, so CI fetches and checks everything again.
+
 ## Publishing
 
 `.github/workflows/pages.yml` builds and tests the site on every push and pull request. On
