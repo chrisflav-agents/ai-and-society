@@ -23,6 +23,9 @@ export function getPath(obj, path) {
 const pct = (digits = 0) => (v) => `${(v * 100).toFixed(digits)}%`;
 const fixed = (digits) => (v) => v.toFixed(digits);
 const times = (v) => `${v.toFixed(1)}×`;
+const mean = (xs) => xs.reduce((a, x) => a + x, 0) / xs.length;
+/** Values at or above this mean "no cap" (the scenario files use 100). */
+export const NO_CAP = 10;
 
 /** Economy controls. `path` is relative to `params`; `group` is the index in `params.groups`. */
 function param(id, section, label, path, min, max, step, format, help) {
@@ -74,12 +77,13 @@ export const CONTROLS = [
   param("adoption", "ai", "Adoption speed", ["adoption", "speed"],
     0.02, 0.8, 0.005, fixed(3), "Logistic adoption rate κ per year once automation pays; the calibrated value is the median of past technologies."),
   {
-    id: "newTasks", section: "ai", label: "New-task creation (× calibrated pace)",
-    min: 0, max: 4, step: 0.1, format: times,
-    help: "Rate at which new labour-intensive tasks appear, relative to the calibrated baseline (ν).",
-    get: (sc, base) => sc.params.groups[0].newTaskRate / base.params.groups[0].newTaskRate,
-    set: (patch, v, sc, base) => {
-      base.params.groups.forEach((g, i) => { patch.groups[i].newTaskRate = g.newTaskRate * v; });
+    id: "newTasks", section: "ai", label: "New-task creation (share of tasks per year)",
+    min: 0, max: 0.03, step: 0.0005, format: pct(2),
+    help: "Rate at which new labour-intensive tasks appear (ν), averaged over the groups; the calibrated baseline has 0.5% a year. Moving it scales both groups' rates in proportion.",
+    get: (sc) => mean(sc.params.groups.map((g) => g.newTaskRate)),
+    set: (patch, v, sc) => {
+      const m = mean(sc.params.groups.map((g) => g.newTaskRate));
+      sc.params.groups.forEach((g, i) => { patch.groups[i].newTaskRate = m > 0 ? g.newTaskRate * (v / m) : v; });
     },
   },
   param("priceDecline", "ai", "AI capital gets cheaper by (per year)", ["aiCapital", "priceDecline"],
@@ -100,14 +104,14 @@ export const CONTROLS = [
     0.3, 0.95, 0.01, fixed(2), "Elasticity between AI-performed tasks and labour. The key uncertainty: estimates 0.4–1.25; at 0.9 and above fast AI makes output explode."),
   param("sigmaL", "structure", "Substitutability between skill groups (σ_L)", ["production", "skillElasticity"],
     0.8, 3, 0.05, fixed(2), "Katz & Murphy (1992): 1.4; later estimates 1.6–2.9."),
-  chainParam("providers", "Number of frontier model providers", ["providers", "number"],
-    1, 20, 1, fixed(0), "Cournot competitors; their markup is capped by open-weight models.", "constant"),
+  chainParam("providers", "Effective number of frontier model providers", ["providers", "number"],
+    1, 20, 0.1, fixed(1), "Cournot competitors; their markup is capped by open-weight models.", "constant"),
   chainParam("computeMarkup", "Compute scarcity markup at the start", ["compute", "markup", "initial"],
     0, 3, 0.05, pct(), "Markup of compute and energy over cost in 2025; it fades to its final value."),
   chainParam("openWeight", "Open-weight cap on provider markups (long run)", ["providers", "openWeightPremium", "final"],
-    0, 1.5, 0.01, pct(), "Quality premium of frontier over open-weight models, which caps the providers' markup."),
-  chainParam("intermediaries", "Number of intermediaries (apps, platforms)", ["intermediaries", "number"],
-    1, 30, 1, fixed(0), "Cournot competitors between providers and adopting firms.", "constant"),
+    0, 2.5, 0.01, (v) => (v >= NO_CAP ? "no cap" : pct()(v)), "Quality premium of frontier over open-weight models, which caps the providers' markup."),
+  chainParam("intermediaries", "Effective number of intermediaries (apps, platforms)", ["intermediaries", "number"],
+    1, 30, 0.1, fixed(1), "Cournot competitors between providers and adopting firms.", "constant"),
   chainParam("passThrough", "Pass-through to consumers (long run)", ["adopters", "passThrough", "final"],
     0, 1, 0.01, pct(), "Share of the adopting firms' cost savings passed on in lower prices."),
 ];
