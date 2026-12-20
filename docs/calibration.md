@@ -125,7 +125,7 @@ household technologies; firms may adopt automation faster or slower.
 | `a_r(0)` automated share of routine tasks (non-routine a third of it) | 0.173 | 0.016 | 0.15 | ICT capital 0.115 of GDP |
 | `m_r` task share of the routine group | 0.341 | 0.015 | 0.48 | college premium 2.07 |
 | `s̄` saving rate | 0.282 | 0.011 | 0.25 | investment 21.5% of GDP |
-| `g_A` labour-augmenting growth | 0.0009 | 0.0036 | 0.01 | GDP per capita growth 1.34%/yr |
+| `g_A` labour-augmenting growth | −0.0012 | 0.0036 | 0.01 | GDP per capita growth 1.34%/yr |
 | `s_r` separation hazard, routine | 0.244 | 0.030 | 0.35 | unemployment, no degree, 4.2% |
 | `s_n` separation hazard, non-routine | 0.127 | 0.017 | 0.20 | unemployment, degree, 2.25% |
 
@@ -142,9 +142,9 @@ stops the capital–output ratio from falling.
 
 Two estimates deserve comment:
 
-* **`g_A` is close to zero.** In the model, the 4%-a-year decline of the ICT price with 17% of
+* **`g_A` is close to zero (−0.0012).** In the model, the 4%-a-year decline of the ICT price with 17% of
   routine tasks automated, together with the start of the AI capability path, already
-  generates about 1% growth per adult in 2025–2035. Little is left for an exogenous trend.
+  generates most of the model's 1.1% growth per adult in 2025–2035; TFP adds 0.47 points.
   This is a property of the model, not a finding about the world: it attributes trend growth
   to ICT deepening that growth accounting attributes only in part to ICT. The standard error
   (0.0036) is as large as the estimate.
@@ -160,10 +160,10 @@ provisional parameters:
 
 | | Labour share 2050 | Labour share 2075 | Peak unemployment | Growth per adult 2025–75 | Routine wage 2075/2025 | Peak interest rate |
 |---|---:|---:|---:|---:|---:|---:|
-| baseline, calibrated | 0.547 | 0.539 | 5.2% | 2.3%/yr | 2.8 | 12.4% |
-| baseline, provisional | 0.558 | 0.540 | 8.6% | 3.1%/yr | 4.1 | 15.3% |
-| fast AI, calibrated | 0.426 | 0.555 | 12.9% | 7.1%/yr | 31 | 37% |
-| fast AI on provisional parameters | 0.468 | 0.600 | 15.8% | 8.3%/yr | 59 | 41% |
+| baseline, calibrated | 0.547 | 0.539 | 5.1% | 2.3%/yr | 3.2 | 12.3% |
+| baseline, provisional | 0.558 | 0.540 | 8.5% | 3.1%/yr | 5.1 | 15.3% |
+| fast AI, calibrated | 0.426 | 0.555 | 12.9% | 7.1%/yr | 36 | 37% |
+| fast AI on provisional parameters | 0.468 | 0.600 | 15.7% | 8.4%/yr | 78 | 42% |
 
 (The fast-AI comparison uses the same fast-AI assumptions — including the 10%-a-year AI price
 decline — on both parameter sets.) The calibration lowers baseline growth and the
@@ -175,19 +175,208 @@ adoption is slower. The labour share paths hardly change.
 matter much more than the estimated ones:
 
 * **`σ` dominates.** Between 0.5 and 0.9, the fast-AI labour share in 2075 ranges from 0.61 to
-  0.36, growth from 5.0% to 12.6% a year and the routine wage multiple from 12 to 317. In the
+  0.36, growth from 4.9% to 12.6% a year and the routine wage multiple from 14 to 364. In the
   baseline, the 2075 labour share ranges from 0.59 to 0.45. The calibration cannot narrow
-  this: all values of `σ` fit today's data about equally well (objective 2.5 vs 3.2).
+  this: all values of `σ` fit today's data about equally well (objective 2.5 vs 3.3).
 * **The AI-capital price decline `g_p`** (0.02–0.10) moves the baseline labour share in 2075
-  between 0.50 and 0.60 (a faster decline *raises* it because `σ < 1`) and growth between 2.1%
+  between 0.50 and 0.60 (a faster decline *raises* it because `σ < 1`) and growth between 2.0%
   and 2.5%.
 * **Adoption speed `κ`** (interquartile range) moves the baseline labour share in 2050 between
   0.57 and 0.53.
 * **Displacement and retraining** (`χ`, `ρ_M`) set the unemployment peak. In fast AI it lies
-  between 8.5% and 17.0% for `χ` from 0.25 to 0.75, and between 17.8% and 9.7% for `ρ_M` from
+  between 8.4% and 17.0% for `χ` from 0.25 to 0.75, and between 17.7% and 9.6% for `ρ_M` from
   0.25 to 1. Neither changes the long-run outcome. These two parameters have no empirical
   counterpart in our data. The calibration targets they would need are re-employment rates
   of displaced workers (BLS Displaced Worker Survey) and transition data after the China
   shock.
 * `σ_L`, `η`, `ℓ` and `ν` change the outputs by less than 0.01 in the labour share and 0.2
   points in unemployment.
+
+## 4. Is the calibrated model stable?
+
+`lake test` re-runs the baseline calibration from the data and requires that it reproduces
+`scenarios/baseline.json` to within a relative 10⁻⁶. It also requires that the optimiser
+converged and that `J'WJ` is invertible, so the moments identify the estimated parameters
+locally. The sensitivity table shows that the estimates themselves are stable across the
+literature ranges: `β` stays within 0.35–0.37, `s̄` within 0.278–0.284 and `s_r`, `s_n` do
+not move. Only the parameters tied to the task structure (`a_r(0)`, `m_r`, `g_A`) adjust,
+as they should, when `σ`, `σ_L` or the AI-capital parameters change.
+
+## 5. Back-test: computerisation in the United States, 1980–2024
+
+**Design.** The question is whether the model, given the technology that actually arrived,
+produces the labour-market outcomes that actually happened. We read AI capital as ICT capital
+(computers, communication equipment, software) and start the model in 1980
+(`calibration/us-1980-backtest.json`, report
+[`calibration/us-1980-backtest.md`](calibration/us-1980-backtest.md)). The literature
+parameters (`σ`, `σ_L`, `η`, `ℓ`, `χ`, `ρ_M`, `ν`) are those of the 2025 baseline. The
+calibration then sets three groups of inputs, and nothing else:
+
+1. *the 1980 economy*: labour share 0.62, ICT capital 0.085 of GDP, college premium 1.85,
+   investment 24% of GDP and unemployment 7.5% (1976–1985) are matched exactly by `β`,
+   `a_r(0)`, `m_r`, `s̄` and `s_r`; the depreciation rate, the capital–output ratio and the
+   job-finding hazard are set from 1976–1985 data;
+2. *the technology input*: the ICT price falls 5.3% a year relative to the GDP deflator and ICT
+   depreciates at 23% (BEA, 1980–2015). The capability path (`t_mid`, `k`) and the automatable
+   share of routine tasks `φ̄_r` are chosen so that ICT capital relative to GDP follows the
+   data in 1990, 2000, 2010 and 2020;
+3. *labour supply and trend growth*: the workforce grows 1.1% a year (PWT persons engaged),
+   workers retire at 2.5% a year, and the college share of entrants (0.38) is chosen to match
+   the college share of earners in 2015 (0.36, from 0.19 in 1980). `g_A` matches the growth
+   of output per worker, 1.6% a year.
+
+The paths of the labour share, wages by education and unemployment are **not targeted**.
+
+**Result.** The targeted paths fit: ICT capital stays within one point of GDP of the data, and
+output per worker and the college share follow the data. The untargeted paths do not:
+
+| 1980 → 2015 | Data | Model | Model + college trend |
+|---|---:|---:|---:|
+| labour share, change (PWT) | −0.033 | −0.008 | −0.008 |
+| labour share, log change (BLS nonfarm business) | −0.117 | −0.013 | −0.013 |
+| college wage premium in 2015 (1.85 in 1980) | 2.10 | 1.06 | 2.02 |
+| real wage, non-college, log change | +0.13 | +0.68 | +0.79 |
+| real wage, college, log change | +0.26 | +0.12 | +0.86 |
+| unemployment, mean 1990–2015 | 6.1% | 8.4% | 8.5% |
+
+![Back-test: college premium](figures/backtest-premium.svg)
+
+![Back-test: labour share](figures/backtest-labor-share.svg)
+
+![Back-test: non-college real wage](figures/backtest-wage-noncollege.svg)
+
+![Back-test: college real wage](figures/backtest-wage-college.svg)
+
+![Back-test: unemployment](figures/backtest-unemployment.svg)
+
+**What goes wrong, and why.**
+
+* **The college premium falls where it rose.** Between 1980 and 2015 the college share of the
+  workforce almost doubled. In the model this supply shift dominates: even with `σ_L = 1.4` it
+  lowers the premium from 1.85 to 1.06. The demand shift that automation of routine tasks
+  produces is too small to offset it. The calibration puts most of the ICT-driven automation
+  before 1980 (`t_mid` hits its lower bound, 1975) and caps the automatable share of routine
+  tasks at 0.23, because a larger expansion of automation would raise ICT capital above the
+  observed 11–12% of GDP. With the measured ICT stock as the only evidence on automation, the
+  model attributes little of the rising premium to it. This is the canonical result of
+  Katz & Murphy (1992) and Acemoglu & Autor (2011): the premium rose because demand for
+  college labour grew faster than supply, by the order of 3% a year in their estimates. Here it means that the
+  model's automation channel, tied to measured ICT capital, explains little of that demand
+  growth. The literature attributes 50–70% of the change in the US wage structure to
+  automation (Acemoglu & Restrepo 2022), but measures automation by task displacement in
+  industries, not by the value of ICT capital. The sensitivity rows show that no literature
+  value rescues the premium: `σ_L = 2.9` gives 1.46, `σ = 0.5` gives 1.19.
+* **Non-college wages grow far too fast.** With the premium compressed, the model passes the
+  1.6% annual productivity growth to non-college workers (+0.68 log points). In the data their
+  mean real earnings rose by 0.13 log points: the stagnation of non-college wages is the
+  other side of the missing demand shift. (Model wages are in units of output, data wages are
+  deflated by the CPI, which rose about 0.15 log points more than the GDP deflator over the
+  period; this explains a small part of the gap.)
+* **The labour share falls by a quarter of the observed decline** (−0.008 vs −0.033 in PWT,
+  −0.013 vs −0.117 log points in the BLS nonfarm business sector). ICT capital income in the
+  model barely rises, because the ICT value share is flat in the data and ICT is the only
+  capital that substitutes for labour. The parts of the decline that the literature attributes
+  to markups and superstar firms (Autor et al. 2020), to housing, or to globalisation are not
+  in the model.
+* **Unemployment** is 2–4 points too high from the mid-1980s on. It starts at the 1976–1985
+  average and stays there, while in the data it trended down until 2019. The model has no
+  business cycle and no demographic shift in the age structure. Entrants start as job
+  seekers, which adds about one point of frictional unemployment in the college group, where
+  entry is large relative to the stock.
+
+**The variant with a college productivity trend** (`us-1980-backtest-sbtc.json`, report
+[`calibration/us-1980-backtest-sbtc.md`](calibration/us-1980-backtest-sbtc.md)) asks how much
+skill-biased technical change beyond measured ICT the model needs. It adds one parameter, the
+productivity growth of college workers, and one moment, the 2015 premium. It fits the premium (2.02 in
+2015 against 2.08 in the data) but only with an implausible split of productivity growth:
+4.7% a year for college workers and −1.0% (the lower bound of the search) for non-college
+workers, a relative trend of 5.7% a year. The fit of everything else gets worse (objective
+38.6 against 9.1): output per worker grows 2.7% a year instead of 1.6%, and both groups' real
+wages grow far faster than in the data (+0.79 and +0.86 log points against +0.13 and +0.26).
+The labour share still hardly moves (−0.008). An exogenous skill bias can fix the relative
+wage only by breaking the absolute ones. The model lacks a mechanism that lowers non-college
+*demand* — such as automation of their tasks on a much larger scale than the ICT stock implies
+— rather than raising college productivity.
+
+**Verdict.** The model passes the parts of the back-test that are close to its targets:
+output, ICT capital and the education mix. It fails the parts that matter for the questions
+the project asks — wages by skill and the labour share — unless an outside skill-biased trend
+is added. The failure has three lessons for the AI scenarios:
+
+1. The automation channel as calibrated here, from the value of ICT capital, is weak. The
+   AI scenarios assume a far larger automation frontier (`φ̄ = 0.45` in the baseline, 0.75 in
+   fast AI), so their labour-market effects come from that scenario assumption, not from
+   anything the past data have validated.
+2. The forward scenarios keep the education mix of entrants fixed, which removes the supply
+   force that dominated 1980–2015.
+3. The labour-share results should be read as the part of labour-share dynamics that comes
+   from task automation; other forces of the same size are not modelled.
+
+## 6. The industrial revolution: data assembled, model not yet mapped
+
+The survey proposed a second back-test: Engels' pause in Britain. `data/uk-industrial-revolution.csv`
+has the series it needs, from the Bank of England's millennium dataset and Clark (2010):
+
+| | 1780 | 1800 | 1820 | 1840 | 1860 | 1780–1840 |
+|---|---:|---:|---:|---:|---:|---:|
+| output per worker (GDP/employment, £ 2013 thousands) | 3.71 | 4.22 | 4.53 | 5.52 | 6.52 | +49% |
+| real consumption earnings, BoE preferred (1900 = 100) | 45.5 | 37.2 | 48.6 | 50.8 | 59.2 | +12% |
+| real earnings, Feinstein (1998) (1835 = 100) | 79.9 | 65.4 | 85.5 | 89.3 | 104.0 | +12% |
+| real wage, Clark (2009, 2014) (index) | 0.260 | 0.196 | 0.299 | 0.325 | 0.415 | +25% |
+| wage share of factor income, Clark (England) | 0.728 | 0.685 | 0.713 | 0.729 | 0.715 | ±0 |
+| capital services (£ 2013 bn) | 1.27 | 1.71 | 2.29 | 3.60 | 6.39 | +183% |
+
+The data confirm the pause in real wages: output per worker rose by half from 1780 to 1840
+while the BoE and Feinstein real wages rose by 12% (Clark's by a quarter). Wages then caught
+up after 1840 (Allen 2009). They do **not** confirm the second half of Allen's account, the
+fall of the labour share from 50% to 45%: Clark's wage share of factor income is flat at
+0.71–0.73. The BoE's own labour share starts only in 1855.
+
+We have not mapped this episode into the model. Two pieces are missing:
+
+* a counterpart of AI capital. The data have total capital services but no machinery stock
+  (Feinstein's estimates of industrial capital are not in machine-readable form);
+* a skill split. The model's groups would have to be, say, handloom weavers and other
+  workers, and no wage data by group exist for the period.
+
+Without them, a calibration would have to choose the technology path freely, and the
+"back-test" would only show that the model can be made to produce a pause. The data are in
+the repository for whoever adds those pieces.
+
+## 7. Limitations of the calibration
+
+* **One country, one period.** The baseline is calibrated to the US in 2015–2024. European
+  labour markets have job-finding rates of a fifth to a tenth of the US rate (Hobijn & Şahin
+  2009); `data/` has Eurostat and OECD unemployment and ILO/PWT labour shares for Germany,
+  France, the UK and Japan, but no flow data, so a European calibration is left open.
+* **ICT stands in for AI capital.** Depreciation, the price decline and the initial automated
+  share are those of ICT. AI-specific capital (data centres, models) may depreciate and get
+  cheaper at different rates; the sensitivity rows for `δ_C` and `g_p` show what that changes.
+* **Targets are point values with judged uncertainty.** The target s.d. are not sampling
+  errors, so the standard errors are statements about how precisely the model is pinned down
+  *given* those tolerances.
+* **The literature parameters carry most of the uncertainty** and the data used here cannot
+  narrow them: `σ` (task elasticity), `χ` and `ρ_M` (displacement and retraining) and the
+  scenario choices on future capability.
+* **The back-test fails on wages and the labour share.** The scenarios should be read with §5
+  in mind.
+
+## References
+
+Cited here and not in [`survey.md`](survey.md):
+
+* Clark, G. (2010). The macroeconomic aggregates for England, 1209–2008. *Research in Economic
+  History* 27, 51–140. https://doi.org/10.1108/S0363-3268(2010)0000027004
+* Comin, D., & Hobijn, B. (2004). Cross-country technology adoption: making the theories face
+  the facts. *Journal of Monetary Economics* 51(1), 39–83.
+  https://doi.org/10.1016/j.jmoneco.2003.07.003
+* Shimer, R. (2012). Reassessing the ins and outs of unemployment. *Review of Economic
+  Dynamics* 15(2), 127–148. https://doi.org/10.1016/j.red.2012.02.001
+* Thomas, R., & Dimsdale, N. (2017). *A millennium of UK data*. Bank of England OBRA dataset,
+  version 3.1. https://www.bankofengland.co.uk/statistics/research-datasets
+
+Data: Penn World Table 11.0 (Feenstra, Inklaar & Timmer 2015; doi:10.34894/FABVLR); BEA NIPA
+and Fixed Assets Accounts; BLS Current Population Survey and Productivity and Costs; US Census
+Bureau CPS Historical Time Series Table A-3; ILOSTAT; Eurostat; OECD; Our World in Data.
+Other works cited (Acemoglu & Autor 2011; Acemoglu & Restrepo 2022; Allen 2009; Autor et al.
+2020; Feinstein 1998; Hobijn & Şahin 2009; Katz & Murphy 1992) are listed in the survey.

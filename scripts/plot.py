@@ -52,9 +52,10 @@ def fmt(v, pct):
     return f"{v:g}"
 
 
-def chart(path, title, subtitle, series, pct=False, log=False, y0=None, dashed=()):
+def chart(path, title, subtitle, series, pct=False, log=False, y0=None, dashed=(), colors=None):
     """series: list of (label, [(year, value)]); labels in `dashed` are drawn dashed (observed
-    data, as opposed to model output)."""
+    data, as opposed to model output); `colors` maps labels to palette slots so that an entity
+    keeps its color across charts."""
     xs = [x for _, pts in series for x, _ in pts]
     ys = [y for _, pts in series for _, y in pts]
     x_lo, x_hi = min(xs), max(xs)
@@ -100,7 +101,7 @@ def chart(path, title, subtitle, series, pct=False, log=False, y0=None, dashed=(
     # lines, then end labels (nudged apart to avoid collisions)
     ends = []
     for i, (label, pts) in enumerate(series):
-        color = SERIES[i]
+        color = SERIES[colors[label]] if colors else SERIES[i]
         d = " ".join(f"{'M' if k == 0 else 'L'}{px(x):.1f},{py(y):.1f}" for k, (x, y) in enumerate(pts))
         dash = ' stroke-dasharray="5 4"' if label in dashed else ""
         out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2"{dash} stroke-linejoin="round" stroke-linecap="round"/>')
@@ -157,8 +158,9 @@ def backtest_charts(cal_dir, fig_dir):
         return
     A, B = compare_series(base), compare_series(sbtc)
     fig = Path(fig_dir)
-    note = "US 1980–2024; dashed: data; model runs from 1980 with the observed ICT price and stock"
+    note = "US; dashed: data; model from 1980 with the observed ICT price and stock"
     m1, m2 = "model", "model + college trend"
+    slots = {"data": 0, "PWT": 0, m1: 1, m2: 2, "BLS nonfarm (log)": 3}
 
     def trio(name, data_label="data"):
         return [(data_label, A[name][1]), (m1, A[name][0]), (m2, B[name][0])]
@@ -167,18 +169,19 @@ def backtest_charts(cal_dir, fig_dir):
           ("BLS nonfarm (log)", A["labour share (BLS nonfarm business)"][1]),
           (m1, A["labour share (PWT)"][0]), (m2, B["labour share (PWT)"][0])]
     chart(fig / "backtest-labor-share.svg", "Back-test: change of the labour share since 1980",
-          note, ls, dashed=("PWT", "BLS nonfarm (log)"))
+          note, ls, dashed=("PWT", "BLS nonfarm (log)"), colors=slots)
     chart(fig / "backtest-premium.svg", "Back-test: college wage premium",
-          note + "; ratio of mean earnings", trio("college wage premium"), dashed=("data",))
+          "US; ratio of mean annual earnings; dashed: data", trio("college wage premium"),
+          dashed=("data",), colors=slots)
     chart(fig / "backtest-wage-noncollege.svg",
           "Back-test: real wage of non-college workers (log change since 1980)",
-          note, trio("real wage, non-college"), dashed=("data",))
+          note, trio("real wage, non-college"), dashed=("data",), colors=slots)
     chart(fig / "backtest-wage-college.svg",
           "Back-test: real wage of college workers (log change since 1980)",
-          note, trio("real wage, college"), dashed=("data",))
+          note, trio("real wage, college"), dashed=("data",), colors=slots)
     chart(fig / "backtest-unemployment.svg", "Back-test: unemployment rate",
-          note + "; the model has no business cycle", trio("unemployment rate"), pct=True, y0=0,
-          dashed=("data",))
+          "US; dashed: data; the model has no business cycle", trio("unemployment rate"),
+          pct=True, y0=0, dashed=("data",), colors=slots)
 
 
 def main(results_dir, fig_dir, cal_dir=None):
@@ -215,12 +218,13 @@ def main(results_dir, fig_dir, cal_dir=None):
     if prov.exists():
         PB, PF = load(prov, "baseline"), load(prov, "fast-ai")
         chart(fig / "calibrated-vs-provisional.svg", "Labour share: calibrated vs. provisional parameters",
-              "Baseline and fast AI; dashed: provisional parameters of the first version",
+              "Baseline and fast AI; dashed: the first, uncalibrated version (scenarios/provisional)",
               [series(T["baseline"], "laborShare", label="baseline"),
                series(T["fast-ai"], "laborShare", label="fast AI"),
                series(PB, "laborShare", label="baseline (prov.)"),
                series(PF, "laborShare", label="fast AI (prov.)")], pct=True,
-              dashed=("baseline (prov.)", "fast AI (prov.)"))
+              dashed=("baseline (prov.)", "fast AI (prov.)"),
+              colors={"baseline": 0, "baseline (prov.)": 0, "fast AI": 1, "fast AI (prov.)": 1})
     if cal_dir:
         backtest_charts(cal_dir, fig_dir)
 

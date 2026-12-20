@@ -130,7 +130,7 @@ a log cost ratio of 0.77, 2.6 widths into the switch). The calibration made AI c
 expensive than the provisional version (`δ_C` 0.29 instead of 0.15; provisional `π ≈ 0.99`),
 but not by enough to make cost bind. An AI tax therefore reduces AI *investment* (K1) and,
 in these scenarios, hardly changes *automation*. Only in `full-automation`, where the
-interest rate climbs above 100%, does `π_g` fall to 0.33 (in 2045). Making the switch bind
+interest rate reaches 72% in 2045, does `π_g` fall to 0.37. Making the switch bind
 needs a calibration of `ς` and of the initial cost ratio, which the data used here do not
 contain (for example the share of technically automatable tasks that are not automated).
 
@@ -493,17 +493,18 @@ sensitivity to the parameters the data do not pin down are in the calibration re
 
 **Technology scenarios.** In the baseline the automated share of routine tasks rises from 17%
 to 41% by 2075. The labour share falls from 59% to a trough of 53% in the early 2060s and ends
-at 54%. Unemployment rises from 3.4% to a peak of 5.2% around 2050, a third of it structural,
-before displaced workers retrain. Output per adult grows 2.3% a year (3.2-fold by 2075). Fast
+at 54%. Unemployment rises from 3.4% to a peak of 5.1% around 2050, a third of it structural,
+before displaced workers retrain. Output per adult grows 2.3% a year (3.1-fold by 2075). Fast
 AI compresses this into the 2030s: unemployment peaks near 13% in 2037, about two thirds of it
 structural (displaced workers who have not yet retrained). The labour share falls to about 37%
 in the early 2040s and then *recovers* to 55% by 2075: with `σ < 1`, once AI capital is
 abundant the remaining labour tasks become the scarce factor, and new tasks keep diluting
 automation. Real wages fall behind output during the transition but are not lower in absolute
 terms at any point, because augmentation and capital deepening raise the marginal product of
-the remaining labour tasks. The college premium widens (2.07 → 2.46) because routine tasks
-are automated faster. Slow adoption spreads the same frontier over decades: unemployment
-barely moves (peak 4.6%), and income gains are smaller. Strong new-task creation keeps the
+the remaining labour tasks. The college premium narrows (2.07 → 1.71 by 2075), although routine
+tasks are automated faster: unemployed routine workers keep moving to the better-paid group
+(L8), and with `σ_L = 1.4` that supply shift outweighs the demand shift. Slow adoption spreads the same frontier over decades: unemployment
+barely moves (peak 4.5%), and income gains are smaller. Strong new-task creation keeps the
 labour share higher (55% in 2075), but in this model it slightly lowers output, because new
 tasks are only modelled as labour-intensive, not as more productive (see limitations).
 
@@ -526,12 +527,11 @@ this in mind.
 ![Policy: Gini](figures/policy-gini.svg)
 
 **Policy variants (fast AI).** Retraining (three times faster) cuts the unemployment peak
-from about 13% to about 8.4% at a small fiscal cost, without changing the long-run outcome; it
-also moves more workers into the non-routine group, which lowers output by 2075 by about 7%
-and widens the premium, because the reallocated workers lower non-routine wages less than
-they raise routine ones. An AI tax of 30% that funds a UBI of 10% of output per adult lowers
-the Gini of disposable income across household types by about 0.06 at the peak (0.35 → 0.29)
-and by 0.05 in 2075. Its output cost is at most about 1% (mid-2040s) and vanishes by 2075.
+from about 13% to about 8.3% at a small fiscal cost. Because it also speeds up reallocation
+(L8), more workers end up in the non-routine group; output in 2075 is about 4% higher and the
+college premium lower (1.34 instead of 1.71). An AI tax of 30% that funds a UBI of 10% of output per adult lowers
+the Gini of disposable income across household types by about 0.06 at the peak (0.33 → 0.27)
+and by 0.04 in 2075. Its output cost is at most about 1% (mid-2040s) and vanishes by 2075.
 The cost comes from lower AI *investment* (the AI capital stock is about 7% smaller in 2075),
 not from slower automation: adoption is bound by the frontier (T4), and the automated shares
 are the same with and without the tax (0.73 / 0.68 in 2075). Shorter hours lower output

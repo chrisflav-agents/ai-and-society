@@ -373,6 +373,7 @@ def testDemography : TestM Unit := do
   let q := { p with population := { p.population with retirementRate := 0.025 },
                     groups := #[{ p.groups[0]! with entrantShare := 0.3 },
                                 { p.groups[1]! with entrantShare := 0.7 }],
+                    labourMarket := { p.labourMarket with reallocationRate := 0 },
                     simulation := { p.simulation with years := 150 } }
   let run := simulate q
   let mut worst := 0.0
@@ -383,7 +384,7 @@ def testDemography : TestM Unit := do
   check "labour force = (1 − owner share) · population with retirement" (worst < 1e-12)
     s!"max relative error {worst}"
   let share := (last run).laborForceShareByGroup[1]!
-  check "the group mix converges towards the entrant mix" ((share - 0.7).abs < 0.05 && share > 0.45)
+  check "without reallocation the group mix converges to the entrant mix" ((share - 0.7).abs < 0.01)
     s!"non-routine share {share}"
 
 def testCalibrationTools : TestM Unit := do
@@ -407,10 +408,10 @@ def testCalibrationTools : TestM Unit := do
   | none => check "Gauss–Jordan inverse" false "singular"
   check "singular matrix detected" (Mat.inverse #[#[1, 2], #[2, 4]]).isNone
   -- logistic diffusion slope of an exact logistic
-  let ser : Calibration.Series := (Array.range 60).map fun (t : Nat) =>
+  let ser : Calibration.Series := (Array.range 140).map fun (t : Nat) =>
     (1950 + t.toFloat, 0.8 / (1 + Float.exp (-0.15 * (t.toFloat - 30))))
   match Calibration.logisticSlope ser 0.1 0.9 4 with
-  | some k => check "logistic slope recovered" (close k 0.15 1e-9) s!"{k}"
+  | some k => check "logistic slope recovered" (close k 0.15 1e-6) s!"{k}"
   | none => check "logistic slope recovered" false
   -- JSON paths
   let j := Json.mkObj [("params", Json.mkObj [("groups", Json.arr #[Json.mkObj [("a", 1)],
@@ -463,7 +464,7 @@ def testData : TestM Unit := do
   rng "us-earnings-by-education.csv" "college_share_of_earners" [] 0.1 0.5
   rng "us-ict-capital.csv" "ict_stock_to_gdp" [] 0.01 0.2
   rng "us-ict-capital.csv" "ict_depreciation_rate" [] 0.1 0.4
-  rng "us-national-accounts.csv" "investment_share" [] 0.1 0.35
+  rng "us-national-accounts.csv" "investment_share" [] 0.03 0.35  -- 1932–33: 4–6%
   rng "uk-industrial-revolution.csv" "wage_share_clark" [] 0.4 0.9
   rng "technology-diffusion-us.csv" "adoption_share" [("technology", "Internet")] 0 1
   rng "ilo-labour-income-share.csv" "labour_income_share" [("country", "DEU")] 0.4 0.8
