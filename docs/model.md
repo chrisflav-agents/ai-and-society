@@ -632,7 +632,9 @@ of the economy: `∫₁^∞ Q(P) dP = Q*/(ε − 1) = ΔY*`, i.e.
 ε = 1 + Q* / ΔY*                                                                    (V6)
 ```
 
-So the demand curve is *calibrated to the economy*, not chosen freely: where AI creates a
+So the demand curve is *calibrated to the economy*, not chosen freely. A constant-elasticity
+curve has a finite surplus only if `ε > 1`, so (V6) always gives `ε > 1`, whereas the survey
+suggests 0.5–1.5 (see the parameters below). Under this calibration: where AI creates a
 large gain relative to what is spent on it, demand is inelastic (the uses are worth far more
 than they cost) and markups are high; where gain and spending are close, demand is elastic.
 Years without a gain yet use the elasticity of the nearest later year.
@@ -644,6 +646,19 @@ deadweight loss
 ```
 DWL = Q* [ (m^{1−ε} − 1)/(1 − ε) − (m − 1) m^{−ε} ]   (log m − (m − 1)/m when ε = 1).
 ```
+
+**Linear demand (V7′, sensitivity check).** With `valueChain.demand = "linear"` demand is
+instead linear through the same competitive point with the same surplus at cost: its choke
+price is `P̄ = 1 + 2/(ε − 1)` and
+
+```
+q = max(0, 1 − (m − 1)(ε − 1)/2),   DWL = Q* (m − 1)(1 − q)/2   (Q*/(ε − 1) = ΔY* once m ≥ P̄).
+```
+
+The markups (V5) are left as they are, so the check compares the two curves at the same chain
+prices. Near the competitive point linear demand is much less elastic (point elasticity
+`(ε − 1)/2` at `P = 1`), so moderate markups cut AI use less; but it has no tail, so a price
+at or above `P̄` loses the whole gain.
 
 **The split (V8–V9).**
 
@@ -674,15 +689,25 @@ reinterprets it as firms' gain that is either kept (profits) or passed on (lower
 **Summary.** The model reports every part as a share of output each year, and their present
 values (discounted at `valueChain.discountRate`) and shares of the present value of `S`.
 
-### A bound on what a monopolist can take
+### A bound on what a monopolist can take, and how it depends on the demand curve
 
 With constant-elasticity demand a monopolist on the whole chain prices at `m = ε/(ε − 1)` and
 keeps `(ε − 1)/(2ε − 1)` of the realised surplus (checked in `lake test`), which is below one
 half for every `ε`; of the *potential* surplus `Q*/(ε − 1)` it keeps `((ε − 1)/ε)^ε < 1/e`.
-Market power upstream therefore cannot by itself capture most of the gain from AI; it can
-only do so when the gain is small relative to AI spending (large `ε`), and then markups are
-small. Rents stacked over several layers (double marginalisation) raise the chain's total
-take but also the deadweight loss.
+So, **with this demand curve**, market power upstream cannot by itself capture most of the
+gain from AI; it can only do so when the gain is small relative to AI spending (large `ε`), and
+then markups are small. Rents stacked over several layers (double marginalisation) raise the
+chain's total take but also the deadweight loss.
+
+The bound is a property of the isoelastic tail: most of the surplus comes from uses that are
+worth far more than their cost, and a monopolist cannot price them all without losing the
+rest. **With linear demand** (V7′) a monopolist prices at the midpoint `m = 1 + 1/(ε − 1)`,
+sells half the competitive quantity and keeps **2/3 of the realised surplus** and 1/2 of the
+potential surplus; the deadweight loss is 1/4 of the potential surplus (both checked in
+`lake test`). For `ε = 1.5` the isoelastic monopolist keeps 1/4 of the realised surplus and 19%
+of the potential, against 2/3 and 1/2 under linear demand. The small-chain-share and
+small-deadweight-loss results below therefore depend on the curvature of demand, which no
+evidence pins down; the sensitivity scenarios quantify this.
 
 ### Parameters
 
@@ -702,9 +727,14 @@ take but also the deadweight loss.
 | `discountRate` | | 3% | | |
 
 All values are provisional. The demand elasticity is not a parameter: it follows from the
-economy by (V6). In the scenarios it lies between about 1.2 and 2, at or above the upper end of
-the 0.5–1.5 that the survey suggests for lack of any credible estimate (§10.2); a lower
-elasticity would mean higher Cournot markups, up to the cap of the Lerner index at 0.9.
+economy by (V6), which forces `ε > 1`. In the scenarios it lies between 1.17 (baseline economy,
+2025–26) and 2, at or above the upper end of the 0.5–1.5 that the survey suggests for lack of any
+credible estimate (§10.2); a lower elasticity would mean higher Cournot markups, up to the cap
+of the Lerner index at 0.9. Fixed costs are a constant share of output (`F = N_M f_M Y`): they
+are 0.15% of output in every year in the central case and so become negligible relative to the surplus
+where the economy grows explosively (full automation, where the present value of `S` is about
+1.9·10⁷ in model units), whereas the frontier's actual training costs may grow faster or
+slower than output.
 
 ### Scenarios and results
 
@@ -728,45 +758,70 @@ nothing.
 | `automation-concentrated-chain` | full automation | monopoly provider, one platform, compute markup 2 |
 | `automation-strong-pass-through` | full automation | `ρ` 0.8 → 1 |
 | `automation-weak-pass-through` | full automation | `ρ` 0.1 → 0.2 |
+| `central-linear-demand`, `concentrated-providers-linear-demand`, `automation-central-linear-demand`, `automation-monopoly-provider-linear-demand` | as the scenario named | linear demand (V7′) |
 
 ![Shares of the present value of the AI surplus](figures/value-chain-shares.svg)
+
+![Constant-elasticity vs linear demand](figures/value-chain-demand.svg)
 
 ![Central value chain on the fast-AI economy](figures/value-chain-central.svg)
 
 ![Central value chain on the full-automation economy](figures/value-chain-automation.svg)
 
 **What the scenarios show** (present values over the horizon, discounted at 3%; all
-parameters provisional):
+parameters provisional; constant-elasticity demand unless stated — the first two points are
+properties of its tail and change with linear demand, see the last point):
 
 * **The AI value chain takes a small share in most configurations.** In the central case
   compute and energy, model providers and intermediaries together get about 8% of the
-  surplus on the fast-AI economy and 17% under full automation; their share is highest early
+  surplus on the fast-AI economy and 16% under full automation; their share is highest early
   (about 16% of the annual surplus in the 2030s on the fast-AI economy, when compute is scarce) and falls as compute
   markups fade and open-weight models close the gap. Providers' fixed costs exceed their
   margins in the first years. With commoditised models providers' present value is slightly
   negative: their margins do not cover the fixed costs.
-* **Concentration moves rents between layers but cannot capture the bulk.** A concentrated
+  AI use is 31–66% of the competitive level on the fast-AI economy, yet the deadweight loss
+  is only 1–11% of the gain each year, because of the isoelastic tail.
+* **Concentration moves rents between layers but, with isoelastic demand, cannot capture the
+  bulk.** A concentrated
   provider market (`N_M = 1.5`, no open-weight competition) raises providers' share from 2% to
   10%; a monopoly provider on the full-automation economy reaches 24%, close to the
   monopoly bound. Stacking monopolies at every layer (`automation-concentrated-chain`) gives
   the chain 40% of a surplus that is less than a third as large as in the central case:
-  triple marginalisation raises the delivered price seven- to fourteenfold and cuts AI use to 2% of
-  the competitive level.
-* **Workers' share is set by the economy, not by the chain.** On the fast-AI economy workers
-  get about half of the surplus in every value-chain scenario, because in that economy the
-  wage bill rises with the capital that AI induces (section 10). The share is low at first
-  (the 2030s, while displacement dominates) and rises later. Under full automation workers get
-  nothing.
+  triple marginalisation raises the delivered price twentyfold in 2025, falling to seven- to
+  tenfold from the late 2030s, and cuts AI use to 1.4–1.8% of the competitive level, yet a
+  third of the surplus remains, again because of the isoelastic tail.
+* **Workers' share does not respond to the chain — by construction.** On the fast-AI economy
+  workers get 49% of the surplus in every value-chain scenario, because the wage gain is taken
+  from the competitive run of the economy and only scaled by `1 − DWL/ΔY*` (V8); even where
+  AI use falls to a tenth of the competitive level (`platform-intermediaries`), wages are not
+  recomputed. This is a consequence of the overlay not feeding back into the economy (see the
+  limitations), not a finding about these scenarios: a coupled model, in which higher AI
+  prices slow automation, could move workers' share either way. What the overlay does show is
+  that the share follows the economy (section 10): low at first (the 2030s, while
+  displacement dominates) and rising later, and zero under full automation.
 * **Pass-through decides between consumers and owners.** What is left after workers and the
   chain goes to the adopting firms; with strong pass-through consumers get 43% (fast AI) or
   84% (full automation) of the surplus, with weak pass-through the owners of the adopting
   firms get 35% or 67%. Consumers are the largest group in the central full-automation case
   (58%) and from 2033 to 2048 in the central fast-AI case.
+* **Linear demand raises the chain's share and lowers the deadweight loss at moderate
+  markups, but makes concentration far more profitable and stacked monopolies ruinous.** At
+  the same chain prices, linear demand cuts AI use less (to 75–96% of the competitive level in
+  the central fast-AI case) and the deadweight loss is 0–5% of the gain. The chain's share
+  rises from 8% to 12% (fast AI) and from 16% to 24% (full automation); a concentrated
+  provider market gives providers 22% instead of 10%, and a monopoly provider under full
+  automation 55% instead of 24%, so a single layer *can* capture most of the surplus. Stacked
+  monopolies (`automation-concentrated-chain`) would price above the choke price
+  `1 + 2/(ε − 1)` (3–6 here), so nothing would be sold and the whole gain would be lost;
+  under linear demand such a chain would have to price lower, which this block does not
+  model. Workers' share is unchanged (49%), for the reason above.
 
-So, under these assumptions, the group that captures most is **workers** when AI complements
+So, under these assumptions (in particular constant-elasticity demand), the group that
+captures most is **workers** when AI complements
 labour enough for wages to rise, and otherwise **consumers** if adopting sectors are
 competitive and **owners of adopting firms** if they are not; the AI providers' share is
-bounded and is largest early. This mirrors the historical pattern that innovators capture a
+bounded and is largest early. With less convex demand the bound fails: a concentrated layer
+can then take the larger part of the surplus. This mirrors the historical pattern that innovators capture a
 small share of the social return of their innovations (Nordhaus 2004; see
 [`value-capture.md`](value-capture.md)).
 
@@ -778,14 +833,20 @@ small share of the social return of their innovations (Nordhaus 2004; see
   proportional scaling of the wage gain. A coupled version would pass the delivered markup
   `m(τ)` into the AI user cost (T4, K1).
 * **Constant-elasticity demand calibrated to one number.** (V6) pins the elasticity by the
-  ratio of AI spending to gain; the true demand curve may be more or less convex, which
-  changes the deadweight loss and the monopoly bound.
+  ratio of AI spending to gain and forces `ε > 1`; the true demand curve may be more or less
+  convex. The monopoly bound and the small deadweight losses hold only for the isoelastic
+  curve; the linear-demand scenarios show how much this matters. They hold the chain's prices
+  fixed instead of recomputing the markups for linear demand.
+* **Workers' gain does not respond to the chain.** It is the competitive run's wage gain scaled
+  by the deadweight loss; the workers' share is therefore an output of the economy, not of the
+  value-chain scenario.
 * **The competitive benchmark includes the returns to the extra capital** that AI induces
   households to save; these are part of `ΔY*` and end up in `A`.
 * **Static market structure.** `N_M`, `N_I` and the caps are paths, not outcomes of entry,
   exit, vertical integration or regulation. Cournot with symmetric firms ignores product
   differentiation, price discrimination (subscriptions, enterprise contracts) and bundling.
-* **Fixed costs scale with output**, not with the frontier's compute needs; open-weight
+* **Fixed costs scale with output** (a constant 0.15% of it in the central case), not with the
+  frontier's compute needs, so they are negligible in the explosive full-automation economy; open-weight
   developers' fixed costs are not counted.
 * **Pass-through is a parameter**, not derived from the market structure of the adopting
   sectors; it is uniform across sectors.

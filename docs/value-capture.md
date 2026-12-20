@@ -92,7 +92,7 @@ Menlo Ventures publishes annual surveys of US enterprise spending. **Note: Menlo
 | Anthropic | 12% | 32% | 40% | 55% |
 | OpenAI | 50% | 25% | 27% | 31% |
 | Google | — | 20% | 21% | 9% |
-| Open-source / open-weight | — | (Llama 9%, DeepSeek 1%) | — | 4% of spend, 19% of usage |
+| Open-source / open-weight | — | (Llama 9%, DeepSeek 1%) | 6% | 4% of spend, 19% of usage |
 
 Sources: Menlo Ventures (2025a, mid-year update; 2025b; 2026). The 2026 report (survey of about 400 US enterprise decision-makers, 8–26 Sep 2026) estimates:
 - enterprise spending on *using* AI at $176.8bn, at an annualised rate: $99.5bn on infrastructure (including model APIs) and $77.3bn on applications;
@@ -111,7 +111,7 @@ Korinek & Vipra (2024) argue that large fixed training costs, economies of scope
 - **Epoch AI** (Cottier, Snodin, Owen & Adamczewski, March 2025). Across six benchmarks, the price of the cheapest model that reaches a given performance threshold fell by **9× to 900× per year**, depending on the threshold. Example: the price of GPT-4-level performance on PhD-level science questions (GPQA Diamond) fell about **40× per year**. The fastest declines are recent, and the authors warn they may not persist.
 - **a16z "LLMflation"** (Appenzeller, November 2024). For a model of given (MMLU) capability, cost falls by about **10× per year**.
 - **Stanford AI Index 2025** (Maslej et al.). The price of GPT-3.5-level performance (MMLU 64.8%) fell from $20 to $0.07 per million tokens between November 2022 and October 2024, a fall of more than 280×. Hardware costs fell about 30%/yr and energy efficiency improved about 40%/yr over the same period.
-- **Within one provider.** Anthropic reports that Opus 5.5 cut customer cost per task by about 40% compared with Opus 5, through a combination of lower prices and efficiency. Price reductions lowered revenue by about $600m between Q2 and Q3 2026, against much larger usage growth *[filing]*.
+- **Within one provider.** Anthropic reports that Opus 5.5 cut customer cost per task by about 40% compared with Opus 5, and attributes this to the model's efficiency, not to a lower price. Lower prices and contractual discounts together lowered revenue by about $600m between Q2 and Q3 2026, against much larger usage growth *[filing]*.
 - **Average paid price on OpenRouter.** The average price per million paid tokens fell 84%, from $0.88 to $0.14, between January and November 2026 (Walker 2026). The author says most of this is a mix effect: more cached input, more open-weight usage, and more input relative to output tokens. List-price cuts explain only a small part.
 
 **Interpretation.** Constant-capability prices fall by roughly an order of magnitude per year. Prices at the frontier fall much more slowly, because each new frontier model sells at roughly the old frontier's price. For value capture, this means a provider earns a premium only while its model is at or near the frontier, and loses it within a year. Consumers and downstream firms inherit the rest.
@@ -225,7 +225,7 @@ Adoption is widespread in large firms, still a minority in the population of fir
 | Noy & Zhang (2023, Science) | 453 professionals, writing tasks, RCT | −40% time, +18% quality |
 | Dell'Acqua et al. (2026, Org. Sci.; WP 2023) | 758 BCG consultants, RCT | Inside the "frontier": +12.2% tasks completed, 25.1% faster, higher quality; outside it: 19 pp less likely to be correct |
 | Peng et al. (2023) | developers, Copilot RCT | 55.8% faster on one coding task |
-| Humlum & Vestergaard (2025) | Danish administrative data, 11 exposed occupations, 25,000 workers | average time savings 2.8% of work hours; precise null effects on earnings and hours |
+| Humlum & Vestergaard (2025) | Danish administrative data, 11 exposed occupations, 25,000 workers | average time savings 2.8% of work hours; precise null effects on earnings and hours (effects above 1% ruled out; above 2% in the NBER revision) |
 
 See `survey.md` §5 for a fuller discussion. These are task-level gains. They are large where they apply. Firm-level and aggregate effects are smaller, because the share of tasks affected is small.
 
@@ -239,7 +239,7 @@ The range spans more than an order of magnitude. Because the size of the pie is 
 
 ### 7.4 Who gets the gains inside adopting firms
 
-- **Workers.** Humlum & Vestergaard (2025) find that only about **3–7%** of the productivity gains reached workers' earnings *[secondary: reported in press coverage of the working paper; the abstract says only "weak wage pass-through"]*. The revised NBER version (w33777, retitled "Still Waters, Rapid Currents") rules out effects on earnings or hours above 2%, two years after ChatGPT's launch. The adjustment happens through task reorganisation and occupational moves.
+- **Workers.** Humlum & Vestergaard (2025) find that only about **3–7%** of the productivity gains reached workers' earnings (stated in the working paper; its abstract says only "weak wage pass-through"). The working paper rules out effects on earnings or hours above 1%; the revised NBER version (w33777, retitled "Still Waters, Rapid Currents") rules out effects above 2%, two years after ChatGPT's launch. The adjustment happens through task reorganisation and occupational moves.
 - **Benchmarks from other innovations.** Kline, Petkova, Williams & Zidar (2019) find that workers capture about **30 cents per dollar** of patent-induced surplus. Most of it goes to incumbent, senior and higher-paid workers. Card, Cardoso, Heining & Kline (2018) report rent-sharing elasticities of wages with respect to value added per worker of **0.05–0.15**.
 - **Profits vs. prices.** No study yet measures how much of AI-driven cost savings adopting firms pass on to prices. §8 gives indirect evidence.
 
@@ -260,7 +260,7 @@ David (1990) shows that electrification raised manufacturing productivity only a
 
 ### 9.2 Computing
 
-The price of computing per unit of performance fell by orders of magnitude. Official price indices understate the decline (Nordhaus 2007). Jorgenson & Stiroh (2000) attribute much of the late-1990s US growth acceleration to IT production and investment. Brynjolfsson (1996) estimates that in 1987 IT spending generated $50–70bn of net consumer value in the US, about three times its cost, and that competition prevented firms from capturing these gains. Some suppliers earned large rents (Intel in microprocessors, Microsoft in operating systems). Hardware assemblers faced competitive margins. Most of the surplus went to users. The structure is similar to today's: a near-monopoly component (Nvidia, like Intel then) earns high margins, while the layers around it compete.
+The price of computing per unit of performance fell by orders of magnitude. Official price indices understate the decline (Nordhaus 2007). Jorgenson & Stiroh (2000) attribute much of the late-1990s US growth acceleration to IT production and investment. Brynjolfsson (1996) estimates that in 1987 IT spending generated $50–70bn of net consumer value in the US, about three times its cost, and argues that because of competition firms may be unable to capture these gains. Some suppliers earned large rents (Intel in microprocessors, Microsoft in operating systems). Hardware assemblers faced competitive margins. Most of the surplus went to users. The structure is similar to today's: a near-monopoly component (Nvidia, like Intel then) earns high margins, while the layers around it compete.
 
 ### 9.3 Internet platforms
 
@@ -280,10 +280,10 @@ Digital platforms combine high margins (Alphabet 32%, Meta 41% operating margin 
 ### 10.1 What the evidence says about shares (late 2026)
 
 1. **Chips are capturing the largest *measured* share today.** Nvidia's operating income over the four quarters to October 2026 was about $239bn *[our calc. from quarterly XBRL: FY2026 total minus Q1–Q3 FY2026, plus Q1–Q3 FY2027]*, at a 60–67% operating margin. That exceeds the combined revenue of all model providers. TSMC and memory suppliers also earn high margins. These are scarcity rents during a build-out. Whether they last depends on competition from custom chips (TPU, Trainium) and on whether demand for compute keeps outrunning supply.
-2. **Model providers have captured little so far, on a full-cost basis.** They had large operating losses through 2025. By mid-2026 Anthropic was near break-even (GAAP) and had positive adjusted margins; OpenAI was still losing heavily *[press]*. Their gross margin on serving (30–45%) is well below software norms. Constant-capability prices fall about 10× per year, and open-weight models trail by about 3–4 months. Together these put a ceiling on how long a capability premium lasts. Revenue is very concentrated (effective number of enterprise providers about 2.5–3.5), so a durable oligopoly margin is possible if the fixed cost of staying at the frontier keeps rising faster than entrants can fund. This is the key uncertainty for the model.
+2. **Model providers have captured little so far, on a full-cost basis.** They had large operating losses through 2025. By mid-2026 Anthropic was near break-even (GAAP) and had positive adjusted margins; OpenAI was still losing heavily *[press]*. Their gross margin on serving (30–45%) is well below software norms. Constant-capability prices fall about 10× per year, and open-weight models trail by about 3–4 months. Together these put a ceiling on how long a capability premium lasts. Revenue is very concentrated (effective number of enterprise providers about 2.4 in 2026 and 3.5 in 2025), so a durable oligopoly margin is possible if the fixed cost of staying at the frontier keeps rising faster than entrants can fund. This is the key uncertainty for the model.
 3. **Energy captures a small share per unit of compute** (about 1–4% of provider costs). It does capture growing scarcity rents through capacity prices, and part of the bill is paid by other electricity users.
 4. **Intermediaries are squeezed.** Coding apps are a large market, but margins have been near zero or negative where costs are pass-through API fees. Vertical integration runs in both directions: providers sell apps, and a provider-owner bought the largest app. Consultancies earn integration revenue of a few percent of their business.
-5. **Adopting firms and workers: the gains are not yet measurable in profits or wages.** Most firms report no or small EBIT effects. Worker pass-through in the only administrative-data study is a few percent of measured productivity gains *[secondary]*. Patent-rent benchmarks suggest up to 30% in the long run.
+5. **Adopting firms and workers: the gains are not yet measurable in profits or wages.** Most firms report no or small EBIT effects. Worker pass-through in the only administrative-data study is a few percent of measured productivity gains. Patent-rent benchmarks suggest up to 30% in the long run.
 6. **Consumers are probably the largest recipients**, through free or cheap services and, later, lower prices. The only direct estimate (US chatbot consumer surplus of $116–172bn/yr) is several times provider revenue *[WP]*. History (Nordhaus 2004; Brynjolfsson 1996) points the same way.
 
 **Overall.** The evidence fits a pattern familiar from past general-purpose technologies. A bottleneck input earns large rents during the build-out. The innovating layer competes away much of its surplus through rapid imitation and price cuts. Most of the social return ends up with users and consumers. The main departures from history are (i) the concentration of frontier revenue in two or three firms with rapidly rising fixed costs, which could make the model layer more like a durable oligopoly than past software layers; and (ii) the possibility that, if AI substitutes for labour on a large scale, the consumer gain comes with a loss of labour income (see `survey.md`). Both are open questions. The data so far cover about three years.
@@ -316,9 +316,9 @@ The value-chain block of the model ([`model.md`](model.md) §13) uses these rang
 | Industry model-development spend relative to GDP | ~$100bn/yr (Sep 2026 run-rate) ≈ 0.3% of US GDP, ≈ 0.1% of world GDP | Menlo 2026 *[our calc.]* | L |
 | Long-run compute commitments | OpenAI ~$750bn to 2030; Anthropic $901bn (of which $452bn by 2030) | WSJ *[press]*; prospectus | M |
 | Application-layer gross margin | −0.23 to ~0 (Cursor, early 2026); higher for firms with own models | *[press]* | L |
-| Demand elasticity for AI services | **Not credibly estimated.** OpenRouter cross-section suggests 0.05–0.07 (not causal; dominated by mix); firm reports describe strong usage response to price cuts. Use 0.5–1.5 for scenarios | Aubakirova et al. 2026; Anthropic prospectus; *[our assumption]* | L |
-| Pass-through of cost savings in adopting sectors | 0.5–0.9 (0.7 central) | Ganapati et al. 2020; Weyl & Fabinger 2013; De Loecker et al. 2020 | M |
-| Worker share of firm-level productivity gains | 0.03–0.07 short run (chatbots, Denmark); ~0.3 long run (patent rents) | Humlum & Vestergaard 2025 *[secondary]*; Kline et al. 2019 | L–M |
+| Demand elasticity for AI services | **Not credibly estimated.** OpenRouter cross-section suggests 0.05–0.07 (not causal; dominated by mix); firm reports describe strong usage response to price cuts. Use 0.5–1.5 for scenarios (the model's value-chain block instead derives it from the economy and needs it above 1; [`model.md`](model.md) §13) | Aubakirova et al. 2026; Anthropic prospectus; *[our assumption]* | L |
+| Pass-through of cost savings in adopting sectors | 0.5–0.9 (0.7 central) | Ganapati et al. 2020; Weyl & Fabinger 2013; De Loecker et al. 2020 | L (one empirical study, of cost *increases*) |
+| Worker share of firm-level productivity gains | 0.03–0.07 short run (chatbots, Denmark); ~0.3 long run (patent rents) | Humlum & Vestergaard 2025; Kline et al. 2019 | L–M |
 | Rent-sharing elasticity (wage wrt value added per worker) | 0.05–0.15 | Card et al. 2018 | H |
 | Innovators' share of social surplus (historical) | ~0.02 | Nordhaus 2004 | M |
 | US consumer surplus from chatbots | $116–172bn/yr (2025–26) | Brynjolfsson et al. 2026 *[WP]* | L–M |

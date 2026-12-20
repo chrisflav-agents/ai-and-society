@@ -95,7 +95,8 @@ economy it runs on and the parameters of the value chain:
 ```
 
 `economy` is a path relative to the directory of the file being run (also when it is inherited
-through `"extends"`). Time-varying parameters are paths `{initial, final, halfLife}` (years;
+through `"extends"`). The optional `valueChain.demand` is `"isoelastic"` (default) or
+`"linear"` (the sensitivity check of `docs/model.md` §13). Time-varying parameters are paths `{initial, final, halfLife}` (years;
 `halfLife ≤ 0` means constant at `final`). `ai-society value-chain <file> --out <json> [--csv
 <csv>]` writes `{schemaVersion, scenario, description, economy, valueChain, summary, records}`:
 `records` has one entry per year with the parts of the surplus as shares of that year's output
