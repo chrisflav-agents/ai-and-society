@@ -13,7 +13,16 @@
     {
       "name": "depreciation of traditional capital", "symbol": "δ_K",
       "path": "capital.depreciation",
-      "data": { "file": "pwt-11.csv", "column": "delta", "filter": { "country": "USA" }, "stat": "mean", "from": 2015, "to": 2023 }
+      "data": {
+        "formula": ["div", ["sub", ["mul", "δ", "Ω"], ["mul", "δ_C", "c"]], ["sub", "Ω", "c"]],
+        "inputs": {
+          "δ": { "file": "pwt-11.csv", "column": "delta", "filter": { "country": "USA" }, "stat": "mean", "from": 2015, "to": 2023 },
+          "Ω": { "file": "pwt-11.csv", "column": "capital_output_current", "filter": { "country": "USA" }, "stat": "mean", "from": 2015, "to": 2023 },
+          "δ_C": { "file": "us-ict-capital.csv", "column": "ict_depreciation_rate", "stat": "mean", "from": 2015, "to": 2023 },
+          "c": { "file": "us-ict-capital.csv", "column": "ict_stock_to_gdp", "stat": "mean", "from": 2015, "to": 2023 }
+        }
+      },
+      "note": "depreciation of the non-ICT capital stock: PWT's delta averages over all assets including ICT, which the model depreciates separately at δ_C, so ICT depreciation (δ_C · ICT/Y) is taken out of total depreciation (δ · Ω) and divided by the non-ICT stock (Ω − ICT/Y)"
     },
     {
       "name": "wealth / output", "symbol": "Ω",
@@ -135,7 +144,8 @@
       "model": { "field": "gdpPerAdult", "stat": "growth", "from": 2025, "to": 2035 },
       "data": { "file": "us-national-accounts.csv", "column": "gdp_real_per_capita", "stat": "growth", "from": 2000, "to": 2024 },
       "sd": 0.003,
-      "note": "model: first decade of the baseline, which already contains some AI"
+      "counterfactual": { "description": "no new AI, capability frozen at its 2025 level", "params": { "capability": { "steepness": 0 } } },
+      "note": "the data years contain no AI beyond ICT, which the counterfactual keeps (ICT prices still fall at g_p)"
     },
     {
       "name": "unemployment rate, non-college",
@@ -154,6 +164,7 @@
       "model": { "field": "wealthToOutput", "stat": "change", "from": 2025, "to": 2035 },
       "data": { "value": 0.0 },
       "sd": 0.1,
+      "counterfactual": { "description": "no new AI, capability frozen at its 2025 level", "params": { "capability": { "steepness": 0 } } },
       "note": "the initial capital stock should be close to its balanced-growth level (PWT: 3.3 in 2015–2023, 3.3–3.6 since 1990)"
     }
   ],

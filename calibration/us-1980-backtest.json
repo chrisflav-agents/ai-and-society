@@ -12,7 +12,16 @@
     {
       "name": "depreciation of traditional capital", "symbol": "δ_K",
       "path": "capital.depreciation",
-      "data": { "file": "pwt-11.csv", "column": "delta", "filter": { "country": "USA" }, "stat": "mean", "from": 1978, "to": 1982 }
+      "data": {
+        "formula": ["div", ["sub", ["mul", "δ", "Ω"], ["mul", "δ_C", "c"]], ["sub", "Ω", "c"]],
+        "inputs": {
+          "δ": { "file": "pwt-11.csv", "column": "delta", "filter": { "country": "USA" }, "stat": "mean", "from": 1978, "to": 1982 },
+          "Ω": { "file": "pwt-11.csv", "column": "capital_output_current", "filter": { "country": "USA" }, "stat": "mean", "from": 1978, "to": 1982 },
+          "δ_C": { "file": "us-ict-capital.csv", "column": "ict_depreciation_rate", "stat": "mean", "from": 1978, "to": 1982 },
+          "c": { "file": "us-ict-capital.csv", "column": "ict_stock_to_gdp", "stat": "mean", "from": 1978, "to": 1982 }
+        }
+      },
+      "note": "depreciation of the non-ICT capital stock: ICT depreciation is taken out of PWT's all-asset rate, as in the 2025 calibration"
     },
     {
       "name": "wealth / output", "symbol": "Ω",

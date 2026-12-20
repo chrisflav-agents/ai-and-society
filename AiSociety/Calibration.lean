@@ -162,12 +162,20 @@ inductive Stat where
   | diffusion (groupColumn : String) (startYear : Float) (q : Float)
   deriving Repr, Inhabited
 
-/-- A target or input value: a literal, or a statistic of a series times `multiply`. `window`
-averages each point value over `year ± window`. -/
+/-- Arithmetic on named values: `["div", ["sub", "a", "b"], "c"]` in the spec files. -/
+inductive Expr where
+  | num (x : Float)
+  | var (name : String)
+  | bin (op : String) (a b : Expr)
+  deriving Repr, Inhabited
+
+/-- A target or input value: a literal, a statistic of a series times `multiply` (`window`
+averages each point value over `year ± window`), or a formula in other values. -/
 inductive ValueSpec where
   | literal (x : Float)
   | stat (series : SeriesSpec) (stat : Stat) (window : Float) (multiply : Float)
-  deriving Repr, Inhabited
+  | formula (expr : Expr) (inputs : Array (String × ValueSpec))
+  deriving Inhabited
 
 /-- One calibrated quantity and the scenario paths it sets: `path := offset + factor · θ`. -/
 structure Target where
@@ -199,6 +207,9 @@ structure Moment where
   data : ValueSpec
   sd : Float
   note : String
+  /-- If set, the model statistic is taken from a counterfactual run: the scenario with this
+  object merged into its `params`, and a description of it. -/
+  counterfactual : Option (Json × String) := none
   deriving Inhabited
 
 structure SensParam where
@@ -303,13 +314,27 @@ def decodeStat (j : Json) : Except String Stat := do
       (floatD j "startYear" 0) (floatD j "quantile" 0.5))
   | s => throw s!"unknown stat '{s}'"
 
-def decodeValue (j : Json) : Except String ValueSpec := do
+partial def decodeExpr (j : Json) : Except String Expr := do
+  match j with
+  | .num n => pure (.num n.toFloat)
+  | .str v => pure (.var v)
+  | .arr #[.str op, a, b] =>
+    if ["add", "sub", "mul", "div"].contains op then pure (.bin op (← decodeExpr a) (← decodeExpr b))
+    else throw s!"unknown operation '{op}' in formula"
+  | _ => throw s!"bad formula {j.compress}: expected a number, a name or [op, a, b]"
+
+partial def decodeValue (j : Json) : Except String ValueSpec := do
   match j with
   | .num n => pure (.literal n.toFloat)
   | _ =>
-    match j.getObjVal? "value" with
-    | .ok (.num n) => pure (.literal n.toFloat)
-    | _ => pure (.stat (← decodeSeries j) (← decodeStat j) (floatD j "window" 0)
+    match j.getObjVal? "value", j.getObjVal? "formula" with
+    | .ok (.num n), _ => pure (.literal n.toFloat)
+    | _, .ok f =>
+      let inputs ← match j.getObjVal? "inputs" with
+        | .ok (.obj o) => o.toArray.mapM fun ⟨k, v⟩ => do pure (k, ← decodeValue v)
+        | _ => throw s!"formula without 'inputs': {j.compress}"
+      pure (.formula (← decodeExpr f) inputs)
+    | _, _ => pure (.stat (← decodeSeries j) (← decodeStat j) (floatD j "window" 0)
         (floatD j "multiply" 1))
 
 def decodeTargets (j : Json) : Except String (Array Target) := do
@@ -331,7 +356,10 @@ def decodeSpec (path : System.FilePath) (j : Json) : Except String Spec := do
   let moments ← (arrD j "moments").mapM fun m => do
     pure { name := ← m.getObjValAs? String "name", model := ← decodeValue (← m.getObjVal? "model"),
            data := ← decodeValue (← m.getObjVal? "data"), sd := ← floatReq m "sd",
-           note := strD m "note" : Moment }
+           note := strD m "note",
+           counterfactual := ← match m.getObjVal? "counterfactual" with
+             | .ok c => do pure (some (← c.getObjVal? "params", strD c "description"))
+             | .error _ => pure none : Moment }
   let sens := (j.getObjVal? "sensitivity").toOption.getD (.obj {})
   let sensitivity ← (arrD sens "parameters").mapM fun s => do
     pure { name := ← s.getObjValAs? String "name", symbol := strD s "symbol",
@@ -449,8 +477,24 @@ def diffusionSlopes (tables : Tables) (s : SeriesSpec) (groupColumn : String) (s
     if let some k := logisticSlope ser 0.1 0.9 4 then out := out.push (g, k)
   return out
 
-def evalValue (tables : Tables) (records : Array YearRecord) : ValueSpec → Except String Float
+partial def evalExpr (env : Array (String × Float)) : Expr → Except String Float
+  | .num x => pure x
+  | .var v => match env.find? (·.1 == v) with
+    | some (_, x) => pure x
+    | none => throw s!"formula uses '{v}', which is not among its inputs"
+  | .bin op a b => do
+    let x ← evalExpr env a
+    let y ← evalExpr env b
+    match op with
+    | "add" => pure (x + y)
+    | "sub" => pure (x - y)
+    | "mul" => pure (x * y)
+    | _ => pure (x / y)
+
+partial def evalValue (tables : Tables) (records : Array YearRecord) : ValueSpec → Except String Float
   | .literal x => pure x
+  | .formula e inputs => do
+    evalExpr (← inputs.mapM fun (k, v) => do pure (k, ← evalValue tables records v)) e
   | .stat s (.diffusion gc y0 q) _ mult => do
     let ks := (← diffusionSlopes tables s gc y0).map (·.2)
     pure (mult * s.scale * quantile ks q)
@@ -465,15 +509,17 @@ partial def addSeriesFiles (out : Array String) (s : SeriesSpec) : Array String 
   | some d => addSeriesFiles out d
   | none => out
 
+partial def addValueFiles (out : Array String) : ValueSpec → Array String
+  | .literal _ => out
+  | .stat s _ _ _ => addSeriesFiles out s
+  | .formula _ inputs => inputs.foldl (fun o (_, v) => addValueFiles o v) out
+
 /-- Data files referenced by a spec. -/
 def dataFiles (spec : Spec) : Array String := Id.run do
   let mut out : Array String := #[]
-  let addValue (out : Array String) : ValueSpec → Array String
-    | .literal _ => out
-    | .stat s _ _ _ => addSeriesFiles out s
-  for a in spec.assigned do out := addValue out a.value
-  for m in spec.moments do out := addValue (addValue out m.model) m.data
-  for s in spec.sensitivity do out := addValue (addValue out s.low) s.high
+  for a in spec.assigned do out := addValueFiles out a.value
+  for m in spec.moments do out := addValueFiles (addValueFiles out m.model) m.data
+  for s in spec.sensitivity do out := addValueFiles (addValueFiles out s.low) s.high
   for c in spec.compare do out := addSeriesFiles (addSeriesFiles out c.model) c.data
   return out
 
@@ -510,10 +556,27 @@ def runJson (j : Json) : Except String (Scenario × Array YearRecord) := do
   let sc ← scenarioOf j
   pure (sc, (simulate sc.params).records)
 
-/-- Model moments for a scenario JSON. -/
+/-- The scenario JSON `j` with `patch` merged into its `params`. -/
+def patchParams (j : Json) (patch : Json) : Except String Json := do
+  setPath j [.key "params"] (mergeJson (← j.getObjVal? "params") patch)
+
+/-- Model moments for a scenario JSON. Moments with a counterfactual are evaluated on the run of
+the patched scenario (one run per distinct patch). -/
 def modelMoments (tables : Tables) (spec : Spec) (j : Json) : Except String Vec := do
-  let (_, recs) ← runJson (← withYears j spec.momentYears)
-  spec.moments.mapM fun m => evalValue tables recs m.model
+  let j ← withYears j spec.momentYears
+  let (_, recs) ← runJson j
+  let mut runs : Array (String × Array YearRecord) := #[]
+  for m in spec.moments do
+    if let some (patch, _) := m.counterfactual then
+      let key := patch.compress
+      unless runs.any (·.1 == key) do
+        let (_, r) ← runJson (← patchParams j patch)
+        runs := runs.push (key, r)
+  spec.moments.mapM fun m => do
+    let rs := match m.counterfactual with
+      | some (patch, _) => ((runs.find? (·.1 == patch.compress)).map (·.2)).getD recs
+      | none => recs
+    evalValue tables rs m.model
 
 /-! ## Calibration -/
 
@@ -796,8 +859,23 @@ def fitStats (rows : Array (Float × Float × Float)) : Float × Float × Nat :=
   if ds.isEmpty then (0.0 / 0.0, 0.0 / 0.0, 0) else
   (meanOf ds, (meanOf (ds.map fun d => d * d)).sqrt, ds.size)
 
-def valueSource : ValueSpec → String
+/-- Infix form of a formula; `prec` is the precedence of the context (0 top, 1 additive,
+2 multiplicative, 3 right operand of `/`). -/
+partial def exprText (prec : Nat := 0) : Expr → String
+  | .num x => fmtA x
+  | .var v => v
+  | .bin op a b =>
+    let (p, sym) := match op with
+      | "add" => (1, " + ") | "sub" => (1, " − ") | "mul" => (2, " · ") | _ => (2, " / ")
+    let rp := if op == "sub" then 2 else if op == "div" then 3 else p
+    let t := exprText p a ++ sym ++ exprText rp b
+    if p < prec then "(" ++ t ++ ")" else t
+
+partial def valueSource : ValueSpec → String
   | .literal x => s!"literature value {fmtA x}"
+  | .formula e inputs =>
+    let parts := inputs.toList.map fun (k, v) => s!"{k} = {valueSource v}"
+    s!"`{exprText 0 e}` with " ++ "; ".intercalate parts
   | .stat s st w mult =>
     let src := match s.source with
       | .data f c filt =>
@@ -877,8 +955,13 @@ def report (r : Result) : String := Id.run do
       let m := spec.moments[k]!
       let d := fit.dataMoments[k]!
       let x := fit.modelMoments[k]!
+      let note := match m.counterfactual with
+        | some (patch, desc) =>
+          s!"model run: {if desc.isEmpty then "counterfactual" else desc} (`params` ← `{patch.compress}`)" ++
+            (if m.note.isEmpty then "" else s!"; {m.note}")
+        | none => m.note
       L := L.push (mdRow [m.name, fmtA d, fmtA x, fmtA m.sd, fmt ((x - d) / m.sd) 2,
-        valueSource m.data, m.note])
+        valueSource m.data, note])
     L := L.push ""
   if !r.diffusion.isEmpty then
     L := L.push "## Diffusion speeds of past technologies"
