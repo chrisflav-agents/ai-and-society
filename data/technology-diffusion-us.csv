@@ -1,0 +1,1403 @@
+# title: Technology adoption by US households (share of households or of the relevant base)
+# source: Our World in Data, 'Technology adoption by households in the United States' (https://ourworldindata.org/grapher/technology-adoption-by-households-in-the-united-states.csv?v=1&csvType=full&useColumnShortNames=true), based on Comin & Hobijn (2004), 'Cross-country technology adoption: making the theories face the facts', Journal of Monetary Economics 51(1): 39–83, and other sources listed by Our World in Data
+# licence: CC BY 4.0 (Our World in Data); underlying data from Comin & Hobijn (2004) and others as listed by Our World in Data
+# raw: owid-technology-adoption-us.csv retrieved 2026-12-20 sha256 4436d028351dd2e1deae5521db76f77a8b3b6b72a75fb1d2ca88ba9ff518cc5a
+# column technology: technology
+# column year: calendar year
+# column adoption_share: adoption share (0–1)
+technology,year,adoption_share
+Amazon Prime users,2014,0.1113
+Amazon Prime users,2015,0.1709
+Amazon Prime users,2016,0.2458
+Amazon Prime users,2017,0.3251
+Amazon Prime users,2018,0.3658
+Automatic transmission,1910,0
+Automatic transmission,1939,0
+Automatic transmission,1951,0.36
+Automatic transmission,1952,0.445
+Automatic transmission,1953,0.5
+Automatic transmission,1954,0.55
+Automatic transmission,1955,0.635
+Automatic transmission,1956,0.723
+Automatic transmission,1957,0.8
+Automatic transmission,1958,0.82
+Automatic transmission,1959,0.81
+Automatic transmission,1960,0.78
+Automatic transmission,1961,0.77
+Automatic transmission,1962,0.78
+Automatic transmission,1963,0.8
+Automatic transmission,1964,0.82
+Automatic transmission,1965,0.84
+Automatic transmission,1966,0.865
+Automatic transmission,1967,0.895
+Automatic transmission,1968,0.93
+Automatic transmission,1969,0.95
+Automatic transmission,1970,0.97
+Automatic transmission,1971,0.975
+Automatic transmission,1972,0.98
+Automatic transmission,1973,0.985
+Automatic transmission,1974,0.98
+Automatic transmission,1975,0.985
+Automatic transmission,1976,0.98
+Automatic transmission,1977,0.99
+Automatic transmission,1978,1
+Automatic transmission,1979,1
+Automatic transmission,1980,1
+Automatic transmission,1981,1
+Automatic transmission,1982,1
+Automatic transmission,1983,1
+Automatic transmission,1984,1
+Automobile,1915,0.1
+Automobile,1916,0.12
+Automobile,1917,0.17
+Automobile,1918,0.19
+Automobile,1919,0.23
+Automobile,1920,0.28
+Automobile,1921,0.31
+Automobile,1922,0.34
+Automobile,1923,0.39
+Automobile,1924,0.44
+Automobile,1925,0.49
+Automobile,1926,0.54
+Automobile,1927,0.56
+Automobile,1928,0.58
+Automobile,1929,0.585
+Automobile,1930,0.59
+Automobile,1931,0.56
+Automobile,1932,0.53
+Automobile,1933,0.5
+Automobile,1934,0.51
+Automobile,1935,0.52
+Automobile,1936,0.54
+Automobile,1937,0.55
+Automobile,1938,0.54
+Automobile,1939,0.54
+Automobile,1940,0.55
+Automobile,1941,0.57
+Automobile,1942,0.53
+Automobile,1943,0.49
+Automobile,1944,0.47
+Automobile,1945,0.46
+Automobile,1946,0.48
+Automobile,1947,0.51
+Automobile,1948,0.53
+Automobile,1949,0.55
+Automobile,1950,0.58
+Automobile,1951,0.6
+Automobile,1952,0.6
+Automobile,1953,0.62
+Automobile,1954,0.65
+Automobile,1955,0.68
+Automobile,1956,0.72
+Automobile,1957,0.74
+Automobile,1958,0.71
+Automobile,1959,0.73
+Automobile,1960,0.75
+Automobile,1961,0.76
+Automobile,1962,0.75
+Automobile,1963,0.79
+Automobile,1964,0.79
+Automobile,1965,0.79
+Automobile,1966,0.79
+Automobile,1967,0.78
+Automobile,1968,0.785
+Automobile,1969,0.79
+Automobile,1970,0.8
+Automobile,1971,0.8
+Automobile,1972,0.81
+Automobile,1973,0.82
+Automobile,1974,0.83
+Automobile,1975,0.83
+Automobile,1976,0.84
+Automobile,1977,0.85
+Automobile,1978,0.85
+Automobile,1979,0.85
+Automobile,1980,0.86
+Automobile,1981,0.86
+Automobile,1982,0.86
+Automobile,1983,0.865
+Automobile,1984,0.87
+Automobile,1985,0.88
+Automobile,1986,0.88
+Automobile,1987,0.89
+Automobile,1988,0.895
+Automobile,1989,0.9
+Automobile,1990,0.91
+Automobile,1991,0.91
+Automobile,1992,0.91
+Automobile,1993,0.92
+Automobile,1994,0.91
+Automobile,1995,0.91
+Automobile,1996,0.92
+Automobile,1997,0.92
+Automobile,1998,0.92
+Automobile,1999,0.91
+Automobile,2000,0.92
+Automobile,2001,0.92
+Automobile,2002,0.91
+Automobile,2003,0.91
+Automobile,2004,0.91
+Automobile,2005,0.91
+Cable TV,1968,0.076
+Cable TV,1969,0.087
+Cable TV,1970,0.096
+Cable TV,1971,0.111
+Cable TV,1972,0.13
+Cable TV,1973,0.155
+Cable TV,1974,0.155
+Cable TV,1975,0.167
+Cable TV,1976,0.177
+Cable TV,1977,0.1897
+Cable TV,1978,0.2188
+Cable TV,1979,0.2832
+Cable TV,1980,0.3526
+Cable TV,1981,0.404
+Cable TV,1982,0.4353
+Cable TV,1983,0.4594
+Cable TV,1984,0.4794
+Cable TV,1985,0.5032
+Cable TV,1986,0.5368
+Cable TV,1987,0.5726
+Cable TV,1988,0.5878
+Cable TV,1989,0.5905
+Cable TV,1990,0.599
+Cable TV,1991,0.609
+Cable TV,1992,0.6185
+Cable TV,1993,0.636
+Cable TV,1994,0.649
+Cable TV,1995,0.6527
+Cable TV,1996,0.6536
+Cable TV,1997,0.6507
+Cellular phone,1994,0.1
+Cellular phone,1995,0.12
+Cellular phone,1996,0.16
+Cellular phone,1997,0.21
+Cellular phone,1998,0.363
+Cellular phone,1999,0.34
+Cellular phone,2000,0.42
+Cellular phone,2001,0.49
+Cellular phone,2002,0.56
+Cellular phone,2003,0.628
+Cellular phone,2004,0.63
+Cellular phone,2005,0.713
+Cellular phone,2006,0.67
+Cellular phone,2007,0.73
+Cellular phone,2008,0.75
+Cellular phone,2009,0.84
+Cellular phone,2010,0.872
+Cellular phone,2011,0.89
+Cellular phone,2012,0.87
+Cellular phone,2013,0.9
+Cellular phone,2014,0.91
+Cellular phone,2015,0.92
+Cellular phone,2016,0.93
+Cellular phone,2017,0.94
+Cellular phone,2018,0.95
+Cellular phone,2019,0.96
+Central heating,1900,0
+Central heating,1910,0
+Central heating,1920,0.01
+Central heating,1940,0.42
+Central heating,1950,0.5
+Central heating,1960,0.66
+Central heating,1970,0.78
+Colour TV,1966,0.1
+Colour TV,1967,0.15
+Colour TV,1968,0.21
+Colour TV,1969,0.25
+Colour TV,1970,0.31
+Colour TV,1971,0.39
+Colour TV,1972,0.43
+Colour TV,1973,0.48
+Colour TV,1974,0.57
+Colour TV,1975,0.64
+Colour TV,1976,0.69
+Colour TV,1977,0.74
+Colour TV,1978,0.75
+Colour TV,1979,0.78
+Colour TV,1980,0.79
+Colour TV,1981,0.8
+Colour TV,1982,0.85
+Colour TV,1983,0.88
+Colour TV,1984,0.89
+Colour TV,1985,0.9
+Colour TV,1986,0.905
+Colour TV,1987,0.91
+Colour TV,1988,0.93
+Colour TV,1989,0.94
+Colour TV,1990,0.96
+Colour TV,1991,0.96
+Colour TV,1992,0.95
+Colour TV,1993,0.95
+Colour TV,1994,0.96
+Colour TV,1995,0.94
+Colour TV,1996,0.96
+Colour TV,1997,0.95
+Colour TV,1998,0.94
+Colour TV,1999,0.95
+Colour TV,2000,0.94
+Colour TV,2001,0.94
+Colour TV,2002,0.96
+Colour TV,2003,0.95
+Colour TV,2004,0.97
+Colour TV,2005,0.96
+Computer,1992,0.207
+Computer,1998,0.42
+Computer,2003,0.631
+Computer,2005,0.671
+Computer,2010,0.752
+Computer,2011,0.767
+Computer,2012,0.789
+Computer,2013,0.838
+Computer,2014,0.851
+Computer,2015,0.868
+Computer,2016,0.893
+Dishwasher,1922,0.011
+Dishwasher,1923,0.01
+Dishwasher,1924,0.018
+Dishwasher,1931,0.006
+Dishwasher,1948,0.012
+Dishwasher,1949,0.015
+Dishwasher,1950,0.02
+Dishwasher,1951,0.026
+Dishwasher,1952,0.03
+Dishwasher,1953,0.032
+Dishwasher,1954,0.035
+Dishwasher,1955,0.04
+Dishwasher,1956,0.046
+Dishwasher,1957,0.052
+Dishwasher,1958,0.058
+Dishwasher,1959,0.063
+Dishwasher,1960,0.071
+Dishwasher,1961,0.079
+Dishwasher,1962,0.089
+Dishwasher,1963,0.09
+Dishwasher,1964,0.118
+Dishwasher,1965,0.135
+Dishwasher,1966,0.157
+Dishwasher,1967,0.181
+Dishwasher,1968,0.208
+Dishwasher,1969,0.237
+Dishwasher,1970,0.265
+Dishwasher,1971,0.296
+Dishwasher,1972,0.32
+Dishwasher,1973,0.343
+Dishwasher,1974,0.366
+Dishwasher,1975,0.383
+Dishwasher,1976,0.396
+Dishwasher,1978,0.419
+Dishwasher,1992,0.493
+Dishwasher,1998,0.56
+Dishwasher,2003,0.623
+Dishwasher,2005,0.64
+Dishwasher,2010,0.694
+Dishwasher,2011,0.693
+Disk brakes,1966,0.01
+Disk brakes,1967,0.035
+Disk brakes,1968,0.073
+Disk brakes,1969,0.152
+Disk brakes,1970,0.265
+Disk brakes,1971,0.435
+Disk brakes,1972,0.585
+Disk brakes,1973,0.74
+Disk brakes,1974,0.81
+Disk brakes,1975,0.875
+Disk brakes,1976,0.92
+Disk brakes,1977,0.97
+Disk brakes,1978,0.99
+Disk brakes,1979,1
+Disk brakes,1980,1
+Disk brakes,1981,0.99
+Disk brakes,1982,0.975
+Disk brakes,1983,0.99
+Disk brakes,1984,1
+Dryer,1950,0.01
+Dryer,1960,0.11
+Dryer,1970,0.28
+Dryer,1973,0.4
+Dryer,1978,0.43
+Dryer,1983,0.49
+Dryer,1986,0.48
+Dryer,1992,0.779
+Dryer,1998,0.868
+Dryer,2003,0.891
+Dryer,2005,0.812
+Dryer,2010,0.832
+Dryer,2011,0.834
+Ebook reader,2009,0.02
+Ebook reader,2010,0.05
+Ebook reader,2011,0.1
+Ebook reader,2012,0.19
+Ebook reader,2013,0.24
+Ebook reader,2014,0.251
+Ebook reader,2015,0.26
+Ebook reader,2016,0.266
+Ebook reader,2017,0.272
+Ebook reader,2018,0.275
+Electric Range,1933,0.05
+Electric Range,1950,0.14
+Electric Range,1960,0.3
+Electric Range,1970,0.4
+Electric Range,1975,0.45
+Electric Range,1980,0.5
+Electric Range,1985,0.53
+Electric Range,1986,0.57
+Electric power,1908,0.1
+Electric power,1909,0.1067
+Electric power,1910,0.1233
+Electric power,1911,0.14
+Electric power,1912,0.16
+Electric power,1913,0.18
+Electric power,1914,0.19
+Electric power,1915,0.2
+Electric power,1916,0.22
+Electric power,1917,0.24
+Electric power,1918,0.27
+Electric power,1919,0.3
+Electric power,1920,0.335
+Electric power,1921,0.37
+Electric power,1922,0.4
+Electric power,1923,0.43
+Electric power,1924,0.49
+Electric power,1925,0.52
+Electric power,1926,0.55
+Electric power,1927,0.6
+Electric power,1928,0.64
+Electric power,1929,0.68
+Electric power,1930,0.68
+Electric power,1931,0.68
+Electric power,1932,0.67
+Electric power,1933,0.67
+Electric power,1934,0.67
+Electric power,1935,0.685
+Electric power,1936,0.7
+Electric power,1937,0.73
+Electric power,1938,0.75
+Electric power,1939,0.765
+Electric power,1940,0.78
+Electric power,1941,0.795
+Electric power,1942,0.81
+Electric power,1943,0.81
+Electric power,1944,0.83
+Electric power,1945,0.85
+Electric power,1946,0.855
+Electric power,1947,0.86
+Electric power,1948,0.89
+Electric power,1949,0.93
+Electric power,1950,0.94
+Electric power,1951,0.95
+Electric power,1952,0.96
+Electric power,1953,0.97
+Electric power,1954,0.9767
+Electric power,1955,0.9833
+Electric power,1956,0.99
+Electric power,1957,0.99
+Electric power,1958,0.99
+Electric power,1959,0.99
+Electric power,1960,0.99
+Electric power,1961,0.99
+Electric power,1962,0.99
+Electric power,1963,0.99
+Electric power,1964,0.99
+Electric power,1965,0.99
+Electric power,1966,0.99
+Electric power,1967,0.99
+Electric power,1968,0.99
+Electric power,1969,0.99
+Electric power,1970,0.99
+Electric power,1971,0.99
+Electric power,1972,0.99
+Electric power,1973,0.99
+Electric power,1974,0.99
+Electric power,1975,0.99
+Electric power,1976,0.99
+Electric power,1977,0.99
+Electric power,1978,0.99
+Electric power,1979,0.99
+Electric power,1980,0.99
+Electric power,1981,0.99
+Electric power,1982,0.99
+Electric power,1983,0.99
+Electric power,1984,0.99
+Electric power,1985,0.99
+Electric power,1986,0.99
+Electric power,1987,0.99
+Electric power,1988,0.99
+Electric power,1989,0.99
+Electric power,1990,0.99
+Electric power,1991,0.99
+Electric power,1992,0.99
+Electric power,1993,0.99
+Electric power,1994,0.99
+Electric power,1995,0.99
+Electric power,1996,0.99
+Electric power,1997,0.99
+Electric power,1998,0.99
+Electric power,1999,0.99
+Electric power,2000,0.99
+Electric power,2001,0.99
+Electric power,2002,0.99
+Electric power,2003,0.99
+Electric power,2004,0.99
+Electric power,2005,0.99
+Electricity access,2011,1
+Electricity access,2012,1
+Electricity access,2013,1
+Electricity access,2014,1
+Electricity access,2015,1
+Electricity access,2016,1
+Electricity access,2017,1
+Electronic ignition,1962,0
+Electronic ignition,1977,0.02
+Electronic ignition,1978,0.05
+Electronic ignition,1979,0.11
+Electronic ignition,1980,0.11
+Electronic ignition,1981,0.45
+Electronic ignition,1982,0.7
+Electronic ignition,1983,0.98
+Electronic ignition,1984,1
+Flush toilet,1860,0.01
+Flush toilet,1880,0.07
+Flush toilet,1890,0.13
+Flush toilet,1900,0.15
+Flush toilet,1920,0.2
+Flush toilet,1931,0.51
+Flush toilet,1940,0.6
+Flush toilet,1950,0.71
+Flush toilet,1960,0.87
+Flush toilet,1970,0.96
+Flush toilet,1980,0.98
+Flush toilet,1989,1
+Freezer,1950,0.06
+Freezer,1960,0.22
+Freezer,1965,0.26
+Freezer,1970,0.3
+Freezer,1978,0.38
+Freezer,1982,0.42
+Freezer,1992,0.371
+Freezer,1998,0.349
+Freezer,2003,0.369
+Freezer,2005,0.366
+Freezer,2010,0.379
+Freezer,2011,0.358
+Home air conditioning,1957,0.1
+Home air conditioning,1958,0.12
+Home air conditioning,1959,0.12
+Home air conditioning,1960,0.12
+Home air conditioning,1961,0.13
+Home air conditioning,1962,0.14
+Home air conditioning,1963,0.14
+Home air conditioning,1964,0.16
+Home air conditioning,1965,0.17
+Home air conditioning,1966,0.19
+Home air conditioning,1967,0.21
+Home air conditioning,1968,0.25
+Home air conditioning,1969,0.31
+Home air conditioning,1970,0.37
+Home air conditioning,1971,0.44
+Home air conditioning,1972,0.47
+Home air conditioning,1973,0.49
+Home air conditioning,1974,0.5
+Home air conditioning,1975,0.51
+Home air conditioning,1976,0.52
+Home air conditioning,1977,0.53
+Home air conditioning,1978,0.55
+Home air conditioning,1979,0.55
+Home air conditioning,1980,0.565
+Home air conditioning,1981,0.58
+Home air conditioning,1982,0.58
+Home air conditioning,1983,0.58
+Home air conditioning,1984,0.6
+Home air conditioning,1985,0.61
+Home air conditioning,1986,0.62
+Home air conditioning,1987,0.63
+Home air conditioning,1988,0.65
+Home air conditioning,1989,0.68
+Home air conditioning,1990,0.69
+Home air conditioning,1991,0.7
+Home air conditioning,1992,0.69
+Home air conditioning,1993,0.68
+Home air conditioning,1994,0.69
+Home air conditioning,1995,0.71
+Home air conditioning,1996,0.72
+Home air conditioning,1997,0.73
+Home air conditioning,1998,0.74
+Home air conditioning,1999,0.75
+Home air conditioning,2000,0.76
+Home air conditioning,2001,0.78
+Home air conditioning,2002,0.83
+Home air conditioning,2003,0.87
+Home air conditioning,2004,0.89
+Home air conditioning,2005,0.89
+Home air conditioning,2006,0.89
+Home air conditioning,2007,0.89
+Home air conditioning,2008,0.88
+Home air conditioning,2009,0.87
+Home air conditioning,2010,0.885
+Home air conditioning,2011,0.887
+Household refrigerator,1931,0.1
+Household refrigerator,1932,0.14
+Household refrigerator,1933,0.17
+Household refrigerator,1934,0.2
+Household refrigerator,1935,0.24
+Household refrigerator,1936,0.27
+Household refrigerator,1937,0.33
+Household refrigerator,1938,0.38
+Household refrigerator,1939,0.43
+Household refrigerator,1940,0.44
+Household refrigerator,1941,0.47
+Household refrigerator,1942,0.5
+Household refrigerator,1943,0.52
+Household refrigerator,1944,0.55
+Household refrigerator,1945,0.56
+Household refrigerator,1946,0.62
+Household refrigerator,1947,0.67
+Household refrigerator,1948,0.71
+Household refrigerator,1949,0.76
+Household refrigerator,1950,0.8
+Household refrigerator,1951,0.83
+Household refrigerator,1952,0.86
+Household refrigerator,1953,0.88
+Household refrigerator,1954,0.91
+Household refrigerator,1955,0.93
+Household refrigerator,1956,0.95
+Household refrigerator,1957,0.96
+Household refrigerator,1958,0.97
+Household refrigerator,1959,0.974
+Household refrigerator,1960,0.978
+Household refrigerator,1961,0.982
+Household refrigerator,1962,0.986
+Household refrigerator,1963,0.99
+Household refrigerator,1964,0.99
+Household refrigerator,1965,0.99
+Household refrigerator,1966,0.99
+Household refrigerator,1967,0.99
+Household refrigerator,1968,0.99
+Household refrigerator,1969,0.99
+Household refrigerator,1970,0.99
+Household refrigerator,1971,0.99
+Household refrigerator,1972,0.99
+Household refrigerator,1973,0.99
+Household refrigerator,1974,0.99
+Household refrigerator,1975,0.99
+Household refrigerator,1976,0.99
+Household refrigerator,1977,0.99
+Household refrigerator,1978,0.99
+Household refrigerator,1979,0.99
+Household refrigerator,1980,0.99
+Household refrigerator,1981,0.99
+Household refrigerator,1982,0.99
+Household refrigerator,1983,0.99
+Household refrigerator,1984,0.99
+Household refrigerator,1985,0.99
+Household refrigerator,1986,0.99
+Household refrigerator,1987,0.99
+Household refrigerator,1988,0.99
+Household refrigerator,1989,0.99
+Household refrigerator,1990,0.99
+Household refrigerator,1991,0.99
+Household refrigerator,1992,0.99
+Household refrigerator,1993,0.99
+Household refrigerator,1994,0.99
+Household refrigerator,1995,0.99
+Household refrigerator,1996,0.99
+Household refrigerator,1997,0.99
+Household refrigerator,1998,0.99
+Household refrigerator,1999,0.99
+Household refrigerator,2000,0.99
+Household refrigerator,2001,0.99
+Household refrigerator,2002,0.99
+Household refrigerator,2003,0.99
+Household refrigerator,2004,0.99
+Household refrigerator,2005,0.99
+Household refrigerator,2010,0.993
+Household refrigerator,2011,0.992
+Household refrigerator,2012,0.99
+Household refrigerator,2013,0.988
+Household refrigerator,2014,0.986
+Household refrigerator,2015,0.984
+Household refrigerator,2016,0.982
+Household refrigerator,2017,0.98
+Households with only mobile phones (no landlines),2013,0.4
+Households with only mobile phones (no landlines),2014,0.453
+Households with only mobile phones (no landlines),2015,0.506
+Households with only mobile phones (no landlines),2016,0.527
+Households with only mobile phones (no landlines),2017,0.54
+Households with only mobile phones (no landlines),2018,0.549
+Internet,1993,0.1
+Internet,1994,0.11
+Internet,1995,0.13
+Internet,1996,0.16
+Internet,1997,0.19
+Internet,1998,0.25
+Internet,1999,0.34
+Internet,2000,0.42
+Internet,2001,0.49
+Internet,2002,0.52
+Internet,2003,0.54
+Internet,2004,0.57
+Internet,2005,0.61
+Internet,2006,0.62
+Internet,2007,0.65
+Internet,2008,0.68
+Internet,2009,0.7
+Internet,2010,0.74
+Internet,2011,0.76
+Internet,2012,0.81
+Internet,2013,0.82
+Internet,2014,0.83
+Internet,2015,0.85
+Internet,2016,0.88
+Iron,1933,0.96
+Iron,1965,0.99
+Iron,1970,1
+Landline,1903,0.1
+Landline,1904,0.12
+Landline,1905,0.14
+Landline,1906,0.18
+Landline,1907,0.195
+Landline,1908,0.21
+Landline,1909,0.23
+Landline,1910,0.245
+Landline,1911,0.26
+Landline,1912,0.27
+Landline,1913,0.28
+Landline,1914,0.29
+Landline,1915,0.3
+Landline,1916,0.31
+Landline,1917,0.32
+Landline,1918,0.33
+Landline,1919,0.34
+Landline,1920,0.34
+Landline,1921,0.35
+Landline,1922,0.35
+Landline,1923,0.37
+Landline,1924,0.37
+Landline,1925,0.38
+Landline,1926,0.39
+Landline,1927,0.39
+Landline,1928,0.41
+Landline,1929,0.41
+Landline,1930,0.395
+Landline,1931,0.38
+Landline,1932,0.35
+Landline,1933,0.32
+Landline,1934,0.31
+Landline,1935,0.32
+Landline,1936,0.33
+Landline,1937,0.34
+Landline,1938,0.345
+Landline,1939,0.35
+Landline,1940,0.37
+Landline,1941,0.39
+Landline,1942,0.415
+Landline,1943,0.44
+Landline,1944,0.45
+Landline,1945,0.46
+Landline,1946,0.5
+Landline,1947,0.54
+Landline,1948,0.58
+Landline,1949,0.6
+Landline,1950,0.62
+Landline,1951,0.635
+Landline,1952,0.65
+Landline,1953,0.675
+Landline,1954,0.7
+Landline,1955,0.7167
+Landline,1956,0.7333
+Landline,1957,0.75
+Landline,1958,0.765
+Landline,1959,0.78
+Landline,1960,0.785
+Landline,1961,0.79
+Landline,1962,0.8
+Landline,1963,0.81
+Landline,1964,0.82
+Landline,1965,0.85
+Landline,1966,0.86
+Landline,1967,0.87
+Landline,1968,0.885
+Landline,1969,0.9
+Landline,1970,0.87
+Landline,1971,0.875
+Landline,1972,0.88
+Landline,1973,0.8867
+Landline,1974,0.8933
+Landline,1975,0.9
+Landline,1976,0.905
+Landline,1977,0.91
+Landline,1978,0.915
+Landline,1979,0.92
+Landline,1980,0.925
+Landline,1981,0.93
+Landline,1982,0.925
+Landline,1983,0.92
+Landline,1984,0.92
+Landline,1985,0.92
+Landline,1986,0.9225
+Landline,1987,0.925
+Landline,1988,0.9275
+Landline,1989,0.93
+Landline,1990,0.935
+Landline,1991,0.94
+Landline,1992,0.94
+Landline,1993,0.94
+Landline,1994,0.94
+Landline,1995,0.94
+Landline,1996,0.94
+Landline,1997,0.94
+Landline,1998,0.94
+Landline,1999,0.94
+Landline,2000,0.94
+Landline,2001,0.945
+Landline,2002,0.95
+Landline,2003,0.94
+Landline,2004,0.93
+Landline,2005,0.92
+Landline,2009,0.83
+Landline,2010,0.75
+Landline,2011,0.705
+Landline,2012,0.75
+Landline,2013,0.587
+Landline,2014,0.573
+Landline,2015,0.547
+Landline,2016,0.507
+Landline,2017,0.467
+Landline,2018,0.417
+Microcomputer,1984,0.082
+Microcomputer,1985,0.1
+Microcomputer,1986,0.12
+Microcomputer,1987,0.13
+Microcomputer,1988,0.14
+Microcomputer,1989,0.15
+Microcomputer,1990,0.17
+Microcomputer,1991,0.2
+Microcomputer,1992,0.22
+Microcomputer,1993,0.229
+Microcomputer,1994,0.25
+Microcomputer,1995,0.3
+Microcomputer,1996,0.33
+Microcomputer,1997,0.366
+Microcomputer,1998,0.4
+Microcomputer,1999,0.45
+Microcomputer,2000,0.51
+Microcomputer,2001,0.563
+Microcomputer,2002,0.58
+Microcomputer,2003,0.618
+Microcomputer,2004,0.63
+Microcomputer,2005,0.65
+Microcomputer,2006,0.67
+Microcomputer,2007,0.697
+Microcomputer,2008,0.72
+Microcomputer,2009,0.741
+Microcomputer,2010,0.767
+Microcomputer,2011,0.756
+Microcomputer,2012,0.75
+Microcomputer,2013,0.77
+Microcomputer,2014,0.75
+Microcomputer,2015,0.73
+Microcomputer,2016,0.78
+Microwave,1975,0.03
+Microwave,1980,0.07
+Microwave,1982,0.2
+Microwave,1983,0.34
+Microwave,1986,0.6
+Microwave,1992,0.822
+Microwave,1998,0.907
+Microwave,2003,0.959
+Microwave,2005,0.964
+Microwave,2010,0.971
+Microwave,2011,0.968
+Microwave,2012,0.96
+Microwave,2013,0.952
+Microwave,2014,0.944
+Microwave,2015,0.936
+Microwave,2016,0.928
+Microwave,2017,0.92
+Nox pollution controls (boilers),1990,0.16
+Nox pollution controls (boilers),1991,0.2
+Nox pollution controls (boilers),1992,0.22
+Nox pollution controls (boilers),1993,0.26
+Nox pollution controls (boilers),1994,0.37
+Nox pollution controls (boilers),1995,0.43
+Nox pollution controls (boilers),1996,0.47
+Nox pollution controls (boilers),1997,0.5
+Nox pollution controls (boilers),1998,0.56
+Nox pollution controls (boilers),1999,0.61
+Nox pollution controls (boilers),2000,0.64
+Nox pollution controls (boilers),2001,0.72
+Nox pollution controls (boilers),2002,0.77
+Nox pollution controls (boilers),2003,0.82
+Nox pollution controls (boilers),2004,0.88
+Nox pollution controls (boilers),2005,0.92
+Podcasting,2006,0.11
+Podcasting,2007,0.13
+Podcasting,2008,0.18
+Podcasting,2009,0.22
+Podcasting,2010,0.23
+Podcasting,2011,0.25
+Podcasting,2012,0.29
+Podcasting,2013,0.27
+Podcasting,2014,0.3
+Podcasting,2015,0.33
+Power steering,1951,0
+Power steering,1952,0.02
+Power steering,1953,0.06
+Power steering,1954,0.12
+Power steering,1955,0.19
+Power steering,1956,0.25
+Power steering,1957,0.32
+Power steering,1958,0.39
+Power steering,1959,0.43
+Power steering,1960,0.43
+Power steering,1961,0.42
+Power steering,1962,0.43
+Power steering,1963,0.48
+Power steering,1964,0.53
+Power steering,1965,0.59
+Power steering,1966,0.65
+Power steering,1967,0.73
+Power steering,1968,0.8
+Power steering,1969,0.87
+Power steering,1970,0.91
+Power steering,1971,0.915
+Power steering,1972,0.92
+Power steering,1973,0.93
+Power steering,1974,0.935
+Power steering,1975,0.95
+Power steering,1976,0.96
+Power steering,1977,0.99
+Power steering,1978,1
+Power steering,1979,1
+Power steering,1980,0.99
+Power steering,1981,0.96
+Power steering,1982,0.95
+Power steering,1983,0.97
+Power steering,1984,1
+RTGS adoption,1970,0
+RTGS adoption,1971,0.0057
+RTGS adoption,1972,0.0057
+RTGS adoption,1973,0.0057
+RTGS adoption,1974,0.0057
+RTGS adoption,1975,0.0057
+RTGS adoption,1976,0.0057
+RTGS adoption,1977,0.0057
+RTGS adoption,1978,0.0057
+RTGS adoption,1979,0.0057
+RTGS adoption,1980,0.0057
+RTGS adoption,1981,0.0114
+RTGS adoption,1982,0.0114
+RTGS adoption,1983,0.0114
+RTGS adoption,1984,0.0114
+RTGS adoption,1985,0.0171
+RTGS adoption,1986,0.0229
+RTGS adoption,1987,0.0343
+RTGS adoption,1988,0.04
+RTGS adoption,1989,0.0457
+RTGS adoption,1990,0.0457
+RTGS adoption,1991,0.0514
+RTGS adoption,1992,0.0629
+RTGS adoption,1993,0.0686
+RTGS adoption,1994,0.0743
+RTGS adoption,1995,0.0914
+RTGS adoption,1996,0.12
+RTGS adoption,1997,0.16
+RTGS adoption,1998,0.2
+RTGS adoption,1999,0.2286
+RTGS adoption,2000,0.2686
+RTGS adoption,2001,0.3029
+RTGS adoption,2002,0.3886
+RTGS adoption,2003,0.4229
+RTGS adoption,2004,0.4743
+RTGS adoption,2005,0.52
+Radial tires,1972,0.005
+Radial tires,1973,0.045
+Radial tires,1974,0.16
+Radial tires,1975,0.425
+Radial tires,1976,0.64
+Radial tires,1977,0.81
+Radial tires,1978,0.82
+Radial tires,1979,0.87
+Radial tires,1980,0.91
+Radial tires,1981,0.955
+Radial tires,1982,0.985
+Radial tires,1983,1
+Radial tires,1984,1
+Radio,1925,0.1
+Radio,1926,0.17
+Radio,1927,0.19
+Radio,1928,0.28
+Radio,1929,0.36
+Radio,1930,0.45
+Radio,1931,0.52
+Radio,1932,0.6
+Radio,1933,0.63
+Radio,1934,0.65
+Radio,1935,0.68
+Radio,1936,0.72
+Radio,1937,0.74
+Radio,1938,0.78
+Radio,1939,0.8
+Radio,1940,0.81
+Radio,1941,0.82
+Radio,1942,0.84
+Radio,1943,0.84
+Radio,1944,0.87
+Radio,1945,0.88
+Radio,1946,0.89
+Radio,1947,0.92
+Radio,1948,0.92
+Radio,1949,0.93
+Radio,1950,0.92
+Radio,1951,0.92
+Radio,1952,0.92
+Radio,1953,0.93
+Radio,1954,0.96
+Radio,1955,0.96
+Radio,1956,0.96
+Radio,1957,0.96
+Radio,1958,0.96
+Radio,1959,0.96
+Radio,1960,0.95
+Radio,1961,0.95
+Radio,1962,0.94
+Radio,1963,0.95
+Radio,1964,0.96
+Radio,1965,0.96
+Radio,1966,0.96
+Radio,1967,0.96
+Radio,1968,0.96
+Radio,1969,0.97
+Radio,1970,0.98
+Radio,1971,0.99
+Radio,1972,0.99
+Radio,1973,0.99
+Radio,1974,0.99
+Radio,1975,0.99
+Radio,1976,0.99
+Radio,1977,0.99
+Radio,1978,0.99
+Radio,1979,0.99
+Radio,1980,0.99
+Radio,1981,0.99
+Radio,1982,0.99
+Radio,1983,0.99
+Radio,1984,0.99
+Radio,1985,0.99
+Radio,1986,0.99
+Radio,1987,0.99
+Radio,1988,0.99
+Radio,1989,0.99
+Radio,1990,0.99
+Radio,1991,0.99
+Radio,1992,0.99
+Radio,1993,0.99
+Radio,1994,0.99
+Radio,1995,0.99
+Radio,1996,0.99
+Radio,1997,0.99
+Radio,1998,0.99
+Radio,1999,0.99
+Radio,2000,0.99
+Radio,2001,0.99
+Radio,2002,0.99
+Radio,2003,0.99
+Radio,2004,0.99
+Radio,2005,0.99
+Refrigerator,1925,0.01
+Refrigerator,1926,0.024
+Refrigerator,1927,0.043
+Refrigerator,1928,0.064
+Refrigerator,1929,0.094
+Refrigerator,1930,0.128
+Refrigerator,1931,0.171
+Refrigerator,1932,0.216
+Refrigerator,1933,0.247
+Refrigerator,1934,0.293
+Refrigerator,1935,0.342
+Refrigerator,1936,0.411
+Refrigerator,1937,0.494
+Refrigerator,1938,0.517
+Refrigerator,1939,0.56
+Refrigerator,1940,0.63
+Refrigerator,1941,0.72
+Refrigerator,1942,0.718
+Refrigerator,1943,0.709
+Refrigerator,1944,0.696
+Refrigerator,1945,0.675
+Refrigerator,1946,0.691
+Refrigerator,1947,0.712
+Refrigerator,1948,0.766
+Refrigerator,1949,0.792
+Refrigerator,1950,0.864
+Refrigerator,1951,0.867
+Refrigerator,1952,0.892
+Refrigerator,1953,0.904
+Refrigerator,1954,0.924
+Refrigerator,1955,0.941
+Refrigerator,1956,0.96
+Refrigerator,1957,0.973
+Refrigerator,1958,0.977
+Refrigerator,1959,0.98
+Refrigerator,1960,0.982
+Refrigerator,1961,0.983
+Refrigerator,1962,0.995
+Refrigerator,1963,0.991
+Refrigerator,1964,0.993
+Refrigerator,1965,0.995
+Refrigerator,1966,0.996
+Refrigerator,1967,0.997
+Refrigerator,1968,0.998
+Refrigerator,1969,0.998
+Refrigerator,1970,0.998
+Refrigerator,1971,0.998
+Refrigerator,1972,0.999
+Refrigerator,1973,0.999
+Refrigerator,1974,0.999
+Refrigerator,1975,0.999
+Refrigerator,1976,0.998
+Refrigerator,1978,0.997
+Running water,1890,0.24
+Running water,1940,0.7
+Running water,1950,0.83
+Running water,1960,0.93
+Running water,1970,0.98
+Running water,1980,0.99
+Running water,1989,1
+Shipping container port infrastructure,1964,0.01
+Shipping container port infrastructure,1965,0.015
+Shipping container port infrastructure,1966,0.04
+Shipping container port infrastructure,1967,0.07
+Shipping container port infrastructure,1968,0.13
+Shipping container port infrastructure,1969,0.18
+Shipping container port infrastructure,1970,0.24
+Shipping container port infrastructure,1971,0.26
+Shipping container port infrastructure,1972,0.28
+Shipping container port infrastructure,1973,0.3
+Shipping container port infrastructure,1974,0.32
+Shipping container port infrastructure,1975,0.38
+Shipping container port infrastructure,1976,0.46
+Shipping container port infrastructure,1977,0.52
+Shipping container port infrastructure,1978,0.62
+Shipping container port infrastructure,1979,0.72
+Shipping container port infrastructure,1980,0.76
+Shipping container port infrastructure,1981,0.87
+Shipping container port infrastructure,1982,0.9
+Shipping container port infrastructure,1983,0.91
+Shipping container port infrastructure,1984,0.91
+Shipping container port infrastructure,1985,0.92
+Shipping container port infrastructure,1986,0.92
+Smartphone usage,2011,0.35
+Smartphone usage,2012,0.45
+Smartphone usage,2013,0.54
+Smartphone usage,2014,0.57
+Smartphone usage,2015,0.68
+Smartphone usage,2016,0.73
+Smartphone usage,2017,0.73
+Smartphone usage,2018,0.77
+Smartphone usage,2019,0.81
+Social media usage,2005,0.05
+Social media usage,2006,0.11
+Social media usage,2007,0.15
+Social media usage,2008,0.21
+Social media usage,2009,0.37
+Social media usage,2010,0.48
+Social media usage,2011,0.5
+Social media usage,2012,0.59
+Social media usage,2013,0.63
+Social media usage,2014,0.62
+Social media usage,2015,0.65
+Social media usage,2016,0.69
+Social media usage,2017,0.8
+Social media usage,2018,0.77
+Social media usage,2019,0.79
+Stove,1900,0.1
+Stove,1901,0.105
+Stove,1902,0.11
+Stove,1903,0.115
+Stove,1904,0.12
+Stove,1905,0.12
+Stove,1906,0.13
+Stove,1907,0.14
+Stove,1908,0.145
+Stove,1909,0.15
+Stove,1910,0.16
+Stove,1911,0.165
+Stove,1912,0.17
+Stove,1913,0.17
+Stove,1914,0.17
+Stove,1915,0.18
+Stove,1916,0.1833
+Stove,1917,0.1867
+Stove,1918,0.19
+Stove,1919,0.195
+Stove,1920,0.2
+Stove,1921,0.22
+Stove,1922,0.23
+Stove,1923,0.24
+Stove,1924,0.25
+Stove,1925,0.275
+Stove,1926,0.3
+Stove,1927,0.32
+Stove,1928,0.34
+Stove,1929,0.35
+Stove,1930,0.36
+Stove,1931,0.37
+Stove,1932,0.37
+Stove,1933,0.375
+Stove,1934,0.38
+Stove,1935,0.4
+Stove,1936,0.45
+Stove,1937,0.5
+Stove,1938,0.5
+Stove,1939,0.5
+Stove,1940,0.53
+Stove,1941,0.55
+Stove,1942,0.57
+Stove,1943,0.58
+Stove,1944,0.59
+Stove,1945,0.59
+Stove,1946,0.61
+Stove,1947,0.64
+Stove,1948,0.67
+Stove,1949,0.7
+Stove,1950,0.74
+Stove,1951,0.77
+Stove,1952,0.8
+Stove,1953,0.84
+Stove,1954,0.855
+Stove,1955,0.87
+Stove,1956,0.885
+Stove,1957,0.9
+Stove,1958,0.93
+Stove,1959,0.94
+Stove,1960,0.95
+Stove,1961,0.955
+Stove,1962,0.96
+Stove,1963,0.96
+Stove,1964,0.965
+Stove,1965,0.97
+Stove,1966,0.9733
+Stove,1967,0.9767
+Stove,1968,0.98
+Stove,1969,0.98
+Stove,1970,0.9833
+Stove,1971,0.9867
+Stove,1972,0.99
+Stove,1973,0.99
+Stove,1974,0.99
+Stove,1975,0.99
+Stove,1976,0.99
+Stove,1977,0.99
+Stove,1978,0.99
+Stove,1979,0.99
+Stove,1980,0.99
+Stove,1981,0.99
+Stove,1982,0.99
+Stove,1983,0.99
+Stove,1984,0.99
+Stove,1985,0.99
+Stove,1986,0.99
+Stove,1987,0.99
+Stove,1988,0.99
+Stove,1989,0.99
+Stove,1990,0.99
+Stove,1991,0.99
+Stove,1992,0.99
+Stove,1993,0.99
+Stove,1994,0.99
+Stove,1995,0.99
+Stove,1996,0.99
+Stove,1997,0.99
+Stove,1998,0.99
+Stove,1999,0.99
+Stove,2000,0.99
+Stove,2001,0.99
+Stove,2002,0.99
+Stove,2003,0.99
+Stove,2004,0.99
+Stove,2005,0.99
+Stove,2010,0.986
+Stove,2011,0.986
+Tablet,2010,0.03
+Tablet,2011,0.1
+Tablet,2012,0.25
+Tablet,2013,0.34
+Tablet,2014,0.39
+Tablet,2015,0.45
+Tablet,2016,0.51
+Tablet,2017,0.64
+Television,1992,0.966
+Television,1998,0.984
+Television,2003,0.988
+Television,2005,0.989
+Television,2010,0.985
+Television,2011,0.983
+Television,2012,0.9465
+Television,2013,0.9325
+Television,2014,0.9381
+Television,2015,0.9343
+Television,2016,0.941
+Television,2017,0.9476
+Television,2018,0.9397
+Vacuum,1922,0.315
+Vacuum,1923,0.335
+Vacuum,1924,0.357
+Vacuum,1925,0.36
+Vacuum,1926,0.371
+Vacuum,1927,0.388
+Vacuum,1928,0.405
+Vacuum,1929,0.436
+Vacuum,1930,0.445
+Vacuum,1931,0.454
+Vacuum,1932,0.466
+Vacuum,1933,0.486
+Vacuum,1934,0.481
+Vacuum,1935,0.483
+Vacuum,1936,0.489
+Vacuum,1937,0.488
+Vacuum,1938,0.49
+Vacuum,1939,0.484
+Vacuum,1940,0.492
+Vacuum,1941,0.497
+Vacuum,1942,0.495
+Vacuum,1943,0.49
+Vacuum,1944,0.482
+Vacuum,1945,0.469
+Vacuum,1946,0.488
+Vacuum,1947,0.495
+Vacuum,1948,0.517
+Vacuum,1949,0.528
+Vacuum,1950,0.565
+Vacuum,1951,0.577
+Vacuum,1952,0.594
+Vacuum,1953,0.605
+Vacuum,1954,0.622
+Vacuum,1955,0.643
+Vacuum,1956,0.667
+Vacuum,1957,0.683
+Vacuum,1958,0.709
+Vacuum,1959,0.725
+Vacuum,1960,0.743
+Vacuum,1961,0.764
+Vacuum,1962,0.782
+Vacuum,1963,0.795
+Vacuum,1964,0.812
+Vacuum,1965,0.835
+Vacuum,1966,0.856
+Vacuum,1967,0.87
+Vacuum,1968,0.891
+Vacuum,1969,0.907
+Vacuum,1970,0.92
+Vacuum,1971,0.944
+Vacuum,1972,0.969
+Vacuum,1973,0.975
+Vacuum,1974,0.984
+Vacuum,1975,0.992
+Vacuum,1976,0.995
+Vacuum,1978,0.999
+Videocassette recorder,1992,0.738
+Videocassette recorder,1998,0.852
+Videocassette recorder,2003,0.9
+Videocassette recorder,2005,0.922
+Videocassette recorder,2010,0.921
+Videocassette recorder,2011,0.909
+Washer,1920,0.39
+Washer,1930,0.55
+Washer,1960,0.73
+Washer,1970,0.7
+Washer,1984,0.73
+Washer,1987,0.75
+Washer,1989,0.75
+Washer,1992,0.848
+Washer,1998,0.909
+Washer,2003,0.922
+Washer,2005,0.84
+Washer,2010,0.853
+Washer,2011,0.852
+Washing machine,1930,0.1
+Washing machine,1931,0.12
+Washing machine,1932,0.13
+Washing machine,1933,0.15
+Washing machine,1934,0.17
+Washing machine,1935,0.19
+Washing machine,1936,0.2
+Washing machine,1937,0.22
+Washing machine,1938,0.24
+Washing machine,1939,0.25
+Washing machine,1940,0.24
+Washing machine,1941,0.22
+Washing machine,1942,0.2
+Washing machine,1943,0.19
+Washing machine,1944,0.18
+Washing machine,1945,0.17
+Washing machine,1946,0.15
+Washing machine,1947,0.16
+Washing machine,1948,0.16
+Washing machine,1949,0.17
+Washing machine,1950,0.18
+Washing machine,1951,0.19
+Washing machine,1952,0.2
+Washing machine,1953,0.22
+Washing machine,1954,0.26
+Washing machine,1955,0.29
+Washing machine,1956,0.32
+Washing machine,1957,0.35
+Washing machine,1958,0.37
+Washing machine,1959,0.38
+Washing machine,1960,0.41
+Washing machine,1961,0.43
+Washing machine,1962,0.45
+Washing machine,1963,0.47
+Washing machine,1964,0.49
+Washing machine,1965,0.5
+Washing machine,1966,0.52
+Washing machine,1967,0.53
+Washing machine,1968,0.55
+Washing machine,1969,0.58
+Washing machine,1970,0.59
+Washing machine,1971,0.61
+Washing machine,1972,0.64
+Washing machine,1973,0.66
+Washing machine,1974,0.68
+Washing machine,1975,0.7
+Washing machine,1976,0.71
+Washing machine,1977,0.72
+Washing machine,1978,0.73
+Washing machine,1979,0.73
+Washing machine,1980,0.72
+Washing machine,1981,0.71
+Washing machine,1982,0.69
+Washing machine,1983,0.69
+Washing machine,1984,0.71
+Washing machine,1985,0.71
+Washing machine,1986,0.72
+Washing machine,1987,0.73
+Washing machine,1988,0.74
+Washing machine,1989,0.76
+Washing machine,1990,0.76
+Washing machine,1991,0.77
+Washing machine,1992,0.77
+Washing machine,1993,0.77
+Washing machine,1994,0.77
+Washing machine,1995,0.77
+Washing machine,1996,0.77
+Washing machine,1997,0.77
+Washing machine,1998,0.78
+Washing machine,1999,0.78
+Washing machine,2000,0.78
+Washing machine,2001,0.79
+Washing machine,2002,0.8
+Washing machine,2003,0.81
+Washing machine,2004,0.81
+Washing machine,2005,0.81
+Washing machine,2006,0.81
+Washing machine,2007,0.8
+Washing machine,2008,0.79
+Water Heater,1933,0.01
+Water Heater,1953,0.12
+Water Heater,1960,0.2
+Water Heater,1970,0.23
+Water Heater,1982,0.29
+Water Heater,1983,0.31
+Water Heater,1986,0.35
