@@ -748,7 +748,7 @@ parameters provisional):
   10%; a monopoly provider on the full-automation economy reaches 24%, close to the
   monopoly bound. Stacking monopolies at every layer (`automation-concentrated-chain`) gives
   the chain 40% of a surplus that is less than a third as large as in the central case:
-  triple marginalisation raises the delivered price about eightfold and cuts AI use to 2% of
+  triple marginalisation raises the delivered price seven- to fourteenfold and cuts AI use to 2% of
   the competitive level.
 * **Workers' share is set by the economy, not by the chain.** On the fast-AI economy workers
   get about half of the surplus in every value-chain scenario, because in that economy the
@@ -759,7 +759,7 @@ parameters provisional):
   chain goes to the adopting firms; with strong pass-through consumers get 43% (fast AI) or
   84% (full automation) of the surplus, with weak pass-through the owners of the adopting
   firms get 35% or 67%. Consumers are the largest group in the central full-automation case
-  (59%) and in the 2035–2048 window of the central fast-AI case.
+  (59%) and from 2034 to 2048 in the central fast-AI case.
 
 So, under these assumptions, the group that captures most is **workers** when AI complements
 labour enough for wages to rise, and otherwise **consumers** if adopting sectors are
