@@ -9,15 +9,15 @@ const BACKTEST_NOTE = "The data are US series; the two model lines are the back-
 export const CHART_INFO = {
   unemployment: {
     anchor: "unemployment",
-    text: "The share of the labour force without a job: job seekers between two jobs (frictional) plus workers whose tasks were automated and who must retrain before they can search again (structural). Automation raises it for a while; it falls back as displaced workers retrain or move to the other skill group. The 2025 level is calibrated to US unemployment by education.",
+    text: "The share of the labour force without a job: job seekers, including new entrants to the labour force, plus workers whose tasks were automated and who must retrain before they can search again (structural unemployment). The frictional rate is the rate that current hiring and separations alone would sustain; the total differs from it while the labour market adjusts to automation. Automation raises unemployment for a while; it falls back as displaced workers retrain and find jobs. Only job seekers move between skill groups, and only towards the better-paid one. The 2025 level is calibrated to US unemployment by education.",
   },
   wages: {
     anchor: "wages",
-    text: "The wage of an employed worker in each skill group: routine (no bachelor's degree) and non-routine (a degree). Wages are measured in units of GDP per adult in 2025, so 0.5 means half of 2025 output per adult. They fall where AI takes over a group's tasks and rise with productivity, including the boost AI gives workers in the tasks they keep. The button switches between a linear and a logarithmic scale.",
+    text: "The wage of an employed worker in each skill group: routine (no bachelor's degree) and non-routine (a degree). Wages are measured in units of GDP per adult in 2025, so 0.5 means half of 2025 output per adult. Automation holds a group's wage back relative to output, while productivity growth, capital accumulation and the boost AI gives workers in the tasks they keep push it up. In the fast-AI scenario wages fall behind output during the transition, but they do not fall in absolute terms. The button switches between a linear and a logarithmic scale.",
   },
   automation: {
     anchor: "automation",
-    text: "The share of each group's tasks that AI capital does, from 0 to 100%. A task is automated once AI can do it (the capability and breadth sliders) and it is cheaper than labour; firms then switch at a finite speed (the adoption slider). New labour-intensive tasks keep appearing and dilute the share. Automation never reverses in the model.",
+    text: "The share of each group's tasks that AI capital does, from 0 to 100%. A task is automated once AI can do it (the capability and breadth sliders) and it is cheaper than labour; firms then switch at a finite speed (the adoption slider). New labour-intensive tasks keep appearing and dilute the share, so the plotted share can fall. What never happens is that an automated task goes back to workers.",
   },
   "labour-share": {
     anchor: "labour-share",
@@ -25,7 +25,7 @@ export const CHART_INFO = {
   },
   gdp: {
     anchor: "gdp",
-    text: "Output per adult relative to its 2025 level (2025 = 1). The button switches between a logarithmic scale, where equal vertical steps are equal growth rates and a straight line is constant growth, and a linear one. In fast scenarios growth goes far beyond historical experience, and with a substitutability of AI and labour (σ) of 0.9 or more it becomes explosive. These paths are consequences of the assumptions, not forecasts.",
+    text: "Output per adult relative to its 2025 level (2025 = 1). The button switches between a logarithmic scale, where equal vertical steps are equal growth rates and a straight line is constant growth, and a linear one. In fast scenarios growth goes far beyond historical experience; with fast AI and a substitutability of AI and labour (σ) of 0.9 it comes close to explosive growth. These paths are consequences of the assumptions, not forecasts.",
   },
   gini: {
     anchor: "gini",
@@ -33,11 +33,11 @@ export const CHART_INFO = {
   },
   interest: {
     anchor: "interest-rate",
-    text: "The real net return on traditional capital (its marginal product minus depreciation), in percent a year. It is the economy's natural rate, set by technology and saving: there is no central bank, and it is not a policy rate. In fast scenarios it rises to tens of percent, because cheap AI makes labour and traditional capital scarce and saving is capped. Such values are a mechanical consequence of the assumptions, not forecasts.",
+    text: "The real net return on traditional capital (its marginal product minus depreciation), in percent a year. It is the economy's natural rate, set by technology and saving: there is no central bank, and it is not a policy rate. In fast scenarios it rises to tens of percent, and to hundreds in the full-automation preset, because cheap AI makes labour and traditional capital scarce and saving is capped. Such values are a mechanical consequence of the assumptions, not forecasts.",
   },
   split: {
     anchor: "value-chain",
-    text: "How the gain from AI over 2025–2075 is divided, as shares of its present value (discounted at 3% a year). The gain is output in the scenario minus output in the same economy without further automation; it goes to workers (higher wages), compute and energy suppliers, model providers, intermediaries, the owners of firms that adopt AI, and consumers (lower prices). A share can be negative, for example when providers' fixed costs exceed their margins. The value-chain parameters are provisional.",
+    text: "How the gain from AI over 2025–2075 is divided, as shares of its present value (discounted at 3% a year). The gain is net output (output minus depreciation) in the scenario minus that in the same economy without further automation and without AI making workers more productive. What is split is this gain minus the AI use lost to markups and the providers' fixed costs; it goes to workers (higher wages), compute and energy suppliers, model providers, intermediaries, the owners of firms that adopt AI, and consumers (lower prices). A share can be negative, for example when providers' fixed costs exceed their margins. The value-chain parameters are provisional.",
   },
   "split-time": {
     anchor: "value-chain",
@@ -65,7 +65,7 @@ export const BACKTEST_INFO = {
   },
   "unemployment rate": {
     anchor: "backtest",
-    text: `The unemployment rate. ${BACKTEST_NOTE} Only the 1980 level is targeted; from 1990 to 2015 the model's unemployment is on average about two points higher than in the data.`,
+    text: `The unemployment rate. ${BACKTEST_NOTE} Only its 1976–1985 average (7.5%) is targeted; from 1990 to 2015 the model's unemployment is on average about two points higher than in the data.`,
   },
   "ICT capital / output": {
     anchor: "backtest",

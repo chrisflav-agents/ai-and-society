@@ -58,7 +58,7 @@
   <h3 id="value-chain">Who captures the gain</h3>
   <p>The value-chain block compares your scenario with the same economy without further
     automation (automation held at its 2025 level, no AI productivity boost). The difference
-    in output is the gain from AI. AI services reach adopting firms through compute and energy
+    in net output (output minus depreciation) is the gain from AI. AI services reach adopting firms through compute and energy
     suppliers, model providers and intermediaries; each layer charges a markup (scarcity rents
     for compute, Cournot competition capped by open-weight models for providers, Cournot
     competition capped by in-house development for intermediaries). Markups reduce AI use
@@ -77,22 +77,29 @@
   <p>The unemployment rate counts job seekers and displaced workers as a share of the labour
     force. The frictional rate is the one that hiring and separations alone would sustain;
     structural unemployment is the pool of workers whose tasks were automated and who must
-    retrain before they can search again. Automation therefore raises unemployment for a
-    while, and it falls back as displaced workers retrain or move to the better-paid group.
+    retrain before they can search again. Job seekers include new entrants to the labour
+    force. While the labour market adjusts, the actual rate differs from the sum of the two;
+    the difference is a transitional gap. Automation therefore raises unemployment for a
+    while, and it falls back as displaced workers retrain and find jobs. Unemployed job
+    seekers, but not displaced workers before they have retrained, move to the better-paid group.
     The 2025 level is calibrated to US unemployment by education.
     (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#6-labour-market">model.md §6</a>)</p>
 
   <h3 id="wages">Wages by group</h3>
   <p>The wage of an employed worker of each skill group, set by bargaining in the group's
     labour market. Like all money values it is measured relative to GDP per adult in 2025.
-    Wages fall where AI takes over a group's tasks and rise with productivity, including the
-    productivity AI adds to the tasks workers keep. Incomes are equal within a group.</p>
+    Automation holds a group's wage back relative to output, while productivity growth,
+    capital accumulation and the productivity AI adds to the tasks workers keep push it up.
+    In the fast-AI scenario real wages fall behind output during the transition but are not
+    lower in absolute terms at any point. Incomes are equal within a group.
+    (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#10-scenarios-and-results">model.md §10</a>)</p>
 
   <h3 id="automation">Tasks done by AI</h3>
   <p>The share of each group's tasks that are automated. A task can be automated once it lies
     below the capability frontier (and below the group's ceiling, the breadth slider); firms
     automate it at a finite speed, and only where AI is cheaper than labour. New tasks for
-    labour dilute the automated share. Automation never reverses.
+    labour dilute the automated share, so the share can fall; but an automated task never
+    goes back to labour.
     (<a href="https://github.com/chrisflav/ai-and-society/blob/main/docs/model.md#3-tasks-capability-feasibility-adoption">model.md §3</a>)</p>
 
   <h3 id="labour-share">Labour share</h3>
@@ -106,7 +113,8 @@
     equal vertical steps are equal growth rates; the button above the chart switches to a
     linear scale. In fast scenarios output grows far faster than in any historical
     period: in the fast-AI scenario output per adult is about 48 times its 2025 level by 2075.
-    With a substitutability of AI and labour of 0.9 or more growth becomes explosive (see the
+    With fast AI and a substitutability of AI and labour of 0.9, growth is 13.4% a year, close
+    to an AI growth explosion (see the
     <a href="#interest-rate">interest rate</a> and the <a href="#assumptions">key assumptions</a>).</p>
 
   <h3 id="gini">Gini coefficient</h3>

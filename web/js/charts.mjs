@@ -121,7 +121,7 @@ if (typeof document !== "undefined") {
 
 function infoButton(parent, title, info) {
   const id = `chart-info-${++infoCount}`;
-  const wrap = html("span", { class: "info" }, parent);
+  const wrap = html("div", { class: "info" }, parent);
   const button = html("button", {
     type: "button", class: "info-button", "aria-expanded": "false", "aria-controls": id,
     "aria-describedby": id, "aria-label": `About this chart: ${title}`,
@@ -175,7 +175,7 @@ function frame(container, spec, legendItems) {
   container.replaceChildren();
   const fig = html("figure", { class: "chart" }, container);
   const cap = html("figcaption", {}, fig);
-  const head = html("span", { class: "chart-head" }, cap);
+  const head = html("div", { class: "chart-head" }, cap);
   html("span", { class: "chart-title" }, head, spec.title);
   if (spec.info) {
     const info = infoButton(head, spec.title, spec.info);
