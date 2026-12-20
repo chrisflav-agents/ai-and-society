@@ -9,8 +9,8 @@
   },
   "estimated": [
     {
-      "name": "extra productivity growth of college workers",
-      "symbol": "Δg_A",
+      "name": "productivity growth of college workers",
+      "symbol": "g_A,n",
       "paths": [
         {
           "path": "groups[1].productivityGrowth",

@@ -297,8 +297,14 @@ premium (2.02 in 2015 against 2.08 in the data, a three-year average) but only w
 workers, a relative trend of 5.7% a year. The fit of everything else gets worse (objective
 38.6 against 9.1): output per worker grows 2.7% a year instead of 1.6%, and both groups' real
 wages grow far faster than in the data (+0.79 and +0.86 log points against +0.13 and +0.26).
-The labour share still hardly moves (−0.008). An exogenous skill bias can fix the relative
-wage only by breaking the absolute ones. The model lacks a mechanism that lowers non-college
+The labour share still hardly moves (−0.008). At `σ_L = 1.4` an exogenous skill bias can
+fix the relative wage only by breaking the absolute ones. The sensitivity rows of the same
+report qualify this. At `σ_L = 2.9`, the upper end of the literature range, the premium is
+matched with a relative trend of 1.6% a year (0.6% against −0.9%) and no loss of fit
+(objective 9.1, the same as the back-test without the trend). Real wages then rise by 0.37
+and 0.49 log points, still too fast but much closer to the data. A high elasticity between
+skill groups plus a moderate skill bias is the combination that comes closest; the
+labour-share miss remains. The model lacks a mechanism that lowers non-college
 *demand* — such as automation of their tasks on a much larger scale than the ICT stock implies
 — rather than raising college productivity.
 
