@@ -142,8 +142,8 @@ stops the capital–output ratio from falling.
 
 Two estimates deserve comment:
 
-* **`g_A` is close to zero (−0.0012).** In the model, the 4%-a-year decline of the ICT price with 17% of
-  routine tasks automated, together with the start of the AI capability path, already
+* **`g_A` is close to zero (−0.0012).** In the model, the 4%-a-year decline of the ICT price
+  with 17% of routine tasks automated, together with the start of the AI capability path, already
   generates most of the model's 1.1% growth per adult in 2025–2035; TFP adds 0.47 points.
   This is a property of the model, not a finding about the world: it attributes trend growth
   to ICT deepening that growth accounting attributes only in part to ICT. The standard error
@@ -169,7 +169,8 @@ provisional parameters:
 decline — on both parameter sets.) The calibration lowers baseline growth and the
 unemployment peak. The peak falls because the US job-finding hazard (5.5 a year) is higher
 than the provisional 4, so displaced workers who have retrained find jobs faster, and because
-adoption is slower. The labour share paths hardly change.
+adoption is slower. The baseline labour share hardly changes; in fast AI it is 4–5 points
+lower in 2050 and 2075.
 
 **Sensitivity** (re-calibrated; report §Sensitivity). The parameters the data do not pin down
 matter much more than the estimated ones:
@@ -189,8 +190,8 @@ matter much more than the estimated ones:
   counterpart in our data. The calibration targets they would need are re-employment rates
   of displaced workers (BLS Displaced Worker Survey) and transition data after the China
   shock.
-* `σ_L`, `η`, `ℓ` and `ν` change the outputs by less than 0.01 in the labour share and 0.2
-  points in unemployment.
+* `σ_L`, `η`, `ℓ` and `ν` change the labour share by about 0.01 or less and unemployment by
+  less than 0.3 points.
 
 ## 4. Is the calibrated model stable?
 
@@ -198,7 +199,7 @@ matter much more than the estimated ones:
 `scenarios/baseline.json` to within a relative 10⁻⁶. It also requires that the optimiser
 converged and that `J'WJ` is invertible, so the moments identify the estimated parameters
 locally. The sensitivity table shows that the estimates themselves are stable across the
-literature ranges: `β` stays within 0.35–0.37, `s̄` within 0.278–0.284 and `s_r`, `s_n` do
+literature ranges: `β` stays within 0.35–0.37, `s̄` within 0.278–0.286 and `s_r`, `s_n` do
 not move. Only the parameters tied to the task structure (`a_r(0)`, `m_r`, `g_A`) adjust,
 as they should, when `σ`, `σ_L` or the AI-capital parameters change.
 
@@ -227,8 +228,11 @@ calibration then sets three groups of inputs, and nothing else:
 
 The paths of the labour share, wages by education and unemployment are **not targeted**.
 
-**Result.** The targeted paths fit: ICT capital stays within one point of GDP of the data, and
-output per worker and the college share follow the data. The untargeted paths do not:
+**Result.** The targeted paths fit: ICT capital stays within about one point of GDP of the
+data, and output per worker follows the data. The college share reaches its 2015 value but
+rises too fast in the 1980s and 1990s (0.31 against 0.25 in 1995), because unemployed
+non-college workers also move to the better-paid group (L8). The untargeted paths do not
+fit:
 
 | 1980 → 2015 | Data | Model | Model + college trend |
 |---|---:|---:|---:|
@@ -260,8 +264,8 @@ output per worker and the college share follow the data. The untargeted paths do
   observed 11–12% of GDP. With the measured ICT stock as the only evidence on automation, the
   model attributes little of the rising premium to it. This is the canonical result of
   Katz & Murphy (1992) and Acemoglu & Autor (2011): the premium rose because demand for
-  college labour grew faster than supply, by the order of 3% a year in their estimates. Here it means that the
-  model's automation channel, tied to measured ICT capital, explains little of that demand
+  college labour grew faster than supply, by the order of 3% a year in their estimates. Here
+  it means that the model's automation channel, tied to measured ICT capital, explains little of that demand
   growth. The literature attributes 50–70% of the change in the US wage structure to
   automation (Acemoglu & Restrepo 2022), but measures automation by task displacement in
   industries, not by the value of ICT capital. The sensitivity rows show that no literature
@@ -278,17 +282,17 @@ output per worker and the college share follow the data. The untargeted paths do
   capital that substitutes for labour. The parts of the decline that the literature attributes
   to markups and superstar firms (Autor et al. 2020), to housing, or to globalisation are not
   in the model.
-* **Unemployment** is 2–4 points too high from the mid-1980s on. It starts at the 1976–1985
+* **Unemployment** is 3–4 points too high from the mid-1980s on (except around 2010). It starts at the 1976–1985
   average and stays there, while in the data it trended down until 2019. The model has no
   business cycle and no demographic shift in the age structure. Entrants start as job
-  seekers, which adds about one point of frictional unemployment in the college group, where
+  seekers, which adds about two points of frictional unemployment in the college group, where
   entry is large relative to the stock.
 
 **The variant with a college productivity trend** (`us-1980-backtest-sbtc.json`, report
 [`calibration/us-1980-backtest-sbtc.md`](calibration/us-1980-backtest-sbtc.md)) asks how much
 skill-biased technical change beyond measured ICT the model needs. It adds one parameter, the
-productivity growth of college workers, and one moment, the 2015 premium. It fits the premium (2.02 in
-2015 against 2.08 in the data) but only with an implausible split of productivity growth:
+productivity growth of college workers, and one moment, the 2015 premium. It fits the
+premium (2.02 in 2015 against 2.08 in the data, a three-year average) but only with an implausible split of productivity growth:
 4.7% a year for college workers and −1.0% (the lower bound of the search) for non-college
 workers, a relative trend of 5.7% a year. The fit of everything else gets worse (objective
 38.6 against 9.1): output per worker grows 2.7% a year instead of 1.6%, and both groups' real
