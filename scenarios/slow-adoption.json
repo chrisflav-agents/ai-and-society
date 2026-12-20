@@ -1,0 +1,8 @@
+{
+  "extends": "baseline.json",
+  "name": "slow-adoption",
+  "description": "Baseline capability path, but firms adopt feasible automation slowly (hazard 0.04 per year, an average lag of about 25 years) and only where it is clearly cheaper than labour. Provisional.",
+  "params": {
+    "adoption": { "speed": 0.04, "costSensitivity": 0.15 }
+  }
+}
