@@ -1,0 +1,12 @@
+{
+  "extends": "central.json",
+  "name": "commoditised-models",
+  "description": "Central value chain, but models are commoditised: eight comparable frontier providers, open-weight models close the quality gap within a few years (premium 30% falling to 2%) and carry most use (30% rising to 70%). All values are provisional.",
+  "valueChain": {
+    "providers": {
+      "number": { "initial": 8, "final": 8, "halfLife": 0 },
+      "openWeightPremium": { "initial": 0.3, "final": 0.02, "halfLife": 3 },
+      "openWeightShare": { "initial": 0.3, "final": 0.7, "halfLife": 4 }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "central.json",
+  "name": "central-baseline",
+  "description": "The central value chain on the baseline economy (AI capability midpoint 2040, moderate adoption). All values are provisional.",
+  "economy": "../baseline.json"
+}

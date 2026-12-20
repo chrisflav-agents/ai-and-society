@@ -1,0 +1,8 @@
+{
+  "extends": "central.json",
+  "name": "weak-pass-through",
+  "description": "Central value chain with concentrated adopting sectors that keep most of their gain: pass-through of 10% rising slowly to 20%. All values are provisional.",
+  "valueChain": {
+    "adopters": { "passThrough": { "initial": 0.1, "final": 0.2, "halfLife": 10 } }
+  }
+}

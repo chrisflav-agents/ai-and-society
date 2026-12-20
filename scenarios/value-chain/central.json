@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "name": "central",
+  "description": "Provisional central value chain on the fast-AI economy: compute scarcity rents that fade as capacity is built, four frontier providers whose markup is capped by open-weight models closing the quality gap, competitive intermediaries, and adopting firms that pass on a rising share of their gains. All values are provisional.",
+  "economy": "../fast-ai.json",
+  "valueChain": {
+    "costShares": { "compute": 0.5, "provider": 0.2, "intermediary": 0.3 },
+    "compute": { "markup": { "initial": 1.5, "final": 0.3, "halfLife": 4 } },
+    "providers": {
+      "number": { "initial": 4, "final": 4, "halfLife": 0 },
+      "fixedCostShare": 0.0005,
+      "openWeightPremium": { "initial": 1.0, "final": 0.2, "halfLife": 5 },
+      "openWeightShare": { "initial": 0.15, "final": 0.35, "halfLife": 5 }
+    },
+    "intermediaries": {
+      "number": { "initial": 8, "final": 8, "halfLife": 0 },
+      "inHousePremium": 0.3
+    },
+    "adopters": { "passThrough": { "initial": 0.3, "final": 0.7, "halfLife": 5 } },
+    "discountRate": 0.03
+  }
+}
