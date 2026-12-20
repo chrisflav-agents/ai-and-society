@@ -289,7 +289,7 @@ identities below are **proved** for every field in `AiSocietyProofs/Accounting.l
 |---|---|
 | A1 | rents `Π = Y − Σ_g w_g E_g − MPK·K − MPC·C` (match surplus kept by firms) |
 | A2 | capital income `Y_K = MPK·K + MPC·C + Π − V`, with recruiting costs `V = Σ_g c_g y_g θ_g U_g` |
-| A3 | taxes `T = τ_L W + τ_K (Y_K − Dep) + τ_C (1 − τ_K)(MPC·C − Dep_C)`, wage bill `W`, depreciation `Dep = δ_K K + Dep_C`, `Dep_C = (δ_C + g_p) p_C C` |
+| A3 | taxes `T = τ_L W + τ_K (Y_K − Dep) + τ_C (1 − τ_K)(MPC·C − Dep_C)`, wage bill `W`, depreciation `Dep = δ_K K + Dep_C`, `Dep_C = (δ_C + g_p) p_C C`; the taxes are symmetric: if net AI income `MPC·C − Dep_C` is negative, `τ_C` acts as a subsidy (it does not happen on the scenario paths) |
 | A4 | balancing transfer `T_B = T − G − Ben − UBI − Ret` |
 | A5 | disposable income `Y_d = W + Y_K − T + Ben + UBI + T_B` |
 | A6 | saving `S = s_t · Y_d` |
@@ -378,7 +378,7 @@ occupations) and *non-routine* (college-educated, abstract tasks); cf. Autor, Le
 | `m_g` | `taskShare` | – | 0.48 | 0.52 | Set so that the initial wage premium is ≈ 1.7, of the order of the US college wage premium (Acemoglu & Autor 2011). |
 | `A_g` | `productivity` | – | 1.0 | 1.0 | Normalisation (with `σ < 1`, `A_g` and `m_g` are not separately identified from wages alone). |
 | `g_A,g` | `productivityGrowth` | 1/yr | 0.01 | 0.01 | Trend labour-augmenting growth. |
-| `s_g` | `separationRate` | 1/yr | 0.35 | 0.20 | Below the US monthly separation probability of ≈ 3.4% (≈ 0.41/yr; Shimer 2005) and above continental-European rates of 0.7–2%/month (Hobijn & Şahin 2009), like `f₀`; ranked as in the data, where less-educated workers separate more often. Group-specific rates are a calibration target. |
+| `s_g` | `separationRate` | 1/yr | 0.35 | 0.20 | Below the US monthly separation probability of ≈ 3.4% (≈ 0.41/yr; Shimer 2005); the routine rate (≈ 2.9%/month) is above and the non-routine rate (≈ 1.7%/month) at the upper end of continental-European rates of 0.7–2%/month (Hobijn & Şahin 2009); ranked as in the data, where less-educated workers separate more often. Group-specific rates are a calibration target. |
 | `a_g(0)` | `initialAutomation` | – | 0.15 | 0.05 | Share of tasks already done by software/robots; chosen so that AI-capital income is ≈ 4% of output initially (order of ICT capital income shares). |
 | `φ̄_g` | `maxAutomation` | – | 0.45 | 0.40 | Eloundou et al. (2024): 47–56% of all tasks in the US could be done much faster with LLMs plus complementary software — exposure, which overstates full automation. |
 | `ν_g` | `newTaskRate` | 1/yr | 0.004 | 0.006 | Acemoglu & Restrepo (2019): reinstatement raised labour's task content by ≈ 0.47%/yr in 1947–87 and ≈ 0.35%/yr in 1987–2017, against displacement of ≈ 0.48 and 0.70%/yr. Autor et al. (2024): most current employment is in job types that did not exist in 1940. |
