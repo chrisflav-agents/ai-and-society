@@ -290,6 +290,8 @@ Digital platforms combine high margins (Alphabet 32%, Meta 41% operating margin 
 
 ### 10.2 Parameter ranges for a value-chain model
 
+The value-chain block of the model ([`model.md`](model.md) §13) uses these ranges; its parameter table says which value it takes from which row.
+
 *Inputs only. Confidence: H = several consistent primary sources; M = one primary source or several secondary; L = indirect, press-based or our assumption.*
 
 | Parameter | Range (central) | Source(s) | Confidence |
