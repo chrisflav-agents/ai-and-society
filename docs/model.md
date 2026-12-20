@@ -688,21 +688,23 @@ take but also the deadweight loss.
 
 | Parameter | Symbol | Central value | Range in scenarios | Basis |
 |---|---|---|---|---|
-| `costShares.compute` | `θ_H` | 0.5 | 0.3–0.7 | inference compute is the largest cost of serving models ([value-capture.md](value-capture.md) §2, §5) |
+| `costShares.compute` | `θ_H` | 0.5 | 0.3–0.7 | compute is 55–60% of a frontier provider's operating costs ([value-capture.md](value-capture.md) §2.2); intermediaries add their own costs |
 | `costShares.provider` | `θ_M` | 0.2 | 0.1–0.2 | provider staff, serving and sales costs |
 | `costShares.intermediary` | `θ_I` | 0.3 | 0.2–0.6 | integration, sales and support of applications (§6) |
-| `compute.markup` | `μ_H` | 1.5 → 0.3, half-life 4 y | 0.1–4 | data-centre GPU gross margins of about 70–75% imply markups of 2–3 over direct cost; capacity build-out (§5) |
-| `providers.number` | `N_M` | 4 | 1–8 | a handful of frontier labs (§2) |
-| `providers.fixedCostShare` | `f_M` | 0.05% of output | 0.05–0.1% | training and research spending of the largest labs (§2) |
-| `providers.openWeightPremium` | `g` | 1.0 → 0.2, half-life 5 y | 0.02–100 | open-weight models lag the frontier by about a year (§4) |
-| `providers.openWeightShare` | `ω` | 0.15 → 0.35, half-life 5 y | 0–0.7 | share of use on open models (§4) |
-| `intermediaries.number` | `N_I` | 8 | 1–8 | many application companies, low switching costs (§6) |
-| `intermediaries.inHousePremium` | `h` | 0.3 | 0.3–100 | firms can call model APIs directly (§6) |
-| `adopters.passThrough` | `ρ` | 0.3 → 0.7, half-life 5 y | 0.1–1 | cost pass-through estimates; slow in the short run (§8) |
+| `compute.markup` | `μ_H` | 1.5 → 0.3, half-life 4 y | 0.1–4 | accelerator prices are 3.4–4× their cost of goods (markup 2.4–3), clouds earn 30–40% operating margins, energy is a few per cent of compute cost (§5); assumed to fade as capacity and custom chips arrive |
+| `providers.number` | `N_M` | 3 | 1–8 | effective number of providers by enterprise API spend 2.4 (2026) to 3.5 (2025); 3–5 labs at the frontier (§2.3) |
+| `providers.fixedCostShare` | `f_M` | 0.05% of output | 0.05–0.1% | research and training of $10–20bn a year per frontier lab in 2025, about 0.03–0.07% of US GDP, growing fast (§2.2, §3.2) |
+| `providers.openWeightPremium` | `g` | 1.0 → 0.2, half-life 5 y | 0.02–100 | open-weight models trail the frontier by 3–4 months (about a year in 2023–24), at about a fifth of the price per token (§4); serving gross margins of 30–45% (§2.2) |
+| `providers.openWeightShare` | `ω` | 0.2 → 0.35, half-life 5 y | 0–0.7 | 19% of enterprise usage (4% of spend), about a third of OpenRouter tokens (§4.3) |
+| `intermediaries.number` | `N_I` | 8 | 1–8 | many application companies with thin or negative gross margins (§6) |
+| `intermediaries.inHousePremium` | `h` | 0.3 | 0.3–100 | firms can call model APIs directly; providers sell applications themselves (§6) |
+| `adopters.passThrough` | `ρ` | 0.5 → 0.7, half-life 5 y | 0.1–1 | 0.5–0.9 (0.7 central) from cost pass-through studies (§8); the slower start is an assumption |
 | `discountRate` | | 3% | | |
 
 All values are provisional. The demand elasticity is not a parameter: it follows from the
-economy by (V6).
+economy by (V6). In the scenarios it lies between about 1.2 and 2, at or above the upper end of
+the 0.5–1.5 that the survey suggests for lack of any credible estimate (§10.2); a lower
+elasticity would mean higher Cournot markups, up to the cap of the Lerner index at 0.9.
 
 ### Scenarios and results
 
@@ -738,8 +740,8 @@ parameters provisional):
 
 * **The AI value chain takes a small share in most configurations.** In the central case
   compute and energy, model providers and intermediaries together get about 8% of the
-  surplus on the fast-AI economy and 16% under full automation; their share is highest early
-  (about 15% of the annual surplus in the 2030s, when compute is scarce) and falls as compute
+  surplus on the fast-AI economy and 17% under full automation; their share is highest early
+  (about 16% of the annual surplus in the 2030s on the fast-AI economy, when compute is scarce) and falls as compute
   markups fade and open-weight models close the gap. Providers' fixed costs exceed their
   margins in the first years. With commoditised models providers' present value is slightly
   negative: their margins do not cover the fixed costs.
@@ -759,7 +761,7 @@ parameters provisional):
   chain goes to the adopting firms; with strong pass-through consumers get 43% (fast AI) or
   84% (full automation) of the surplus, with weak pass-through the owners of the adopting
   firms get 35% or 67%. Consumers are the largest group in the central full-automation case
-  (59%) and from 2034 to 2048 in the central fast-AI case.
+  (58%) and from 2033 to 2048 in the central fast-AI case.
 
 So, under these assumptions, the group that captures most is **workers** when AI complements
 labour enough for wages to rise, and otherwise **consumers** if adopting sectors are
