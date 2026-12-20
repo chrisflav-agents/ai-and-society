@@ -37,7 +37,8 @@
     "population": {
       "growth": 0.003,
       "ownerShare": 0.01,
-      "ownerRelativeWealth": 33.0
+      "ownerRelativeWealth": 33.0,
+      "retirementRate": 0.0
     },
     "labourMarket": {
       "matchingElasticity": 0.5,
@@ -53,6 +54,7 @@
       {
         "name": "routine",
         "laborForceShare": 0.55,
+        "entrantShare": 0.55,
         "taskShare": 0.48,
         "productivity": 1.0,
         "productivityGrowth": 0.01,
@@ -66,6 +68,7 @@
       {
         "name": "nonroutine",
         "laborForceShare": 0.45,
+        "entrantShare": 0.45,
         "taskShare": 0.52,
         "productivity": 1.0,
         "productivityGrowth": 0.01,

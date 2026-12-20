@@ -83,6 +83,9 @@ structure Population where
   ownerShare : Float
   /-- Wealth per owner relative to the economy-wide average wealth per adult. -/
   ownerRelativeWealth : Float
+  /-- Hazard at which workers (employed, unemployed or displaced) leave the labour force for
+  retirement; they are replaced by entrants (L6). -/
+  retirementRate : Float
   deriving FromJson, ToJson, Repr, Inhabited
 
 /-- Search-and-matching labour market (L1–L9), common to all groups. -/
@@ -110,8 +113,11 @@ structure LabourMarket where
 /-- One skill group (and its task domain). -/
 structure Group where
   name : String
-  /-- Share of the working-age (non-owner) population in this group initially and among entrants. -/
+  /-- Share of the working-age (non-owner) population in this group initially. -/
   laborForceShare : Float
+  /-- Share of this group among labour-force entrants (population growth and replacement of
+  retirees). -/
+  entrantShare : Float
   /-- `m_g`: share of all tasks that belong to this group's domain. -/
   taskShare : Float
   /-- `A_g`: initial labour productivity in its tasks. -/
@@ -211,14 +217,19 @@ def Params.validate (p : Params) : List String := Id.run do
   errs := check (p.adoption.costSensitivity > 0) "adoption.costSensitivity must be positive" errs
   errs := check (0 ≤ p.policy.hoursReduction && p.policy.hoursReduction < 1)
     "policy.hoursReduction must lie in [0, 1)" errs
+  errs := check (p.population.retirementRate ≥ 0) "population.retirementRate must be non-negative"
+    errs
   let lf := p.groups.foldl (· + ·.laborForceShare) 0
+  let es := p.groups.foldl (· + ·.entrantShare) 0
   let ts := p.groups.foldl (· + ·.taskShare) 0
   errs := check ((lf - 1).abs < 1e-6) "group laborForceShare values must sum to 1" errs
   errs := check ((ts - 1).abs < 1e-6) "group taskShare values must sum to 1" errs
+  errs := check ((es - 1).abs < 1e-6) "group entrantShare values must sum to 1" errs
   for g in p.groups do
     errs := check (g.productivity > 0) s!"group {g.name}: productivity must be positive" errs
     errs := check (g.laborForceShare > 0) s!"group {g.name}: laborForceShare must be positive" errs
     errs := check (g.taskShare > 0) s!"group {g.name}: taskShare must be positive" errs
+    errs := check (g.entrantShare ≥ 0) s!"group {g.name}: entrantShare must be non-negative" errs
     errs := check (g.separationRate > 0) s!"group {g.name}: separationRate must be positive" errs
     errs := check (0 ≤ g.initialAutomation && g.initialAutomation < 1)
       s!"group {g.name}: initialAutomation must lie in [0, 1)" errs

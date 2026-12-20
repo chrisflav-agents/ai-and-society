@@ -210,7 +210,8 @@
           "required": [
             "growth",
             "ownerShare",
-            "ownerRelativeWealth"
+            "ownerRelativeWealth",
+            "retirementRate"
           ],
           "properties": {
             "growth": {
@@ -226,6 +227,11 @@
             "ownerRelativeWealth": {
               "type": "number",
               "description": "ω_o: wealth per owner relative to average wealth per adult (D1).",
+              "minimum": 0
+            },
+            "retirementRate": {
+              "type": "number",
+              "description": "Hazard per year at which workers leave the labour force for retirement; retirees are replaced by entrants (L6).",
               "minimum": 0
             }
           }
@@ -292,7 +298,7 @@
         "groups": {
           "type": "array",
           "minItems": 1,
-          "description": "Skill groups. laborForceShare and taskShare must each sum to 1.",
+          "description": "Skill groups. laborForceShare, entrantShare and taskShare must each sum to 1.",
           "items": {
             "type": "object",
             "description": "One skill group.",
@@ -300,6 +306,7 @@
             "required": [
               "name",
               "laborForceShare",
+              "entrantShare",
               "taskShare",
               "productivity",
               "productivityGrowth",
@@ -316,8 +323,14 @@
               },
               "laborForceShare": {
                 "type": "number",
-                "description": "Share of the non-owner population in this group (initially and among entrants).",
+                "description": "Share of the non-owner population in this group initially.",
                 "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "entrantShare": {
+                "type": "number",
+                "description": "Share of this group among labour-force entrants (population growth and replacement of retirees).",
+                "minimum": 0,
                 "maximum": 1
               },
               "taskShare": {

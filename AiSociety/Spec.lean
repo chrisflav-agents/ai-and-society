@@ -46,19 +46,22 @@ def adoptionStep [LT α] [DecidableLT α] [OfNat α 0]
 
 /-! ## Labour-market flows (equations L5–L7) -/
 
-/-- (L5) Employment next step: hires minus separations minus automation displacement. -/
-def employmentStep (e hires separations displaced : α) : α :=
-  e + hires - separations - displaced
+/-- (L5) Employment next step: hires minus separations, automation displacement and
+retirement. -/
+def employmentStep (e hires separations displaced retired : α) : α :=
+  e + hires - separations - displaced - retired
 
 /-- (L6) Job-ready unemployment next step: inflows from separation, labour-force entry,
-completed retraining and reallocation from other groups; outflows to jobs and to other groups. -/
-def unemploymentStep (u hires separations entrants retrained reallocIn reallocOut : α) : α :=
-  u - hires + separations + entrants + retrained + reallocIn - reallocOut
+completed retraining and reallocation from other groups; outflows to jobs, to other groups and
+to retirement. -/
+def unemploymentStep (u hires separations entrants retrained reallocIn reallocOut retired : α) :
+    α :=
+  u - hires + separations + entrants + retrained + reallocIn - reallocOut - retired
 
 /-- (L7) Structural (mismatch) unemployment next step: workers displaced by automation enter,
-workers who complete retraining leave. -/
-def mismatchStep (m displaced retrained : α) : α :=
-  m + displaced - retrained
+workers who complete retraining or retire leave. -/
+def mismatchStep (m displaced retrained retired : α) : α :=
+  m + displaced - retrained - retired
 
 /-- Flow steady state of unemployment for separation hazard `s` and finding hazard `f`. -/
 def flowSteadyStateUnemployment (s f : α) : α := s / (s + f)

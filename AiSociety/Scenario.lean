@@ -109,6 +109,8 @@ def toCsv (res : Results) : String := Id.run do
      ("rent_share", (·.rentShare)), ("gini", (·.gini)), ("interest_rate", (·.interestRate)),
      ("capital_per_adult", (·.capitalPerAdult)),
      ("ai_capital_value_per_adult", (·.aiCapitalValuePerAdult)),
+     ("investment_share", (·.investmentShare)), ("wealth_to_output", (·.wealthToOutput)),
+     ("ai_capital_to_output", (·.aiCapitalToOutput)),
      ("tax_revenue_share", (·.taxRevenueShare)), ("ubi_per_adult", (·.ubiPerAdult)),
      ("lump_sum_per_adult", (·.lumpSumPerAdult))]
   let perGroup : List (String × (YearRecord → Array Float)) :=

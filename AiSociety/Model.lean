@@ -234,9 +234,18 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
     let flow := Spec.adoptionFlow dt p.adoption.speed profitable[i]! feasibleNext[i]! a
     let d := lm.displacementIntensity * flow / max (1 - a) 1e-12 * employed[i]!
     min d (employed[i]! - seps[i]!)
-  -- labour-force entry
-  let entrantsTotal := (1 - p.population.ownerShare) * (x'.population - x.population)
-  let entrants := p.groups.map (entrantsTotal * ·.laborForceShare)
+  -- (L6) retirement from every labour-market state, and labour-force entry: population growth
+  -- plus the replacement of retirees, split across groups by `entrantShare`
+  let retire := stepProb p.population.retirementRate dt
+  let retiredE := (Array.range n).map fun i =>
+    min (retire * employed[i]!) (employed[i]! - seps[i]! - displaced[i]!)
+  let retiredU := (Array.range n).map fun i => retire * (unemployed[i]! - hires[i]!)
+  let retiredM := s.groups.map (retire * ·.mismatched)
+  let retiredTotal := retiredE.foldl (· + ·) 0 + retiredU.foldl (· + ·) 0 +
+    retiredM.foldl (· + ·) 0
+  let entrantsTotal := (1 - p.population.ownerShare) * (x'.population - x.population) +
+    retiredTotal
+  let entrants := p.groups.map (entrantsTotal * ·.entrantShare)
   -- (L7) retraining of displaced workers; (L8) reallocation of unemployed towards better-paid
   -- groups. Both hazards scale with the retraining policy.
   let boostNow := 1 + x.policy * (p.policy.retrainingBoost - 1)
@@ -250,7 +259,7 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
         if j == i || ws[j]! ≤ ws[i]! then 0 else ρ * (ws[j]! - ws[i]!) / ws[j]! / (n - 1).toFloat
       let total := rates.foldl (· + ·) 0
       if total > 0 then
-        let movers := stepProb total dt * (unemployed[i]! - hires[i]!)
+        let movers := stepProb total dt * (unemployed[i]! - hires[i]! - retiredU[i]!)
         reallocOut := reallocOut.set! i movers
         for j in [0:n] do
           reallocIn := reallocIn.set! j (reallocIn[j]! + movers * rates[j]! / total)
@@ -302,10 +311,11 @@ def step (p : Params) (cal : Calibration) (s : State) : Period × State := Id.ru
       accounts := acc, incomes, gini := gini incomes, interestRate := r }
   -- next state: labour (L5–L7)
   let groups' := (Array.range n).map fun i =>
-    { employed := Spec.employmentStep employed[i]! hires[i]! seps[i]! displaced[i]!,
+    { employed := Spec.employmentStep employed[i]! hires[i]! seps[i]! displaced[i]! retiredE[i]!,
       unemployed := Spec.unemploymentStep unemployed[i]! hires[i]! seps[i]! entrants[i]!
-        retrained[i]! reallocIn[i]! reallocOut[i]!,
-      mismatched := Spec.mismatchStep s.groups[i]!.mismatched displaced[i]! retrained[i]!,
+        retrained[i]! reallocIn[i]! reallocOut[i]! retiredU[i]!,
+      mismatched := Spec.mismatchStep s.groups[i]!.mismatched displaced[i]! retrained[i]!
+        retiredM[i]!,
       feasible := feasibleNext[i]!, automated := automatedNext[i]!, prevWage := ws[i]! }
   -- next state: capital (K1, K2), irreversible investment
   let invest := acc.saving * dt
@@ -348,6 +358,12 @@ structure YearRecord where
   interestRate : Float
   capitalPerAdult : Float
   aiCapitalValuePerAdult : Float
+  /-- Gross investment (= saving) as a share of output. -/
+  investmentShare : Float
+  /-- Wealth `K + p_C C` relative to annual output. -/
+  wealthToOutput : Float
+  /-- Value of AI capital `p_C C` relative to annual output. -/
+  aiCapitalToOutput : Float
   taxRevenueShare : Float
   ubiPerAdult : Float
   lumpSumPerAdult : Float
@@ -387,6 +403,9 @@ def record (p : Params) (cal : Calibration) (s : State) (per : Period) : YearRec
     interestRate := per.interestRate,
     capitalPerAdult := s.capital / N / u,
     aiCapitalValuePerAdult := x.aiPrice * s.aiCapital / N / u,
+    investmentShare := acc.saving / acc.output,
+    wealthToOutput := (s.capital + x.aiPrice * s.aiCapital) / acc.output,
+    aiCapitalToOutput := x.aiPrice * s.aiCapital / acc.output,
     taxRevenueShare := acc.taxRevenue / acc.output,
     ubiPerAdult := acc.ubi / N / u,
     lumpSumPerAdult := acc.lumpSum / N / u }

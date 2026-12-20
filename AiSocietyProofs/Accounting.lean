@@ -56,14 +56,14 @@ theorem netCapitalIncome_split :
 
 end Accounts
 
-/-- Workers are conserved: the labour force of a group changes only by entry and by
+/-- Workers are conserved: the labour force of a group changes only by entry, retirement and
 reallocation across groups. -/
 theorem labour_force_step (e u m hires separations displaced entrants retrained reallocIn
-    reallocOut : α) :
-    employmentStep e hires separations displaced +
-      unemploymentStep u hires separations entrants retrained reallocIn reallocOut +
-      mismatchStep m displaced retrained =
-    e + u + m + entrants + reallocIn - reallocOut := by
+    reallocOut retiredE retiredU retiredM : α) :
+    employmentStep e hires separations displaced retiredE +
+      unemploymentStep u hires separations entrants retrained reallocIn reallocOut retiredU +
+      mismatchStep m displaced retrained retiredM =
+    e + u + m + entrants + reallocIn - reallocOut - (retiredE + retiredU + retiredM) := by
   simp only [employmentStep, unemploymentStep, mismatchStep]
   grind
 
