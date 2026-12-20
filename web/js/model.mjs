@@ -190,13 +190,23 @@ export const SURPLUS_PARTS = [
   { key: "consumers", label: "Consumers" },
 ];
 
-/** Encode control values for the URL fragment (`#midpoint=2031&…`); only non-preset values. */
-export function encodeState(presetId, chainId, values, presetValues) {
+/** Y scales a reader can choose on charts that offer a linear/log toggle. */
+export const SCALES = ["linear", "log"];
+
+/**
+ * Encode control values for the URL fragment (`#midpoint=2031&…`); only non-preset values, and
+ * the y scales the reader chose (`scale-wages=log`).
+ */
+
+export function encodeState(presetId, chainId, values, presetValues, scales = {}) {
   const q = new URLSearchParams();
   q.set("preset", presetId);
   q.set("chain", chainId);
   for (const [k, v] of Object.entries(values)) {
     if (v !== presetValues[k]) q.set(k, String(v));
+  }
+  for (const [chart, s] of Object.entries(scales)) {
+    if (SCALES.includes(s)) q.set(`scale-${chart}`, s);
   }
   return q.toString();
 }
@@ -204,7 +214,7 @@ export function encodeState(presetId, chainId, values, presetValues) {
 /** Inverse of `encodeState`; unknown keys and out-of-range values are dropped or clamped. */
 export function decodeState(hash) {
   const q = new URLSearchParams(hash.replace(/^#/, ""));
-  const out = { preset: q.get("preset"), chain: q.get("chain"), values: {} };
+  const out = { preset: q.get("preset"), chain: q.get("chain"), values: {}, scales: {} };
   for (const c of CONTROLS) {
     if (!q.has(c.id)) continue;
     const v = Number(q.get(c.id));
@@ -212,5 +222,9 @@ export function decodeState(hash) {
   }
   const d = q.get("demand");
   if (d === "isoelastic" || d === "linear") out.values.demand = d;
+  for (const [k, v] of q) {
+    const m = /^scale-([a-z]+)$/.exec(k);
+    if (m && SCALES.includes(v)) out.scales[m[1]] = v;
+  }
   return out;
 }

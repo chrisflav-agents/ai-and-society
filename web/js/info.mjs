@@ -13,7 +13,7 @@ export const CHART_INFO = {
   },
   wages: {
     anchor: "wages",
-    text: "The wage of an employed worker in each skill group: routine (no bachelor's degree) and non-routine (a degree). Wages are measured in units of GDP per adult in 2025, so 0.5 means half of 2025 output per adult. They fall where AI takes over a group's tasks and rise with productivity, including the boost AI gives workers in the tasks they keep. The model has no wage differences within a group.",
+    text: "The wage of an employed worker in each skill group: routine (no bachelor's degree) and non-routine (a degree). Wages are measured in units of GDP per adult in 2025, so 0.5 means half of 2025 output per adult. They fall where AI takes over a group's tasks and rise with productivity, including the boost AI gives workers in the tasks they keep. The button switches between a linear and a logarithmic scale.",
   },
   automation: {
     anchor: "automation",
@@ -25,7 +25,7 @@ export const CHART_INFO = {
   },
   gdp: {
     anchor: "gdp",
-    text: "Output per adult relative to its 2025 level (2025 = 1). On the logarithmic scale equal vertical steps are equal growth rates, so a straight line is constant growth. In fast scenarios growth goes far beyond historical experience, and with a substitutability of AI and labour (σ) of 0.9 or more it becomes explosive. These paths are consequences of the assumptions, not forecasts.",
+    text: "Output per adult relative to its 2025 level (2025 = 1). The button switches between a logarithmic scale, where equal vertical steps are equal growth rates and a straight line is constant growth, and a linear one. In fast scenarios growth goes far beyond historical experience, and with a substitutability of AI and labour (σ) of 0.9 or more it becomes explosive. These paths are consequences of the assumptions, not forecasts.",
   },
   gini: {
     anchor: "gini",

@@ -35,18 +35,57 @@ export function ticks(lo, hi, n = 5) {
   return out;
 }
 
-/** Ticks 1, 2, 5, 10, 20, … covering [lo, hi] (lo > 0), thinned to at most about six. */
+/**
+ * Ticks for a logarithmic axis over [lo, hi] (lo > 0): 1, 2, 5, 10, 20, … when that gives at most
+ * seven, else powers of ten (every second, third, … decade when there are more than seven).
+ */
 export function logTicks(lo, hi) {
-  const out = [];
-  for (let k = Math.floor(Math.log10(lo)) - 1; k <= Math.ceil(Math.log10(hi)); k++) {
-    for (const m of [1, 2, 5]) {
-      const t = Number((m * 10 ** k).toPrecision(12));
-      if (t >= lo / 1.0001 && t <= hi * 1.0001) out.push(t);
-    }
+  const k0 = Math.floor(Math.log10(lo)) - 1, k1 = Math.ceil(Math.log10(hi)) + 1;
+  const within = (t) => t >= lo / 1.0001 && t <= hi * 1.0001;
+  const nice = [];
+  for (let k = k0; k <= k1; k++) {
+    for (const m of [1, 2, 5]) nice.push(Number((m * 10 ** k).toPrecision(12)));
   }
-  if (out.length < 2) return [lo, hi].map((v) => Number(v.toPrecision(2)));
-  const every = Math.ceil(out.length / 6);
-  return out.filter((_, i) => i % every === 0);
+  const ones = nice.filter(within);
+  if (ones.length >= 2 && ones.length <= 7) return ones;
+  const powers = nice.filter((t, i) => i % 3 === 0 && within(t));
+  if (powers.length >= 2) {
+    const every = Math.ceil(powers.length / 7);
+    return powers.filter((_, i) => i % every === 0);
+  }
+  return [lo, hi].map((v) => Number(v.toPrecision(2)));
+}
+
+const SUPERSCRIPT = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+
+/** Label of a logarithmic-axis tick: 0.05, 2, 1000, …; 10⁵ or 2×10⁻⁴ outside [0.001, 100 000). */
+export function logTickLabel(t) {
+  if (t >= 1e-3 && t < 1e5) return String(Number(t.toPrecision(3)));
+  const k = Math.floor(Math.log10(t) + 1e-9);
+  const m = Number((t / 10 ** k).toPrecision(3));
+  const power = `10${[...String(k)].map((c) => SUPERSCRIPT[c]).join("")}`;
+  return m === 1 ? power : `${m}×${power}`;
+}
+
+/** Orders of magnitude the data must span before `"auto"` picks a logarithmic scale. */
+export const AUTO_LOG_SPAN = 1.5;
+
+/**
+ * The y scale a line chart draws for `values` when `requested` is "linear", "log" or "auto".
+ * Log needs every value to be positive; otherwise the chart falls back to linear and `fallback`
+ * says that log was asked for. "auto" is log when the values span more than `AUTO_LOG_SPAN`
+ * orders of magnitude, else linear.
+ */
+export function resolveScale(values, requested = "linear") {
+  const finite = values.filter(Number.isFinite);
+  const logPossible = finite.length > 0 && finite.every((v) => v > 0);
+  let wanted = requested;
+  if (requested === "auto") {
+    const span = logPossible ? Math.log10(Math.max(...finite) / Math.min(...finite)) : 0;
+    wanted = span > AUTO_LOG_SPAN ? "log" : "linear";
+  }
+  if (wanted === "log" && !logPossible) return { scale: "linear", logPossible, fallback: requested === "log" };
+  return { scale: wanted === "log" ? "log" : "linear", logPossible, fallback: false };
 }
 
 /** Scale `[d0, d1] -> [r0, r1]`. */
@@ -147,7 +186,7 @@ function frame(container, spec, legendItems) {
       quietFocus = false;
     }
   }
-  if (spec.subtitle) html("span", { class: "chart-subtitle" }, cap, spec.subtitle);
+  const subtitle = spec.subtitle ? html("span", { class: "chart-subtitle" }, cap, spec.subtitle) : null;
   const legend = html("ul", { class: "legend" }, fig);
   for (const item of legendItems) {
     const li = html("li", {}, legend);
@@ -167,7 +206,7 @@ function frame(container, spec, legendItems) {
   tip.hidden = true;
   const details = html("details", { class: "table-view" }, fig);
   html("summary", {}, details, "Show the numbers");
-  return { fig, plot, tip, details };
+  return { fig, cap, subtitle, plot, tip, details };
 }
 
 function table(details, header, rows) {
@@ -186,12 +225,12 @@ function width(plot) {
   return Math.max(280, Math.round(plot.getBoundingClientRect().width || 600));
 }
 
-function axes(svg, x, y, xTicks, yTicks, w, h, yFormat) {
+function axes(svg, x, y, xTicks, yTicks, w, h, yFormat, yTickFormat = yFormat) {
   const g = el("g", { class: "axes" }, svg);
   for (const t of yTicks) {
     el("line", { class: t === 0 ? "baseline" : "grid", x1: MARGIN.left, x2: w - MARGIN.right, y1: y(t), y2: y(t) }, g);
     const lab = el("text", { x: MARGIN.left - 6, y: y(t) + 4, "text-anchor": "end" }, g);
-    lab.textContent = yFormat(t);
+    lab.textContent = yTickFormat(t);
   }
   for (const t of xTicks) {
     const lab = el("text", { x: x(t), y: h - 6, "text-anchor": "middle" }, g);
@@ -257,13 +296,45 @@ function crosshair(svg, plot, tip, xs, x, h, rowsAt, title) {
 }
 
 /**
- * Line chart. `spec`: {title, subtitle, yFormat, yZero, series: [{label, color, style, points}]}
- * where `points` is `[[x, y]]` and `style` is "solid", "dashed" or "dotted".
+ * Line chart. `spec`: {title, subtitle, yFormat, yZero, yScale, scaleToggle, onScaleChange,
+ * series: [{label, color, style, points}]} where `points` is `[[x, y]]` and `style` is "solid",
+ * "dashed" or "dotted". `yScale` is "linear" (default), "log" or "auto" (see `resolveScale`).
+ * With `scaleToggle` the chart offers a linear/log button, names the scale in its subtitle and
+ * calls `onScaleChange("linear" | "log")` when the reader switches.
  */
 export function lineChart(container, spec) {
   const series = spec.series.filter((s) => s.points.length);
-  const { plot, tip, details } = frame(container, spec,
+  const { cap, subtitle, plot, tip, details } = frame(container, spec,
     series.map((s) => ({ label: s.label, color: s.color, style: s.style })));
+  const values = series.flatMap((s) => s.points.map((p) => p[1]));
+  let requested = spec.yScale ?? (spec.yLog ? "log" : "linear");
+  let resolved = resolveScale(values, requested);
+  let button, note, sub;
+  if (spec.scaleToggle) {
+    cap.classList.add("has-toggle");
+    sub = subtitle ?? html("span", { class: "chart-subtitle" }, cap);
+    button = html("button", { type: "button", class: "scale-toggle" }, cap, "Log scale");
+    note = html("span", { class: "chart-note", role: "status" }, cap);
+    button.addEventListener("click", () => {
+      requested = resolved.scale === "log" ? "linear" : "log";
+      resolved = resolveScale(values, requested);
+      update();
+      draw();
+      spec.onScaleChange?.(requested);
+    });
+  }
+  const update = () => {
+    if (!button) return;
+    const name = resolved.scale === "log" ? "logarithmic scale" : "linear scale";
+    sub.textContent = spec.subtitle ? `${spec.subtitle}, ${name}` : `${name[0].toUpperCase()}${name.slice(1)}`;
+    button.setAttribute("aria-pressed", String(resolved.scale === "log"));
+    button.disabled = !resolved.logPossible;
+    button.title = resolved.logPossible ? "" : "Not available: some values are zero or negative";
+    note.textContent = resolved.fallback
+      ? "Some values are zero or negative, so the linear scale is shown instead of the logarithmic one." : "";
+    note.hidden = !resolved.fallback;
+  };
+  update();
   const draw = () => {
     plot.querySelector("svg")?.remove();
     const w = width(plot);
@@ -273,10 +344,11 @@ export function lineChart(container, spec) {
     const xs = [...new Set(series.flatMap((s) => s.points.map((p) => p[0])))].sort((a, b) => a - b);
     let lo = Math.min(...all.map((p) => p[1]));
     let hi = Math.max(...all.map((p) => p[1]));
-    if (spec.yZero) { lo = Math.min(0, lo); hi = Math.max(0, hi); }
+    if (spec.yZero && resolved.scale !== "log") { lo = Math.min(0, lo); hi = Math.max(0, hi); }
     if (hi - lo < 1e-9) { hi += 0.5 * (Math.abs(hi) || 1); lo -= 0.5 * (Math.abs(lo) || 1); }
-    let yT, y;
-    if (spec.yLog && lo > 0) {
+    let yT, y, yTickFormat = spec.yFormat;
+    if (resolved.scale === "log") {
+      yTickFormat = logTickLabel;
       yT = logTicks(lo, hi);
       const ly = scale(Math.log(Math.min(lo, yT[0])), Math.log(Math.max(hi, yT[yT.length - 1])), h - MARGIN.bottom, MARGIN.top);
       y = (v) => ly(Math.log(v));
@@ -287,7 +359,7 @@ export function lineChart(container, spec) {
     const x = scale(xs[0], xs[xs.length - 1], MARGIN.left, w - MARGIN.right);
     const svg = el("svg", { width: w, height: h, viewBox: `0 0 ${w} ${h}`, role: "img", "font-size": FONT });
     plot.insertBefore(svg, tip);
-    axes(svg, x, y, ticks(xs[0], xs[xs.length - 1], Math.max(3, Math.floor(w / 70))), yT, w, h, spec.yFormat);
+    axes(svg, x, y, ticks(xs[0], xs[xs.length - 1], Math.max(3, Math.floor(w / 70))), yT, w, h, spec.yFormat, yTickFormat);
     for (const s of series) {
       const d = s.points.filter(([, v]) => Number.isFinite(v))
         .map(([a, b], i) => `${i ? "L" : "M"}${x(a).toFixed(1)},${y(b).toFixed(1)}`).join("");

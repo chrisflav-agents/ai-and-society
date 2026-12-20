@@ -192,11 +192,17 @@ async function runCompare() {
   render();
 }
 
+const stateUrl = () => `#${encodeState(state.preset, state.chain, state.values, presetValues, state.scales)}`;
+
 let hashTimer;
+function writeHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => history.replaceState(null, "", stateUrl()), 300);
+}
+
 function changed() {
   for (const c of CONTROLS) $(`c-${c.id}`).closest(".slider").classList.toggle("modified", state.values[c.id] !== presetValues[c.id]);
-  clearTimeout(hashTimer);
-  hashTimer = setTimeout(() => history.replaceState(null, "", `#${encodeState(state.preset, state.chain, state.values, presetValues)}`), 300);
+  writeHash();
   runYours();
   if ($("backtest-structure").checked) runBacktest();
 }
@@ -213,6 +219,13 @@ function compareSeries(build) {
 
 /** Explanation of the chart in the container `chart-<key>`. */
 const info = (id) => chartInfo(CHART_INFO[id.replace(/^chart-/, "")]);
+
+// Charts with a linear/log toggle: the reader's choice, else the chart's default, which for wages
+// is log when they span more than 1.5 orders of magnitude.
+const scaleOptions = (key, fallback) => ({
+  scaleToggle: true, yScale: state.scales[key] ?? fallback,
+  onScaleChange: (s) => { state.scales[key] = s; writeHash(); },
+});
 
 function single(id, title, subtitle, field, yFormat, opts = {}) {
   lineChart($(id), {
@@ -270,7 +283,7 @@ function render() {
   };
   lineChart($("chart-wages"), {
     title: "Wages by group", subtitle: "Per worker, relative to GDP per adult in 2025", info: info("chart-wages"),
-    yFormat: fmt.num(2), series: wageSeries("wageByGroup"),
+    yFormat: fmt.num(2), series: wageSeries("wageByGroup"), ...scaleOptions("wages", "auto"),
   });
   lineChart($("chart-automation"), {
     title: "Tasks done by AI", subtitle: "Share of each group's tasks automated", info: info("chart-automation"),
@@ -278,8 +291,8 @@ function render() {
   });
   single("chart-labour-share", "Labour share", "Wages and salaries as a share of output",
     "laborShare", fmt.pct(1));
-  single("chart-gdp", "GDP per adult", "2025 = 1, logarithmic scale", "gdpPerAdult",
-    (v, precise) => (precise ? v.toFixed(2) : String(Number(v.toPrecision(3)))), { yLog: true });
+  single("chart-gdp", "GDP per adult", "2025 = 1", "gdpPerAdult",
+    (v, precise) => (precise ? v.toFixed(2) : String(Number(v.toPrecision(3)))), scaleOptions("gdp", "log"));
   single("chart-gini", "Inequality: Gini coefficient of income", "Between household types (a lower bound)",
     "gini", fmt.num(3));
   single("chart-interest", "Interest rate", "Real return on capital", "interestRate", fmt.pct(1));
@@ -366,7 +379,7 @@ async function runBacktest() {
 async function main() {
   site = await (await fetch("data/site.json")).json();
   const fromHash = decodeState(location.hash);
-  state = {};
+  state = { scales: fromHash.scales };
   const preset = presetById(fromHash.preset) ? fromHash.preset : site.baseline;
   const chain = chainById(fromHash.chain) ? fromHash.chain : site.defaultValueChain;
   optionList($("preset"), site.presets, preset);
@@ -387,7 +400,7 @@ async function main() {
   }
   $("reset").addEventListener("click", () => { loadPreset(state.preset, state.chain); changed(); });
   $("share").addEventListener("click", async () => {
-    const url = `${location.origin}${location.pathname}#${encodeState(state.preset, state.chain, state.values, presetValues)}`;
+    const url = `${location.origin}${location.pathname}${stateUrl()}`;
     try {
       await navigator.clipboard.writeText(url);
       $("share-status").textContent = "Link copied.";
