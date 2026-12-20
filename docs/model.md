@@ -622,6 +622,11 @@ Zucman (2014); Pissarides (2000); Saez & Zucman (2016)*; Shimer (2005).
 
 \* Not in the survey:
 
+* Comin, D., & Hobijn, B. (2004). Cross-country technology adoption: making the theories face
+  the facts. *Journal of Monetary Economics*, 51(1), 39–83.
+  https://doi.org/10.1016/j.jmoneco.2003.07.003
+* Shimer, R. (2012). Reassessing the ins and outs of unemployment. *Review of Economic
+  Dynamics*, 15(2), 127–148. https://doi.org/10.1016/j.red.2012.02.001
 * Hosios, A. J. (1990). On the efficiency of matching and related models of search and
   unemployment. *Review of Economic Studies*, 57(2), 279–298. https://doi.org/10.2307/2297382
 * Saez, E., & Zucman, G. (2016). Wealth inequality in the United States since 1913: Evidence
