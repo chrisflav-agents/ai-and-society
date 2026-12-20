@@ -1,0 +1,6 @@
+{
+  "extends": "central.json",
+  "name": "automation-central",
+  "description": "The central value chain on the full-automation economy (everything becomes automatable, no new tasks): AI replaces labour, so workers gain nothing and the whole surplus is split between the AI value chain, the owners of adopting firms and consumers. All values are provisional.",
+  "economy": "../full-automation.json"
+}

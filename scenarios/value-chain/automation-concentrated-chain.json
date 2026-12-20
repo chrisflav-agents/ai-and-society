@@ -1,0 +1,17 @@
+{
+  "extends": "automation-central.json",
+  "name": "automation-concentrated-chain",
+  "description": "Upper end for the AI value chain as a whole: persistent compute and energy scarcity (markup 200%), one model provider without open-weight competition, and platform intermediaries that cannot be bypassed, on the full-automation economy. All values are provisional.",
+  "valueChain": {
+    "compute": { "markup": { "initial": 2.0, "final": 2.0, "halfLife": 0 } },
+    "providers": {
+      "number": { "initial": 1, "final": 1, "halfLife": 0 },
+      "openWeightPremium": { "initial": 100, "final": 100, "halfLife": 0 },
+      "openWeightShare": { "initial": 0, "final": 0, "halfLife": 0 }
+    },
+    "intermediaries": {
+      "number": { "initial": 1, "final": 1, "halfLife": 0 },
+      "inHousePremium": 100
+    }
+  }
+}

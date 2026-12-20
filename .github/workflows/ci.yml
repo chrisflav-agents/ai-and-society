@@ -31,6 +31,12 @@ jobs:
       - name: Render figures
         run: python3 -I scripts/plot.py results docs/figures docs/calibration
 
+      - name: Run all value-chain scenarios
+        run: ./scripts/run-value-chain.sh
+
+      - name: Render value-chain figures
+        run: python3 -I scripts/plot_value_chain.py results/value-chain docs/figures
+
       - name: Check that the committed figures are up to date
         run: git diff --exit-code --stat docs/figures
 

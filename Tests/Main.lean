@@ -1,4 +1,5 @@
 import AiSociety
+import Tests.ValueChain
 
 /-!
 # Test suite (`lake test`)
@@ -551,6 +552,8 @@ def main : IO UInt32 := do
       testCalibrationTools
       testData
       testCalibrationReproducible : TestM Unit).run {}
+  let (vcPassed, vcFailures) ← Tests.ValueChain.run
+  let o := { o with passed := o.passed + vcPassed, failures := o.failures ++ vcFailures }
   for f in o.failures do IO.eprintln s!"FAIL {f}"
   IO.println s!"{o.passed} passed, {o.failures.size} failed"
   return if o.failures.isEmpty then 0 else 1

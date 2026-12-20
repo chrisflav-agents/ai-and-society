@@ -34,6 +34,7 @@ coefficient, year by year. Every equation and parameter is in [`docs/model.md`](
 |---|---|
 | [`docs/survey.md`](docs/survey.md) | Literature and data survey |
 | [`docs/model.md`](docs/model.md) | Model specification: equations, parameters, sources, limitations, results |
+| [`docs/value-capture.md`](docs/value-capture.md) | Survey: who captures the gains from AI along the value chain |
 | [`docs/scenarios.md`](docs/scenarios.md) | Scenario file format and results format |
 | [`docs/calibration.md`](docs/calibration.md) | Data, calibration method, estimates, uncertainty, sensitivity, back-test |
 | `docs/calibration/` | Generated calibration reports and compared series |
@@ -56,8 +57,11 @@ lake build                     # model, proofs and CLI
 lake test                      # test suite
 lake exe ai-society run scenarios/baseline.json --out results/baseline.json --csv results/baseline.csv
 lake exe ai-society resolve scenarios/fast-ai.json     # show a scenario with all parameters
+lake exe ai-society value-chain scenarios/value-chain/central.json --out results/vc.json
 ./scripts/run-all.sh           # all scenarios → results/
+./scripts/run-value-chain.sh   # all value-chain scenarios → results/value-chain/
 python3 -I scripts/plot.py results docs/figures docs/calibration   # figures (standard library only)
+python3 -I scripts/plot_value_chain.py results/value-chain docs/figures
 python3 -I scripts/fetch_data.py    # download and process the data (standard library only)
 ./scripts/calibrate-all.sh     # re-run all calibrations (about half an hour)
 lake exe ai-society calibrate calibration/us-2025.json --no-write --report /tmp/report.md
@@ -79,6 +83,10 @@ A 50-year run takes a few milliseconds.
 | `full-automation` | Limiting case: everything automatable, no new tasks |
 | `backtest/computerisation` | US 1980–2024 with ICT as AI capital (back-test) |
 | `backtest/computerisation-sbtc` | The same with an estimated college-specific productivity trend |
+
+Value-chain scenarios in `scenarios/value-chain/` split the gains from AI between workers,
+compute and energy suppliers, model providers, intermediaries, the owners of adopting firms
+and consumers ([`docs/model.md`](docs/model.md) §13).
 
 To make your own, copy one, set `"extends"` and change what you want (see
 [`docs/scenarios.md`](docs/scenarios.md)).

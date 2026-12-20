@@ -1,0 +1,9 @@
+{
+  "extends": "central.json",
+  "name": "compute-bottleneck",
+  "description": "Central value chain, but chips, data centres and power stay scarce: the compute and energy markup starts at 300% and only falls to 150%, and compute is a larger part of the cost of AI services. All values are provisional.",
+  "valueChain": {
+    "costShares": { "compute": 0.6, "provider": 0.15, "intermediary": 0.25 },
+    "compute": { "markup": { "initial": 3.0, "final": 1.5, "halfLife": 8 } }
+  }
+}
