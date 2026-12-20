@@ -158,6 +158,21 @@ def testFormulas : TestM Unit := do
     let realised := 1 / (ε - 1) - deadweightLoss ε m
     close (rents / realised) ((ε - 1) / (2 * ε - 1)) 1e-9
   check "monopoly share of the realised surplus = (ε − 1)/(2ε − 1)" ok
+  -- linear demand with the same surplus at competitive prices: the area of the triangle above 1
+  -- up to the choke price 1 + 2/(ε − 1) is 1/(ε − 1)
+  check "linear demand: full use and no loss at the competitive price"
+    (aiUseLinear 1.5 1 == 1 && deadweightLossLinear 1.5 1 == 0)
+  check "linear demand: nothing sold and the whole surplus lost at the choke price"
+    (aiUseLinear 1.5 5 == 0 && close (deadweightLossLinear 1.5 5) 2 1e-12 &&
+     close (deadweightLossLinear 1.5 4.999999) 2 1e-5 && deadweightLossLinear 1.5 9 == 2)
+  -- a monopolist facing linear demand prices at the midpoint 1 + 1/(ε − 1) and takes 2/3 of the
+  -- realised surplus, 1/2 of the potential surplus
+  let ok := [1.3, 1.8, 3.0, 6.0].all fun ε =>
+    let m := 1 + 1 / (ε - 1)
+    let rents := (m - 1) * aiUseLinear ε m
+    let realised := 1 / (ε - 1) - deadweightLossLinear ε m
+    close (rents / realised) (2 / 3) 1e-9 && close (rents * (ε - 1)) (1 / 2) 1e-9
+  check "linear demand: monopoly share of the realised surplus = 2/3" ok
   let x : Path := { initial := 1, final := 0, halfLife := 5 }
   check "paths start at the initial value and halve the distance every half-life"
     (x.at 0 == 1 && close (x.at 5) 0.5 1e-12 && close (x.at 10) 0.25 1e-12)
@@ -173,6 +188,12 @@ def testValidation : TestM Unit := do
   let typo := j.setObjVal! "valueChian" (Json.mkObj [])
   check "unknown keys are rejected"
     (match ValueChain.decodeScenario typo with | .error _ => true | .ok _ => false)
+  let demand (d : String) := j.setObjVal! "valueChain"
+    ((j.getObjValD "valueChain").setObjVal! "demand" (toJson d))
+  check "demand must be isoelastic or linear"
+    ((match ValueChain.decodeScenario (demand "linear") with
+      | .ok sc => sc.valueChain.linearDemand | .error _ => false) &&
+     (match ValueChain.decodeScenario (demand "convex") with | .error _ => true | .ok _ => false))
 
 def run : IO (Nat × Array String) := do
   let (vc, p) ← load "central"
@@ -182,6 +203,7 @@ def run : IO (Nat × Array String) := do
       testFiles
       testIdentities "central" vc p
       testIdentities "automation-monopoly-provider" (← load "automation-monopoly-provider").1 pA
+      testIdentities "central-linear-demand" (← load "central-linear-demand").1 p
       testLimits vc p
       testMonotonicity vcA pA
       testValidation : TestM Unit).run (0, #[])

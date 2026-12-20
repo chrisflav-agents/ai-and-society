@@ -1,0 +1,6 @@
+{
+  "extends": "concentrated-providers.json",
+  "name": "concentrated-providers-linear-demand",
+  "description": "Sensitivity check: the concentrated-providers scenario with linear instead of constant-elasticity demand for AI services (same surplus at competitive prices, same chain prices). All values are provisional.",
+  "valueChain": { "demand": "linear" }
+}

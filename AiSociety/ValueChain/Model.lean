@@ -35,6 +35,18 @@ def deadweightLoss (ε m : Float) : Float :=
     else (Float.exp ((1 - ε) * Float.log m) - 1) / (1 - ε)
   area - (m - 1) * aiUse ε m
 
+/-- (V7′) AI use relative to the competitive benchmark at delivered price `m` with linear demand
+through the competitive point `(Q*, 1)` whose surplus above the competitive cost equals that of
+the constant-elasticity curve with elasticity `ε`, `Q*/(ε − 1)`. Its choke price is
+`P̄ = 1 + 2/(ε − 1)`, so `q = max(0, 1 − (m − 1)(ε − 1)/2)`. -/
+def aiUseLinear (ε m : Float) : Float := max 0 (1 - (m - 1) * (ε - 1) / 2)
+
+/-- (V7′) Deadweight loss per unit of competitive AI spending at delivered price `m` with the
+linear demand of `aiUseLinear`: the triangle `(m − 1)(1 − q)/2` below the choke price, all of
+the surplus `1/(ε − 1)` above it. -/
+def deadweightLossLinear (ε m : Float) : Float :=
+  if aiUseLinear ε m > 0 then (m - 1) * (1 - aiUseLinear ε m) / 2 else 1 / (ε - 1)
+
 /-- The economy without AI progress: nothing beyond the initially automated tasks becomes
 automatable and AI does not augment labour. -/
 def counterfactual (p : AiSociety.Params) : AiSociety.Params :=
@@ -138,9 +150,9 @@ def year (vc : Params) (ε τ yr : Float) (ai base : AiSociety.Period) : Year :=
   let wageGain := ai.accounts.wageBill - base.accounts.wageBill
   let c := chain vc ε τ
   let m := c.deliveredPrice
-  let q := aiUse ε m
+  let q := if vc.linearDemand then aiUseLinear ε m else aiUse ε m
   let Q := q * qStar
-  let dwl := deadweightLoss ε m * qStar
+  let dwl := (if vc.linearDemand then deadweightLossLinear ε m else deadweightLoss ε m) * qStar
   let fixed := vc.providers.number.at τ * vc.providers.fixedCostShare * Y
   let ρ := vc.adopters.passThrough.at τ
   -- (V8) the markups shrink the gain by the deadweight loss; the wage gain shrinks in proportion

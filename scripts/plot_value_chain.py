@@ -53,8 +53,9 @@ def legend(out, x, y, step=150):
 
 def shares_chart(path, title, subtitle, runs):
     """Horizontal stacked bars of present-value shares, one bar per scenario."""
-    left, right, top, bar, gap = 210, 24, 92, 18, 8
-    w = 760
+    left = max(210, 7 * max(len(run["scenario"]) for run in runs))
+    right, top, bar, gap = 24, 92, 18, 8
+    w = 550 + left
     h = top + len(runs) * (bar + gap) + 30
     pw = w - left - right
     out = header(w, h, title, subtitle, 16)
@@ -143,6 +144,12 @@ def main(results_dir, fig_dir):
                  "Who captures the AI surplus: shares of its present value",
                  note + "; discounted at 3%; negative parts drawn as zero",
                  [load(n) for n in order])
+    pairs = ["central", "concentrated-providers", "automation-central",
+             "automation-monopoly-provider"]
+    shares_chart(fig / "value-chain-demand.svg",
+                 "Sensitivity to the shape of demand: constant-elasticity vs linear",
+                 note + "; same chain prices and surplus at cost; discounted at 3%",
+                 [load(n + suffix) for n in pairs for suffix in ("", "-linear-demand")])
     lines_chart(fig / "value-chain-central.svg",
                 "Central value chain, fast-AI economy: the parts of the AI surplus",
                 note + "; share of output in each year", load("central"))

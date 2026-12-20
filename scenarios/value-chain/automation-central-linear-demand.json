@@ -1,0 +1,6 @@
+{
+  "extends": "automation-central.json",
+  "name": "automation-central-linear-demand",
+  "description": "Sensitivity check: the automation-central scenario with linear instead of constant-elasticity demand for AI services (same surplus at competitive prices, same chain prices). All values are provisional.",
+  "valueChain": { "demand": "linear" }
+}

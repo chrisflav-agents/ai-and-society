@@ -82,7 +82,13 @@ structure Params where
   adopters : Adopters
   /-- Discount rate for the present values of the surplus and its parts. -/
   discountRate : Float
+  /-- Shape of the demand curve for AI services: `"isoelastic"` (default) or `"linear"` (a
+  sensitivity check, see `docs/model.md`, section 13). -/
+  demand : Option String := none
   deriving FromJson, ToJson, Repr, Inhabited
+
+/-- Whether the scenario uses linear demand instead of the default constant-elasticity demand. -/
+def Params.linearDemand (p : Params) : Bool := p.demand == some "linear"
 
 /-- Largest Lerner index the Cournot markup rule may reach (keeps markups finite when
 `N ε ≤ 1`). -/
@@ -113,6 +119,8 @@ def Params.validate (p : Params) : List String := Id.run do
   errs := check (p.intermediaries.inHousePremium ≥ 0)
     "valueChain.intermediaries.inHousePremium must be non-negative" errs
   errs := check (p.discountRate > -1) "valueChain.discountRate must exceed -1" errs
+  errs := check (p.demand.all fun d => d == "isoelastic" || d == "linear")
+    "valueChain.demand must be \"isoelastic\" or \"linear\"" errs
   return errs
 
 end AiSociety.ValueChain
