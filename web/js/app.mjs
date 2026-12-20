@@ -4,6 +4,7 @@ import {
   encodeState, readControls, series,
 } from "./model.mjs";
 import { lineChart, stackedArea, stackedBars } from "./charts.mjs";
+import { BACKTEST_INFO, CHART_INFO, chartInfo } from "./info.mjs";
 
 const $ = (id) => document.getElementById(id);
 
@@ -210,9 +211,12 @@ function compareSeries(build) {
   return out;
 }
 
+/** Explanation of the chart in the container `chart-<key>`. */
+const info = (id) => chartInfo(CHART_INFO[id.replace(/^chart-/, "")]);
+
 function single(id, title, subtitle, field, yFormat, opts = {}) {
   lineChart($(id), {
-    title, subtitle, yFormat, ...opts,
+    title, subtitle, yFormat, info: info(id), ...opts,
     series: compareSeries((run) => ({ points: series(run.records, field) })),
   });
 }
@@ -265,11 +269,11 @@ function render() {
     return out;
   };
   lineChart($("chart-wages"), {
-    title: "Wages by group", subtitle: "Per worker, relative to GDP per adult in 2025",
+    title: "Wages by group", subtitle: "Per worker, relative to GDP per adult in 2025", info: info("chart-wages"),
     yFormat: fmt.num(2), series: wageSeries("wageByGroup"),
   });
   lineChart($("chart-automation"), {
-    title: "Tasks done by AI", subtitle: "Share of each group's tasks automated",
+    title: "Tasks done by AI", subtitle: "Share of each group's tasks automated", info: info("chart-automation"),
     yFormat: fmt.pct(0), yZero: true, series: wageSeries("automation"),
   });
   single("chart-labour-share", "Labour share", "Wages and salaries as a share of output",
@@ -287,12 +291,13 @@ function render() {
       { label: `Baseline (${chainById(site.defaultValueChain).label} value chain)`, values: parts.map((p) => bvc[`${p.key}Share`]) }];
     if (compareRun?.valueChain) rows.push({ label: compareRun.label, values: parts.map((p) => compareRun.valueChain.summary[`${p.key}Share`]) });
     stackedBars($("chart-split"), {
-      title: "Split of the gain from AI, 2025–2075", subtitle: "Shares of its present value",
+      title: "Split of the gain from AI, 2025–2075", subtitle: "Shares of its present value", info: info("chart-split"),
       format: fmt.pct(0), parts, rows,
     });
     const recs = yoursRun.valueChain.records;
     stackedArea($("chart-split-time"), {
       title: "The gain from AI over time, your scenario", subtitle: "Each part as a share of that year's output",
+      info: info("chart-split-time"),
       yFormat: fmt.pct(1), parts, xs: recs.map((r) => r.year), values: recs.map((r) => parts.map((p) => r[p.key])),
     });
   }
@@ -337,7 +342,7 @@ async function runBacktest() {
         parent.appendChild(card);
       }
       lineChart(card, {
-        title, subtitle, yFormat, height: 190,
+        title, subtitle, yFormat, height: 190, info: chartInfo(BACKTEST_INFO[name]),
         series: [
           { label: "Data", color: COLORS.data, style: "solid", points: spec.data },
           ...runs.map((r, i) => ({
