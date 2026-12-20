@@ -1,0 +1,13 @@
+{
+  "extends": "central.json",
+  "name": "concentrated-providers",
+  "description": "Central value chain, but the frontier is held by one or two providers (effective number 1.5), open-weight models stay far behind (quality premium 200%, 5% of use), and frontier labs spend twice as much on training and research. All values are provisional.",
+  "valueChain": {
+    "providers": {
+      "number": { "initial": 1.5, "final": 1.5, "halfLife": 0 },
+      "fixedCostShare": 0.001,
+      "openWeightPremium": { "initial": 2.0, "final": 2.0, "halfLife": 0 },
+      "openWeightShare": { "initial": 0.05, "final": 0.05, "halfLife": 0 }
+    }
+  }
+}

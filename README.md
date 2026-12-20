@@ -28,6 +28,7 @@ coefficient, year by year. Every equation and parameter is in [`docs/model.md`](
 |---|---|
 | [`docs/survey.md`](docs/survey.md) | Literature and data survey |
 | [`docs/model.md`](docs/model.md) | Model specification: equations, parameters, sources, limitations, results |
+| [`docs/value-capture.md`](docs/value-capture.md) | Survey: who captures the gains from AI along the value chain |
 | [`docs/scenarios.md`](docs/scenarios.md) | Scenario file format and results format |
 | `AiSociety/` | The model in Lean 4 (no dependencies, `Float` arithmetic) |
 | `AiSocietyProofs/` | Proofs of the accounting identities and bounds (core Lean `grind`, no mathlib) |
@@ -46,8 +47,11 @@ lake build                     # model, proofs and CLI
 lake test                      # test suite
 lake exe ai-society run scenarios/baseline.json --out results/baseline.json --csv results/baseline.csv
 lake exe ai-society resolve scenarios/fast-ai.json     # show a scenario with all parameters
+lake exe ai-society value-chain scenarios/value-chain/central.json --out results/vc.json
 ./scripts/run-all.sh           # all scenarios → results/
+./scripts/run-value-chain.sh   # all value-chain scenarios → results/value-chain/
 python3 scripts/plot.py results docs/figures           # figures (standard library only)
+python3 scripts/plot_value_chain.py results/value-chain docs/figures
 ```
 
 A 50-year run takes a few milliseconds.
@@ -64,6 +68,10 @@ A 50-year run takes a few milliseconds.
 | `fast-ai-ai-tax-ubi` | Fast AI with a 30% AI tax and a UBI of 10% of output per adult |
 | `fast-ai-working-time` | Fast AI with 10% shorter hours |
 | `full-automation` | Limiting case: everything automatable, no new tasks |
+
+Value-chain scenarios in `scenarios/value-chain/` split the gains from AI between workers,
+compute and energy suppliers, model providers, intermediaries, the owners of adopting firms
+and consumers ([`docs/model.md`](docs/model.md) §13).
 
 To make your own, copy one, set `"extends"` and change what you want (see
 [`docs/scenarios.md`](docs/scenarios.md)).

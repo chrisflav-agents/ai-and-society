@@ -17,6 +17,11 @@ name = "AiSocietyProofs"
 name = "ai-society"
 root = "Main"
 
+# Value-chain tests, imported by the test driver.
+[[lean_lib]]
+name = "ValueChainTests"
+roots = ["Tests.ValueChain"]
+
 # `lake test`
 [[lean_exe]]
 name = "tests"

@@ -71,3 +71,33 @@ with one record per calendar year (fields documented in `YearRecord`,
 `automation`, …) are arrays in the order of `groups`. The CSV has one row per year and one
 column per series and group (`wage_routine`, `wage_nonroutine`, …). Money values are relative
 to GDP per adult in the initial year.
+
+## Value-chain scenarios
+
+A value-chain scenario (`scenarios/value-chain/*.json`, model in `docs/model.md` §13) names the
+economy it runs on and the parameters of the value chain:
+
+```json
+{
+  "schemaVersion": 1,
+  "name": "central",
+  "description": "…",
+  "economy": "../fast-ai.json",
+  "valueChain": {
+    "costShares": { "compute": 0.5, "provider": 0.2, "intermediary": 0.3 },
+    "compute": { "markup": { "initial": 1.5, "final": 0.3, "halfLife": 4 } },
+    "providers": { "number": …, "fixedCostShare": 0.0005, "openWeightPremium": …, "openWeightShare": … },
+    "intermediaries": { "number": …, "inHousePremium": 0.3 },
+    "adopters": { "passThrough": { "initial": 0.3, "final": 0.7, "halfLife": 5 } },
+    "discountRate": 0.03
+  }
+}
+```
+
+`economy` is a path relative to the directory of the file being run (also when it is inherited
+through `"extends"`). The optional `valueChain.demand` is `"isoelastic"` (default) or
+`"linear"` (the sensitivity check of `docs/model.md` §13). Time-varying parameters are paths `{initial, final, halfLife}` (years;
+`halfLife ≤ 0` means constant at `final`). `ai-society value-chain <file> --out <json> [--csv
+<csv>]` writes `{schemaVersion, scenario, description, economy, valueChain, summary, records}`:
+`records` has one entry per year with the parts of the surplus as shares of that year's output
+(`YearRecord` in `AiSociety/ValueChain/Model.lean`), `summary` their present values and shares.

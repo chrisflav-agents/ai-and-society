@@ -1,0 +1,8 @@
+{
+  "extends": "automation-central.json",
+  "name": "automation-strong-pass-through",
+  "description": "The central value chain on the full-automation economy with competitive adopting sectors: 80% of their net gain is passed on to prices at once, rising to all of it. All values are provisional.",
+  "valueChain": {
+    "adopters": { "passThrough": { "initial": 0.8, "final": 1.0, "halfLife": 2 } }
+  }
+}

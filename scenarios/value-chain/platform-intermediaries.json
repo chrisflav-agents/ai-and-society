@@ -1,0 +1,11 @@
+{
+  "extends": "central.json",
+  "name": "platform-intermediaries",
+  "description": "Central value chain, but the distribution of AI services is controlled by a few platforms (effective number 1.2 per market) that adopting firms cannot easily bypass (in-house premium 200%). All values are provisional.",
+  "valueChain": {
+    "intermediaries": {
+      "number": { "initial": 1.2, "final": 1.2, "halfLife": 0 },
+      "inHousePremium": 2.0
+    }
+  }
+}

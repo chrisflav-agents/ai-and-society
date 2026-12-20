@@ -1,0 +1,14 @@
+{
+  "extends": "automation-central.json",
+  "name": "automation-monopoly-provider",
+  "description": "Upper end for model providers: one provider, no open-weight alternative, cheap compute, competitive intermediaries, on the full-automation economy, with adopting firms passing on half of their gain. All values are provisional.",
+  "valueChain": {
+    "compute": { "markup": { "initial": 0.3, "final": 0.3, "halfLife": 0 } },
+    "providers": {
+      "number": { "initial": 1, "final": 1, "halfLife": 0 },
+      "openWeightPremium": { "initial": 100, "final": 100, "halfLife": 0 },
+      "openWeightShare": { "initial": 0, "final": 0, "halfLife": 0 }
+    },
+    "adopters": { "passThrough": { "initial": 0.5, "final": 0.5, "halfLife": 0 } }
+  }
+}

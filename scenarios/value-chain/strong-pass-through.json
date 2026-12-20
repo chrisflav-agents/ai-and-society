@@ -1,0 +1,8 @@
+{
+  "extends": "central.json",
+  "name": "strong-pass-through",
+  "description": "Central value chain with competitive adopting sectors: 80% of their net gain is passed on to prices at once, rising to all of it. All values are provisional.",
+  "valueChain": {
+    "adopters": { "passThrough": { "initial": 0.8, "final": 1.0, "halfLife": 2 } }
+  }
+}
